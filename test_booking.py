@@ -48,6 +48,13 @@ class BookingTest(unittest.TestCase):
         self.assertIn("tenant_id", result["error"])
         self.assertNotIn("taken", result["error"])
 
+    def test_6_past_time_is_refused(self):
+        with database.connect() as db:
+            db.execute("UPDATE slots SET starts_at = '2000-01-03T08:00:00' WHERE id = ?",
+                       (self.slot["slot_id"],))
+        result = repairs.book_repair(1, self.slot["slot_id"], "Leaking sink", "non_emergency")
+        self.assertIn("past", result["error"])
+
 
 if __name__ == "__main__":
     unittest.main()

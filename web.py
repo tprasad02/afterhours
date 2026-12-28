@@ -12,7 +12,7 @@ import websockets
 import database
 import main
 
-PORT = 8000
+PORT = 8010
 URL = f"http://localhost:{PORT}"
 PAGE = Path(__file__).with_name("index.html")
 

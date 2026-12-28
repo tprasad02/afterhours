@@ -5,7 +5,7 @@
 An AI voice assistant that answers repair calls for **Harbor Homes**, a (fictional)
 apartment management company. It works out what is wrong and how urgent it is, finds
 the tenant, offers real openings from the technicians' calendar, and alerts the
-on-call person in an emergency. You can talk to it from your browser with a single
+on-call person in an emergency. Callers can also move or cancel a visit. You can talk to it from your browser with a single
 API key.
 
 > A pipe that bursts at 2am doesn't wait for the office to open. If nobody picks up,
@@ -18,8 +18,9 @@ numbers are invented, and the calendar is a local database **by design**: the ag
 takes real actions with real consequences, such as a slot being gone once it is
 booked, without touching anyone's actual calendar.
 
-**Status:** triage, tenant lookup, open times, booking and on-call alerts work in the
-browser. See [Evals](#evals) for the problems found so far.
+**Status:** triage, tenant lookup, booking, moving and cancelling visits, and on-call
+alerts work in the browser. Phone calls through LiveKit are built but not yet tried on a
+real call. See [Evals](#evals) for the problems found so far.
 
 ![A test call: water is coming through the ceiling, and the alert appears with the caller's name and address](docs/demo.jpg)
 
@@ -31,7 +32,7 @@ You need Python 3.12 and a [Deepgram](https://console.deepgram.com/signup) API k
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env            # then put your DEEPGRAM_API_KEY in .env
-.venv/bin/python web.py         # then open http://localhost:8000
+.venv/bin/python web.py         # then open http://localhost:8010
 ```
 
 Click **Start talking** and allow the microphone. Headphones help if the agent
@@ -44,21 +45,44 @@ To be recognised as a tenant, give one of the sample numbers in
 | --- | --- |
 | `.venv/bin/python web.py` | Talk to the agent in your browser |
 | `.venv/bin/python database.py` | Reset the calendar to fresh sample data |
-| `.venv/bin/python -m unittest` | Test the actions (16 tests, offline) |
+| `.venv/bin/python phone.py start` | Answer real phone calls (see below) |
+| `.venv/bin/python -m unittest` | Test the actions (29 tests, offline) |
+
+## Phone calls (optional)
+
+[LiveKit](https://docs.livekit.io/telephony/start/phone-numbers/)'s free plan includes one
+US phone number and 50 incoming minutes. Twilio's free trial doesn't include the live
+audio streaming this needs.
+
+1. Create a LiveKit Cloud project and put its `LIVEKIT_URL`, `LIVEKIT_API_KEY` and
+   `LIVEKIT_API_SECRET` in `.env`.
+2. In the dashboard, open **Telephony**, then **Phone Numbers**, and rent the free local number.
+3. Create a dispatch rule of type **Individual** with the agent name `harbor-homes`, and
+   assign the number to it.
+4. Install and start, then call the number:
+
+```bash
+.venv/bin/pip install -r requirements-phone.txt
+.venv/bin/python phone.py start
+```
+
+The number works only while `phone.py` is running. Keep `web.py` open too if you want to
+watch the calendar change.
 
 ## Configuration
 
 | Setting | Where | Default |
 | --- | --- | --- |
 | `DEEPGRAM_API_KEY` | `.env` | None, required |
+| `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | `.env` | None, only for phone calls |
 | Speech-to-text model | `config.json`, `agent.listen` | `nova-3` |
 | Language model and temperature | `config.json`, `agent.think.provider` | `gpt-4o-mini`, 0.3 |
 | Prompt | `config.json`, `agent.think.prompt` | Harbor Homes; `{now}` becomes the current date and time on each call |
-| Tool descriptions | `config.json`, `agent.think.functions` | The four tools below |
+| Tool descriptions | `config.json`, `agent.think.functions` | The seven tools below |
 | Voice | `config.json`, `agent.speak` | `aura-2-thalia-en` |
 | Greeting | `config.json`, `agent.greeting` | Introduces itself as an AI assistant |
-| Web page port | `PORT` in `web.py` | 8000 |
-| Phone server port | `PORT` in `main.py` | 5001 |
+| Web page port | `PORT` in `web.py` | 8010 |
+| Twilio server port | `PORT` in `main.py` | 5001 |
 | Visit times, days ahead, sample data | Top of `database.py` | Weekdays at 8, 10, 1 and 3, two weeks ahead |
 
 Deepgram connects to the language model itself, so no separate key is needed for it.
@@ -72,6 +96,7 @@ Deepgram connects to the language model itself, so no separate key is needed for
 | Language model | OpenAI `gpt-4o-mini`, through Deepgram |
 | Live audio | WebSockets, with the `websockets` library |
 | Calendar, tenants and alerts | SQLite |
+| Phone calls (optional) | LiveKit Phone Numbers and `livekit-agents` |
 | Web page | Plain HTML and JavaScript with the Web Audio API |
 | Tests | `unittest` |
 
@@ -90,6 +115,8 @@ flowchart LR
         STT[STT<br/>Nova-3] --> LLM[LLM<br/>gpt-4o-mini]
         LLM --> TTS[TTS<br/>Aura-2]
     end
+    Phone([Phone caller]) <-->|LiveKit| PhonePy[phone.py]
+    PhonePy <-->|same messages<br/>as the page| Bridge
     Bridge -->|tool calls| Tools
     Tools --> DB[(SQLite<br/>calendar, tenants, alerts)]
     DB -->|live view| Page
@@ -103,13 +130,18 @@ or an event, such as a request to run a tool.
 `UserStartedSpeaking`. The server passes on a `clear` message and the page drops any
 speech it hasn't played yet.
 
-**Browser or phone.** The page sends the same messages as a Twilio phone call, so
-`main.py` serves both. [`twiml.xml`](twiml.xml) holds the Twilio instructions, but the
-phone route has not been tested on a real call.
+**Talking over an action.** If the caller speaks just as an action finishes, Deepgram
+discards the result and tells the model it was cancelled, although it has already run.
+The server spots this and gives the model the real result.
+
+**Browser or phone.** The page and `phone.py` send the same messages as a Twilio phone
+call, so `main.py` serves all three. [`twiml.xml`](twiml.xml) holds the Twilio
+instructions. No phone route has been tested on a real call yet.
 
 | File | Purpose |
 | --- | --- |
 | [`main.py`](main.py) | Connects the caller's audio to Deepgram and runs tools |
+| [`phone.py`](phone.py) | Answers LiveKit phone calls and passes them to `main.py` |
 | [`repair_functions.py`](repair_functions.py) | The actions the agent can take |
 | [`database.py`](database.py) | Tables, sample data and the calendar view |
 | [`config.json`](config.json) | Models, prompt, tool descriptions and greeting |
@@ -125,6 +157,9 @@ The agent can only affect the world through these functions.
 | `check_open_times(trade, day)` | Find up to three open visits and return a slot ID for each. | Working |
 | `alert_on_call(problem, tenant_id, alert_id)` | Alert the on-call person, or add the caller's details to an earlier alert. | Working |
 | `book_repair(tenant_id, slot_id, problem, urgency)` | Book an open slot. | Working |
+| `find_visits(tenant_id)` | List the caller's upcoming visits. | Working |
+| `reschedule_visit(tenant_id, booking_id, slot_id)` | Move a visit to another open slot for the same trade. | Working |
+| `cancel_visit(tenant_id, booking_id)` | Cancel a visit and free its slot. | Working |
 
 An alert is a row in the database shown on the page. It does not message anyone.
 
@@ -134,7 +169,10 @@ An alert is a row in the database shown on the page. It does not message anyone.
 
 - **No double bookings.** The database allows only one active booking per slot.
 - **Taken slots are never offered.** Open times leave out anything already booked.
-- **No booking a slot that doesn't exist.** The database rejects unknown slot IDs.
+- **No booking a slot that is in the past or doesn't exist.**
+- **A failed move keeps the old time.** Moving is one step, never a cancel and a rebook.
+- **Only that tenant's visits can be changed.** The visit must belong to the `tenant_id` given.
+- **Weekdays become dates in code.** The model passes "Friday" and never works out the date.
 - **Incomplete alerts are flagged.** If the caller is unknown, the tool result says so.
 
 **Requested in the prompt**, so the model can still get these wrong:
@@ -143,7 +181,8 @@ An alert is a row in the database shown on the page. It does not message anyone.
 - **Urgency.** Immediate emergencies alert the on-call person before anything else.
 - **Honest outcomes.** Never claim something was booked or alerted unless the tool
   succeeded, and never promise when help will arrive.
-- **Confirmation.** Repeat the problem and time, and get a clear yes before booking.
+- **Confirmation.** Repeat the problem and time, and get a clear yes before booking,
+  moving or cancelling.
 
 ## Evals
 
@@ -168,6 +207,18 @@ passes the groups of digits as it heard them and the code joins them. The number
 right in all 12 calls, 9 of them with pauses. One of those calls still failed to book,
 because the model sent the wrong `tenant_id` and the error didn't say so. With a clearer
 error, the last 6 calls all ended in a booking, including one where that mistake was forced.
+
+**Moving and cancelling.** Scripted calls turned up four more problems, each fixed in code:
+
+| Problem | Fix |
+| --- | --- |
+| Asked for Friday, it offered Wednesday | Code turns weekday names into dates |
+| Booked a visit for earlier that day | Past times are refused |
+| An extra digit in a phone number was silently cut off | It asks for the number again |
+| Said nothing was available after the caller spoke during a lookup | The lost result is given back to the model |
+
+After the date fix, all 5 calls asking for Friday moved the visit to Friday. After the last
+fix, all 6 calls moved the visit, including 2 where Deepgram had discarded a result.
 
 Planned: run each scenario several times and check which tools were called, then
 measure triage against New York City's public

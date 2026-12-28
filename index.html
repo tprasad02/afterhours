@@ -130,12 +130,13 @@ async function showCalendar() {
       $("bookings").append(heading);
     }
     const time = when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-    keys.add(addItem($("bookings"), `b${b.id}`, "", `${time} ${b.problem}`,
+    keys.add(addItem($("bookings"), `b${b.id} ${b.starts_at}`, "", `${time} ${b.problem}`,
       `${b.technician} (${b.trade}) for ${b.tenant}, ${b.address}. ${b.urgency.replaceAll("_", " ")}`));
   }
   seen ??= keys;
 }
 showCalendar();
+setInterval(showCalendar, 5000); // pick up changes made by phone callers
 
 function showEvent(e) {
   if (e.type === "ConversationText") addLine(`${e.role === "user" ? "You" : "Agent"}: ${e.content}`);

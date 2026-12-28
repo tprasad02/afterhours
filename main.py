@@ -66,6 +66,27 @@ def create_function_call_response(func_id, func_name, result):
     }
 
 
+# Results sent to Deepgram that it hasn't confirmed yet, by function call id.
+unconfirmed_results = {}
+
+
+async def handle_function_call_cancelled(decoded, sts_ws):
+    """Give the model a result it would otherwise never see.
+
+    If the caller speaks just as an action finishes, Deepgram throws the result away and
+    tells the model it was cancelled. The action has still happened, so say what it did.
+    """
+    for function_call in decoded["functions"]:
+        result = unconfirmed_results.pop(function_call["id"], None)
+        if result is not None:
+            print(f"Restoring cancelled result: {function_call['name']}")
+            await sts_ws.send(json.dumps({
+                "type": "UpdatePrompt",
+                "prompt": f"\n\n{function_call['name']} was not cancelled. It ran and "
+                          f"returned: {json.dumps(result)}"
+            }))
+
+
 async def handle_function_call_request(decoded, sts_ws):
     func_id = "unknown"
     func_name = "unknown"
@@ -79,6 +100,7 @@ async def handle_function_call_request(decoded, sts_ws):
 
             result = execute_function_call(func_name, arguments)
 
+            unconfirmed_results[func_id] = result
             function_result = create_function_call_response(func_id, func_name, result)
             await sts_ws.send(json.dumps(function_result))
             print(f"Sent function result: {function_result}")
@@ -98,6 +120,10 @@ async def handle_text_message(decoded, twilio_ws, sts_ws, streamsid):
 
     if decoded["type"] == "FunctionCallRequest":
         await handle_function_call_request(decoded, sts_ws)
+    elif decoded["type"] == "FunctionCallResponse":
+        unconfirmed_results.pop(decoded["id"], None)
+    elif decoded["type"] == "FunctionCallCancelled":
+        await handle_function_call_cancelled(decoded, sts_ws)
 
 
 async def sts_sender(sts_ws, audio_queue):

@@ -1,6 +1,7 @@
 """Checks for the finished actions. Run: .venv/bin/python -m unittest test_repairs"""
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 import database
@@ -29,6 +30,9 @@ class RepairsTest(unittest.TestCase):
         for part in ("555", "010", "555010"):
             self.assertIn("Incomplete", repairs.find_tenant(part)["error"])
 
+    def test_too_many_digits_are_not_cut_down_to_ten(self):
+        self.assertIn("not entered correctly", repairs.find_tenant(["555", "010", "0101", "02"])["error"])
+
     def test_open_times_leave_out_booked_slots(self):
         with database.connect() as db:
             taken = {row["slot_id"] for row in db.execute("SELECT slot_id FROM bookings")}
@@ -36,6 +40,15 @@ class RepairsTest(unittest.TestCase):
             times = repairs.check_open_times(trade)["open_times"]
             self.assertEqual(len(times), 3)
             self.assertFalse(taken & {t["slot_id"] for t in times})
+
+    def test_days_are_worked_out_in_code(self):
+        today = date.today()
+        self.assertEqual(repairs.find_date("Tomorrow"), today + timedelta(days=1))
+        for name in repairs.WEEKDAYS:
+            found = repairs.find_date(name)
+            self.assertEqual(f"{found:%A}".lower(), name)
+            self.assertTrue(0 <= (found - today).days < 7)
+        self.assertIn("error", repairs.check_open_times("plumbing", "soonish"))
 
     def test_day_filter(self):
         self.assertEqual(repairs.check_open_times("plumbing", "2000-01-01")["open_times"], [])
