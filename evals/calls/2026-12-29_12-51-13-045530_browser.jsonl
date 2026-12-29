@@ -1,0 +1,53 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T12:51:13", "source": "browser", "model": "gpt-4o-mini", "config": "8cafb91d"}
+{"seconds": 0.18, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.11, "type": "agent_audio_sent"}
+{"seconds": 7.14, "type": "caller_started_speaking"}
+{"seconds": 8.72, "type": "caller", "text": "Hi. So, like,"}
+{"seconds": 9.18, "type": "caller_started_speaking"}
+{"seconds": 9.92, "type": "caller", "text": "my"}
+{"seconds": 10.76, "type": "caller_started_speaking"}
+{"seconds": 10.77, "type": "caller", "text": "toilet"}
+{"seconds": 11.96, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "only_toilet_not_working", "problem": "my toilet", "trade": "plumbing"}, "result": {"urgency": "emergency", "say_exactly": "That's urgent, so let's find you the earliest visit. Can I get your name and phone number?", "open_times": [{"slot_id": 9, "time": "Tuesday, December 29 at 1 PM", "technician": "Dana"}, {"slot_id": 17, "time": "Wednesday, December 30 at 8 AM", "technician": "Dana"}, {"slot_id": 21, "time": "Wednesday, December 30 at 10 AM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 12.74, "type": "caller_started_speaking"}
+{"seconds": 12.74, "type": "caller", "text": "is"}
+{"seconds": 13.54, "type": "caller_started_speaking"}
+{"seconds": 13.92, "type": "caller", "text": "well,"}
+{"seconds": 14.38, "type": "caller_started_speaking"}
+{"seconds": 15.13, "type": "caller", "text": "it keeps running."}
+{"seconds": 16.05, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "toilet_keeps_running", "problem": "it keeps running", "trade": "plumbing"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 9, "time": "Tuesday, December 29 at 1 PM", "technician": "Dana"}, {"slot_id": 17, "time": "Wednesday, December 30 at 8 AM", "technician": "Dana"}, {"slot_id": 21, "time": "Wednesday, December 30 at 10 AM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 16.9, "type": "agent", "text": "Got it, your toilet keeps running."}
+{"seconds": 16.9, "type": "reply_delay", "delay": 1.72}
+{"seconds": 18.75, "type": "agent", "text": "Can I get your name and phone number?"}
+{"seconds": 18.77, "type": "agent_audio_sent"}
+{"seconds": 23.98, "type": "caller_started_speaking"}
+{"seconds": 23.98, "type": "caller", "text": "Priya Nair."}
+{"seconds": 24.58, "type": "agent", "text": "Thanks, Priya."}
+{"seconds": 24.58, "type": "reply_delay", "delay": 1.48}
+{"seconds": 25.58, "type": "agent", "text": "What's your phone number?"}
+{"seconds": 25.59, "type": "agent_audio_sent"}
+{"seconds": 30.73, "type": "caller_started_speaking"}
+{"seconds": 31.1, "type": "caller", "text": "Five five five zero one zero"}
+{"seconds": 31.93, "type": "caller_started_speaking"}
+{"seconds": 32.78, "type": "caller", "text": "zero one zero three."}
+{"seconds": 33.75, "type": "action", "name": "find_tenant", "arguments": {"name": "Priya Nair", "phone": ["555", "0100", "103"]}, "result": {"tenant_id": 3, "name": "Priya Nair"}}
+{"seconds": 34.57, "type": "agent", "text": "Thanks, Priya."}
+{"seconds": 34.57, "type": "reply_delay", "delay": 1.81}
+{"seconds": 35.33, "type": "agent", "text": "I found you in the system."}
+{"seconds": 36.89, "type": "agent", "text": "The earliest time we have is today at 1 PM."}
+{"seconds": 39.86, "type": "agent", "text": "Does that work for you?"}
+{"seconds": 39.86, "type": "agent_audio_sent"}
+{"seconds": 42.7, "type": "caller_started_speaking"}
+{"seconds": 43.63, "type": "caller", "text": "That time works for me."}
+{"seconds": 44.37, "type": "action", "name": "book_repair", "arguments": {"problem": "it keeps running", "slot_id": 9}, "result": {"booking_id": 8, "time": "Tuesday, December 29 at 1 PM"}}
+{"seconds": 45.21, "type": "agent", "text": "Great!"}
+{"seconds": 45.21, "type": "reply_delay", "delay": 2.0}
+{"seconds": 45.77, "type": "agent", "text": "I've booked a visit for you today at 1 PM to fix your toilet."}
+{"seconds": 49.68, "type": "agent", "text": "If you need anything else, just let me know."}
+{"seconds": 49.71, "type": "agent_audio_sent"}
+{"seconds": 55.53, "type": "caller_started_speaking"}
+{"seconds": 56.37, "type": "caller", "text": "Thank you. Bye bye."}
+{"seconds": 59.15, "type": "agent", "text": "You're welcome, Priya!"}
+{"seconds": 59.16, "type": "reply_delay", "delay": 3.26}
+{"seconds": 60.44, "type": "agent", "text": "Take care, and have a great day!"}
+{"seconds": 62.12, "type": "agent", "text": "Bye!"}
+{"seconds": 62.13, "type": "agent_audio_sent"}

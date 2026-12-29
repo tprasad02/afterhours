@@ -82,7 +82,7 @@ const RATE = 8000; // phone-quality audio, matching config.json
 const NOBODY = { trade: null, offered: [], tenant: null, visits: [] };
 const TRADES = ["plumbing", "heating", "electrical", "general"];
 const $ = id => document.getElementById(id);
-let ws, stream, context, processor, playAt = 0, playing = [];
+let ws, stream, context, processor, speaker, playAt = 0, playing = [];
 let view = { ...NOBODY }; // what this call may show, sent by the server
 let trade = "plumbing", week = 0;
 let jump = false; // set when Claire offers new times, to move to that week once
@@ -116,6 +116,37 @@ function downsample(input, fromRate) {
   return out;
 }
 
+const loudness = samples => Math.sqrt(samples.reduce((sum, s) => sum + s * s, 0) / samples.length);
+
+// Stops Claire hearing herself through your speakers. The browser's own echo cancellation needs
+// a few seconds to settle, and in that time she once answered her own greeting.
+// While she speaks, the microphone counts only if it is clearly louder than her echo.
+function echoGuard() {
+  let echo = .7;     // how loud her echo gets, compared with what is played. Learned as she speaks.
+  let played = [];   // her recent loudness, because the echo arrives late
+  let held = [];     // the last few blocked sounds, so your first word isn't cut off
+  let loud = 0, open = 0;
+  return (mic, playing) => {
+    played = [...played.slice(-5), loudness(playing)];
+    const claire = Math.max(...played), you = loudness(mic);
+    if (claire < .003) { held = []; loud = open = 0; return [mic]; }
+    if (you > Math.max(.015, claire * echo * 1.6)) loud++;
+    else {
+      loud = 0;
+      if (!open) echo = Math.max(you / claire, echo * .95); // up at once, down slowly
+    }
+    if (loud >= 2) open = 8;  // about 0.7 seconds, so gaps between your words get through
+    if (open) {
+      open--;
+      const sounds = [...held, mic];
+      held = [];
+      return sounds;
+    }
+    held = [...held.slice(-2), mic];
+    return [new Float32Array(mic.length)];
+  };
+}
+
 function play(base64) {
   const bytes = atob(base64);
   if (!bytes.length) return;
@@ -124,7 +155,7 @@ function play(base64) {
   for (let i = 0; i < bytes.length; i++) samples[i] = fromMulaw(bytes.charCodeAt(i));
   const source = context.createBufferSource();
   source.buffer = buffer;
-  source.connect(context.destination);
+  source.connect(speaker);
   playAt = Math.max(playAt, context.currentTime);
   source.start(playAt);
   playAt += buffer.duration;
@@ -239,6 +270,7 @@ function showView(data) {
 }
 
 function showEvent(e) {
+  if (e.type !== "Error" && !e.content.trim()) return; // a noise with no words in it
   const line = make("p", "", e.role === "user" ? "you" : "");
   line.append(make("small", e.type === "Error" ? "Error" : e.role === "user" ? "You" : "Claire"));
   line.append(e.type === "Error" ? e.description : e.content.replace(/ *\(slot_id \d+\)/, ""));
@@ -266,6 +298,9 @@ async function start() {
     return;
   }
   context = new AudioContext();
+  speaker = context.createAnalyser();
+  speaker.fftSize = 4096;
+  speaker.connect(context.destination);
   ws = new WebSocket(`ws://${location.host}/ws`);
   $("stop").disabled = false;
   $("status").textContent = "Connecting…";
@@ -274,13 +309,17 @@ async function start() {
     ws.send(JSON.stringify({ event: "start", start: { streamSid: "browser" } }));
     const mic = context.createMediaStreamSource(stream);
     processor = context.createScriptProcessor(4096, 1, 1);
+    const withoutEcho = echoGuard(), playingNow = new Float32Array(speaker.fftSize);
     processor.onaudioprocess = event => {
       if (ws.readyState !== WebSocket.OPEN) return;
-      const bytes = downsample(event.inputBuffer.getChannelData(0), context.sampleRate);
-      ws.send(JSON.stringify({
-        event: "media",
-        media: { track: "inbound", payload: btoa(String.fromCharCode(...bytes)) }
-      }));
+      speaker.getFloatTimeDomainData(playingNow);
+      for (const sound of withoutEcho(event.inputBuffer.getChannelData(0).slice(), playingNow)) {
+        const bytes = downsample(sound, context.sampleRate);
+        ws.send(JSON.stringify({
+          event: "media",
+          media: { track: "inbound", payload: btoa(String.fromCharCode(...bytes)) }
+        }));
+      }
     };
     mic.connect(processor);
     processor.connect(context.destination);

@@ -8,6 +8,7 @@ from datetime import datetime
 import websockets
 from dotenv import load_dotenv
 
+import database
 from call import Call
 from call_log import CallLog
 
@@ -32,6 +33,11 @@ def load_config():
     # The model doesn't know today's date, so "tomorrow" would be a guess.
     think = config["agent"]["think"]
     think["prompt"] = think["prompt"].replace("{now}", f"{datetime.now():%A, %Y-%m-%d, %H:%M}")
+    # Listen out for tenants' names: "Priya" was once heard as "Brianna". Deepgram limits how
+    # many words can be listed, so a much bigger building would need a shorter list.
+    with database.connect() as db:
+        names = [row["name"] for row in db.execute("SELECT name FROM tenants LIMIT 50")]
+    config["agent"]["listen"]["provider"]["keyterms"] += names
     return config
 
 

@@ -18,6 +18,12 @@ YES = re.compile(r"^\W*(yes|yeah|yep|yup|sure|correct|right|please do|go ahead)\
 DAY = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow)\b", re.I)
 WANTS_DAY = re.compile(r"\b(any ?time|free|works?|available|come|visit|possible|fine|great|good|suits?|prefer|how about)\b", re.I)
 NOT_WANTED = re.compile(r"\b(since|last|until|except|not|can't|cannot|don't|started|every|yesterday)\b", re.I)
+MOVE = re.compile(r"\b(re-?schedul\w*|mov(e|ing)|chang(e|ing)|switch|push|different (time|day)|another (time|day)|new time)\b", re.I)
+VISIT = re.compile(r"\b(visit|appointment|booking)\b", re.I)
+DIGITS = {word: str(n) for n, word in enumerate(
+    "zero one two three four five six seven eight nine".split())} | {"oh": "0", "o": "0"}
+REPEATS = {"double": 2, "triple": 3}
+FILLERS = {"um", "uh", "and", "then", "dash"}
 NEEDS_TENANT = {"book_repair", "find_visits", "cancel_visit", "reschedule_visit"}
 
 
@@ -29,6 +35,67 @@ def day_wanted(words):
     return days.pop() if len(days) == 1 else None
 
 
+def digits_in(words):
+    """The digits someone read out, such as "five five five, oh one oh", or "" if there are none."""
+    runs, times = [""], 1
+    tokens = [t for t in re.findall(r"[a-z]+|\d", words.lower()) if t not in FILLERS]
+    for token in tokens:
+        if token in REPEATS:
+            times = REPEATS[token]
+            continue
+        digit = DIGITS.get(token, token if token.isdigit() else None)
+        if digit:
+            runs[-1] += digit * times
+        elif runs[-1]:
+            runs.append("")
+        times = 1
+    longest = max(runs, key=len)
+    # "One of my sinks" isn't a phone number, but "one" on its own can be the end of one.
+    only_digits = all(t in DIGITS or t in REPEATS or t.isdigit() for t in tokens)
+    return longest if len(longest) >= 3 or only_digits else ""
+
+
+def digit_answers(said):
+    """The digits in each answer that had any, without a leading "+1" or "Oh, five..."."""
+    pieces = [digits for digits in map(digits_in, said) if digits]
+    return [p[1:] if len(p) == 11 and p[0] in "01" else p for p in pieces]
+
+
+def number_at_the_end(pieces):
+    """The phone number that the last few answers add up to, or None."""
+    number = ""
+    for piece in reversed(pieces):
+        number = piece + number
+        if len(number) >= 10:
+            return number if len(number) == 10 else None
+
+
+def phones_heard(said):
+    """Every full phone number the caller read out, newest first, even if they paused partway.
+
+    Only whole answers are joined, so "555 010", "0101", "555", "0101" gives the first number
+    and never a mixture of the two attempts.
+    """
+    pieces = digit_answers(said)
+    numbers = [number_at_the_end(pieces[:end]) for end in range(len(pieces), 0, -1)]
+    return [n for n in dict.fromkeys(numbers) if n]
+
+
+def unfinished_number(said):
+    """The digits said since the last full number, if they have started again. Otherwise ""."""
+    pieces, rest = digit_answers(said), ""
+    while pieces and not number_at_the_end(pieces):
+        rest = pieces.pop() + rest
+    return rest if pieces and len(rest) < 10 else ""
+
+
+def names_said(heard):
+    """Short answers that could be a name, newest first, without words like "No, it's"."""
+    names = [re.sub(r"\b(no|sorry|it's|it is|i'm|my name is|actually|not)\b|[^\w\s'-]", " ", words, flags=re.I).split()
+             for words in reversed(heard) if not re.search(r"\d", words) and not digits_in(words)]
+    return [" ".join(name) for name in names if 1 <= len(name) <= 3]
+
+
 class Call:
     def __init__(self):
         self.tenant_id = None
@@ -36,10 +103,12 @@ class Call:
         self.trade = None    # the kind of repair being discussed
         self.offered = []    # slot_ids of the times most recently found
         self.last_heard = ""
+        self.heard = []      # everything the caller has said
         self.last_said = ""  # everything Claire has said since then
         self.asked_to_cancel = False
         self.urgency = "non_emergency"
         self.failed_reports = 0
+        self.new_problem = False  # reported in this call and not booked yet
         self.results = {}    # results Deepgram hasn't confirmed yet, by function call id
 
     def hear(self, role, text):
@@ -47,8 +116,11 @@ class Call:
 
         The model sometimes says "I'll report this as an emergency" and then does nothing.
         """
+        if not text.strip():
+            return  # a noise with no words in it
         if role == "user":
             self.last_heard = text
+            self.heard.append(text)
             # "It's fixed now", "Would you like to cancel the visit?", "Yes" counts as well.
             agreed = CANCEL.search(self.last_said) and YES.search(text)
             if (CANCEL.search(text) or agreed) and not KEEP.search(text):
@@ -80,6 +152,12 @@ class Call:
                 return {"error": "Nothing was done because you don't know who is calling. Ask for "
                                  "their name and phone number, use find_tenant, then try again."}
             arguments["tenant_id"] = self.tenant_id
+        if name == "find_tenant":
+            # The model once turned a number it had heard correctly into the wrong digits.
+            so_far = "".join(digit_answers(self.heard))
+            passed = "".join(arguments.get("phone") or [])
+            numbers = phones_heard(self.heard) or [so_far if 0 < len(so_far) < 10 else passed]
+            arguments["phone"] = [numbers[0]]
         if name == "report_problem":
             arguments.update(tenant_id=self.tenant_id, alert_id=self.alert_id)
             if arguments.get("kind") not in urgency.SAY_FIRST:
@@ -94,18 +172,43 @@ class Call:
             arguments["problem"] = arguments.get("problem") or self.last_heard
         if name == "book_repair":
             arguments["urgency"] = self.urgency
+        asked_to_move = any(MOVE.search(words) and VISIT.search(words) for words in self.heard)
+        if name == "reschedule_visit" and self.new_problem and not asked_to_move:
+            # A caller choosing a time for a new problem said "can I change it to Thursday?", and
+            # it moved the visit they already had for something else.
+            return {"error": "Nothing was changed. This time is for the new problem they called about, "
+                             "not for a visit they already have. Use book_repair now, with slot_id "
+                             f"{arguments.get('slot_id')}."}
         if name == "cancel_visit" and not self.wants_to_cancel():
             return {"error": "Nothing was cancelled, and the visit is still booked. The caller has "
                              "not clearly asked to cancel. Tell them the visit is staying as it is, "
                              "and offer to look at another day."}
 
         result = FUNCTION_MAP[name](**arguments)
+        if name == "find_tenant" and "error" in result:
+            # "Brianna." "No, Priya." The model once kept using the name it had misheard.
+            names = [arguments.get("name", ""), *names_said(self.heard)]
+            tries = (FUNCTION_MAP[name](phone=[n], name=who) for n in numbers for who in names)
+            result = next((t for t in tries if "error" not in t), result)
+            rest = unfinished_number(self.heard)
+            if "error" in result and rest:  # they are saying it again, so let them finish
+                result = FUNCTION_MAP[name](phone=[rest], name=arguments.get("name", ""))
         if "error" not in result:
             self.remember(name, arguments, result)
             if result.get("open_times") and self.tenant_id is None:
                 # It once said "I've scheduled a visit" before it knew who was calling.
                 result["next"] = ("Nothing is booked yet. You can say whether the day they asked for is open, "
                                   "but ask for their name and phone number now, before they choose a time.")
+            elif self.tenant_id and name in ("find_tenant", "report_problem", "check_open_times"):
+                # Code says which case this is. Given both rules at once, it told a caller with a new
+                # problem that their visit was "staying at its old time". They had no visit.
+                if self.new_problem:
+                    result["next"] = ("Nothing is booked for this problem. If they turn a time down, it is "
+                                      "still not booked: offer another time or day. If none suits them, "
+                                      "say \"Okay, nothing is booked for this yet.\"")
+                elif name == "check_open_times":
+                    result["next"] = ("If they already have a visit and no new time suits them, do not cancel "
+                                      "it: tell them it is staying at its old time, and offer another day.")
         elif name == "report_problem":
             self.failed_reports += 1
         return result
@@ -115,10 +218,11 @@ class Call:
             self.tenant_id = result["tenant_id"]
             if self.alert_id:
                 alert_on_call(tenant_id=self.tenant_id, alert_id=self.alert_id)
-                result["say_exactly"] = ("Thank you. Our on-call person has your name and address now. "
+                result["say_exactly"] = (f"Thank you, {result['name'].split()[0]}. Our on-call person has your name and address now. "
                                          "Is there anything else they should know?")
         if name == "report_problem":
             self.failed_reports = 0
+            self.new_problem = True
             self.trade = arguments["trade"]
             self.urgency = result["urgency"]
             self.alert_id = result.get("alert_id", self.alert_id)
@@ -132,6 +236,8 @@ class Call:
             self.offered = [t["slot_id"] for t in result["open_times"]]
         if name in ("book_repair", "reschedule_visit"):
             self.offered = []
+        if name == "book_repair":
+            self.new_problem = False
 
     def view(self):
         """What the tenant's page may show: nothing personal until they are identified."""

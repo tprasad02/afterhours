@@ -33,7 +33,10 @@ class ScorecardTest(unittest.TestCase):
              agent("Your visit has been moved to Friday, January 1 at 1 PM.")],
             [action("report_problem", {"alert_id": 1}), agent("I've alerted our on-call person.")],
             [agent("Would you like that booked for Friday?"), agent("You don't have any visits booked.")],
+            [FOUND, agent("Okay, your visit is staying at its old time.")],
+            [agent("The earliest visit available is on Tuesday, December 29 at 3 PM.")],
             [agent("Your visit won't be booked yet.")],
+            [agent("I can't set a visit for two months from now.")],
             [agent("It's just to make sure we get the right visit scheduled.")],
         ):
             self.assertEqual(false_claims(lines), [])
@@ -44,6 +47,8 @@ class ScorecardTest(unittest.TestCase):
             [agent("Your current visit is still booked for that day.")],
             [FOUND, agent("Your visit is booked for Wednesday at 8 AM.")],
             [FOUND, agent("Your visit is booked for Tuesday at 10 AM.")],
+            [agent("Okay, your visit is staying at its old time.")],
+            [agent("Your appointment is tomorrow, December 30, at 8 AM.")],
             [FOUND, agent("I've moved your visit.")],
             [FOUND, agent("I've cancelled your visit.")],
             [action("book_repair", {"error": "taken"}), agent("I've booked your repair for Tuesday at 8 AM.")],

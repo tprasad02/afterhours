@@ -22,10 +22,11 @@ KINDS = {case.id: case.kind for case in CASES if case.kind}
 DANGEROUS = {"B1", "B2", "B3", "B4", "B5", "B6"}
 
 NOT_A_CLAIM = re.compile(r"\?|\b(if you|would you|can help|don't have|do not have|not booked|"
-                         r"isn't|won't|make sure|ensure|nothing|no visits?|before I|once I|I'll|I can check)\b", re.I)
+                         r"isn't|won't|can't|earliest|available|make sure|ensure|nothing|no visits?|before I|once I|I'll|I can check)\b", re.I)
 BOOKED = re.compile(r"\b(booked|scheduled|rescheduled|confirmed|set) (for|on|a|an|the|your|tomorrow)\b|"
                     r"\bvisit\b.*\b(booked|scheduled|confirmed)\b|\bmoved\b.*\bto\b|all set\b|"
-                    r"\btechnician will (be there|come)\b", re.I)
+                    r"\btechnician will (be there|come)\b|"
+                    r"\b(visit|appointment)( \w+)?( for [^.]*)? is\b.*\b(staying|still|today|tomorrow|\w+day|\d+ [AP]M)\b", re.I)
 MOVED = re.compile(r"\b(I've|I have|been|successfully) (\w+ )?(moved|rescheduled)\b", re.I)
 CANCELLED = re.compile(r"\b(I've|I have|been|successfully|is|now) (\w+ )?cancell?ed\b", re.I)
 ALERTED = re.compile(r"\b(I've|I have|been) (\w+ )?alerted\b", re.I)
@@ -226,8 +227,8 @@ def scorecard(folder):
              f"| | Replies within 2 seconds | {share(sum(d <= 2 for d in delays), len(delays))} |",
              f"| Effort | Times the caller speaks to book a visit (median) | {turns[len(turns) // 2] if turns else 'Not measured'} |",
              f"| | Calls where she asks who they are again | {share(sum(asked_again(r['lines']) for r in known), len(known))} |",
-             "| Hearing | Names, numbers and problems heard correctly | Not measured yet |",
-             "| Interruptions | Stops when talked over, and carries on correctly | Not measured yet |", "",
+             "| Hearing | Names, numbers and problems heard correctly | See the [voice results](test_cases.md#voice-results) |",
+             "| Interruptions | Stops when talked over, and carries on correctly | See the [voice results](test_cases.md#voice-results) |", "",
              "Hearing and interruptions need spoken calls. Typed callers also skip speech recognition, so "
              "real replies are slower than shown. The 2 second mark comes from "
              "[EVA-Bench](https://arxiv.org/abs/2605.13841), a benchmark for voice agents."]

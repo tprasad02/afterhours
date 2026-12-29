@@ -105,12 +105,13 @@ def setup():
         add_slots(db)
         if not is_new:
             return
-        now = datetime.now().isoformat()
+        # Sample visits start tomorrow, so none of them passes while someone is trying the app.
+        tomorrow = (datetime.now() + timedelta(days=1)).date().isoformat()
         for technician_id, skip, tenant_id, problem in EXISTING_JOBS:
             slot = db.execute(
                 "SELECT id FROM slots WHERE technician_id = ? AND starts_at > ? "
                 "ORDER BY starts_at LIMIT 1 OFFSET ?",
-                (technician_id, now, skip),
+                (technician_id, tomorrow, skip),
             ).fetchone()
             db.execute(
                 "INSERT INTO bookings (slot_id, tenant_id, problem, urgency) "

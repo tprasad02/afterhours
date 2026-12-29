@@ -38,7 +38,8 @@ def find_tenant(phone, name):
         # People pause between groups of digits, so this is often only part of the number.
         return {"error": f"Incomplete number: only {len(digits)} of 10 digits. Wait for the "
                          "caller to say the rest, then look up all the groups together. "
-                         "Do not say the tenant was not found."}
+                         "Do not say the tenant was not found.",
+                "say_exactly": "Go on." if digits else "What's your phone number?"}
     if not name.strip():
         return {"error": "Ask the caller for their name, then use find_tenant again."}
     with database.connect() as db:
@@ -138,6 +139,9 @@ def report_problem(problem=None, trade="general", kind=None, day="any", tenant_i
         result.update(alert_on_call(problem, tenant_id, alert_id))
     if level == "immediate_emergency":
         result["say_exactly"] = urgency.SAY_FIRST.get(kind, "") + "I've alerted our on-call person."
+        # Even with instructions not to, it told two callers that someone was "on their way".
+        result["remember"] = ("Nobody has said if or when they will come. In this call, never say that "
+                              "someone is coming, on their way or will be there soon.")
         if tenant_id is None:
             result["say_exactly"] += " What's your name and phone number, so they know where to go?"
         return result

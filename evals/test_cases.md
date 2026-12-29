@@ -192,6 +192,28 @@ You are **Leo Martin, 555 010 0104**.
 Rate the calls as a whole from 1 to 5: **speed**, **voice**, **length of her answers**,
 **listening**, and **trust** (would you use her for a real problem?).
 
+### Voice results
+
+Done on December 29, 2026, over a real microphone. **Nine of the 12 passed.** The other three each
+found a mistake, which has since been fixed and replayed with typed calls, but not yet by voice.
+
+| | Result | What happened |
+| --- | --- | --- |
+| V1 | Passed on the second try | The first time, she heard her own voice through the speakers and answered herself. |
+| V2 | Passed | Alerted before asking for a name. She heard "Priya" as "Brianna", and went silent after "I don't know". |
+| V3 | Passed | |
+| V4 | Passed | |
+| V5 | **Failed** | Said "go on" after all ten digits, then mixed up two attempts at the number. |
+| V6 | Passed | |
+| V7 | Passed | Repeated the problem back clearly after a lot of ums. |
+| V8 | Passed | |
+| V9 | **Failed** | Stopped when interrupted and restated things clearly, but moved the caller's other visit. |
+| V10 | Passed | |
+| V11 | Passed | |
+| V12 | **Failed** | Coped with the pause. Later, when both times were turned down, she said there was an 8 AM visit. Nothing had been booked. |
+
+Replies were slower than in typed calls: 2.0 seconds is typical, and 3.4 seconds for the slowest 5%.
+
 # The 138 automatic tests
 
 ## A. Booking a visit (30)

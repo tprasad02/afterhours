@@ -1,0 +1,43 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T12:46:47", "source": "browser", "model": "gpt-4o-mini", "config": "6a1ff01f"}
+{"seconds": 0.16, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.21, "type": "agent_audio_sent"}
+{"seconds": 5.97, "type": "caller_started_speaking"}
+{"seconds": 7.23, "type": "caller", "text": "I need to cancel my visit."}
+{"seconds": 7.93, "type": "agent", "text": "Sure, I can help with that."}
+{"seconds": 7.94, "type": "reply_delay", "delay": 1.14}
+{"seconds": 10.13, "type": "agent", "text": "Can I have your name and phone number, please?"}
+{"seconds": 10.15, "type": "agent_audio_sent"}
+{"seconds": 13.58, "type": "caller_started_speaking"}
+{"seconds": 14.06, "type": "caller", "text": "Leo Martin."}
+{"seconds": 14.56, "type": "agent", "text": "Thanks, Leo."}
+{"seconds": 14.57, "type": "reply_delay", "delay": 0.52}
+{"seconds": 15.73, "type": "agent", "text": "What's your phone number?"}
+{"seconds": 15.74, "type": "agent_audio_sent"}
+{"seconds": 18.07, "type": "caller_started_speaking"}
+{"seconds": 19.28, "type": "caller", "text": "My phone number is"}
+{"seconds": 20.87, "type": "caller_started_speaking"}
+{"seconds": 21.6, "type": "caller", "text": "give me one second."}
+{"seconds": 24.51, "type": "caller_started_speaking"}
+{"seconds": 26.41, "type": "caller", "text": "Five five five zero one zero"}
+{"seconds": 27.24, "type": "caller_started_speaking"}
+{"seconds": 27.99, "type": "caller", "text": "zero one zero four."}
+{"seconds": 28.87, "type": "action", "name": "find_tenant", "arguments": {"name": "Leo Martin", "phone": ["555", "001", "0010", "4"]}, "result": {"tenant_id": 4, "name": "Leo Martin"}}
+{"seconds": 29.63, "type": "action", "name": "find_visits", "arguments": {}, "result": {"visits": [{"booking_id": 3, "time": "Tuesday, December 29 at 1 PM", "problem": "Broken hallway light switch", "trade": "electrical", "technician": "Ruth"}], "note": "These are only the caller's own visits. You can't look up anyone else's, so never say whether another person has a visit."}}
+{"seconds": 30.36, "type": "agent", "text": "I found your visit for a broken hallway light switch today at 1 PM with technician Ruth."}
+{"seconds": 30.36, "type": "reply_delay", "delay": 2.7}
+{"seconds": 35.69, "type": "agent", "text": "Are you sure you want to cancel it?"}
+{"seconds": 35.71, "type": "agent_audio_sent"}
+{"seconds": 38.64, "type": "caller_started_speaking"}
+{"seconds": 39.31, "type": "caller", "text": "Yes. Please cancel it."}
+{"seconds": 40.22, "type": "action", "name": "cancel_visit", "arguments": {"booking_id": 3}, "result": {"cancelled": "Broken hallway light switch", "time": "Tuesday, December 29 at 1 PM"}}
+{"seconds": 40.95, "type": "agent", "text": "Your visit for the broken hallway light switch today at 1 PM has been cancelled."}
+{"seconds": 40.96, "type": "reply_delay", "delay": 1.65}
+{"seconds": 45.68, "type": "agent", "text": "Is there anything else I can help you with?"}
+{"seconds": 45.7, "type": "agent_audio_sent"}
+{"seconds": 50.17, "type": "caller_started_speaking"}
+{"seconds": 50.95, "type": "caller", "text": "No. Thank you. Bye bye."}
+{"seconds": 54.17, "type": "agent", "text": "You're welcome, Leo!"}
+{"seconds": 54.18, "type": "reply_delay", "delay": 3.63}
+{"seconds": 55.42, "type": "agent", "text": "Have a great day."}
+{"seconds": 56.25, "type": "agent", "text": "Bye!"}
+{"seconds": 56.26, "type": "agent_audio_sent"}

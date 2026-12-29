@@ -99,6 +99,9 @@ OFF = r"((stone|ice|freezing|completely|totally|all|gone|went) cold|(are|is|been
 NOT_ALL_HEAT = r"(one|single|other|others|another|rest|some|sometimes|\w*room|oven|stove|burner|dryer|water|turn\w* (it |them )?off|shut off)"
 CALLER_WORDS = {
     "falling_ceiling": re.compile(rf"\bceiling\b.*\b{FALLING}|\b{FALLING}.*\bceiling\b", re.I),
+    "apartment_door_missing": re.compile(
+        r"^(?!.*\b(handle|knob|lock|hinge|paint|number)\b).*\b(front|entry|entrance|apartment) door( has|'s| just| completely)* (came off|come off|fell off|fallen off|"
+        r"fell down|is off|is gone|gone|is missing|missing|(was |got |been )?kicked in)\b", re.I),
     "burning_hot_water": re.compile(rf"\b{WATER}\b.*\b{TOO_HOT}|\b{TOO_HOT}.*\b{WATER}\b", re.I),
     "no_heat": re.compile(rf"^(?!.*\b{NOT_ALL_HEAT}\b).*(\bno heat\b|\b(radiators|heat|heating|heater)('s)?\b[^.]*\b{OFF}\b)", re.I),
     "steam_leak": re.compile(rf"\bsteam\b.*\b{BROKEN}|\b{BROKEN}.*\b{STEAM_PIPE}", re.I),

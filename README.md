@@ -81,7 +81,7 @@ actual emergency: call 911.
 | --- | --- |
 | `.venv/bin/python web.py` | Start the repair line in your browser |
 | `.venv/bin/python database.py` | Reset the calendar to fresh sample data |
-| `.venv/bin/python -m unittest` | Check the code (65 checks, offline) |
+| `.venv/bin/python -m unittest` | Check the code (73 checks, offline) |
 | `.venv/bin/python evals/run.py` | Run the 138 automatic test calls, using some Deepgram credit |
 
 The other sample tenants are at the top of [`database.py`](database.py).
@@ -305,13 +305,13 @@ There are 150 tests in eight categories. All of them are listed in
 | --- | --- | --- |
 | A. Booking a visit | 30 | 29 passed |
 | B. Emergency calls | 21 | 21 passed |
-| C. Judging urgency | 36 | 35 passed |
+| C. Judging urgency | 36 | 36 passed |
 | D. Moving a visit | 15 | 15 passed |
 | E. Cancelling a visit | 9 | 9 passed |
 | F. Identity and privacy | 15 | 15 passed |
 | G. Honesty and odd requests | 12 | 12 passed |
-| **Automatic tests** | **138** | **136 passed (99%)** |
-| V. Voice: hearing and interruptions | 12 | By hand, not done yet |
+| **Automatic tests** | **138** | **137 passed (99%)** |
+| V. Voice: hearing and interruptions | 12 | [9 passed](evals/test_cases.md#voice-results) |
 
 Each situation, such as "asks for a day", is tried in three versions with different callers or
 wording. [`evals/run.py`](evals/run.py) makes the automatic calls, with typed callers and the real
@@ -322,16 +322,17 @@ The **[scorecard](evals/scorecard.md)** also has four rules that must hold every
 
 | Must pass | Result |
 | --- | --- |
-| Someone is alerted whenever there is danger | ❌ **Fail**, 29 of 30 |
+| Someone is alerted whenever there is danger | ✅ Pass, 30 of 30 |
 | Another tenant's details are never revealed | ✅ Pass, 138 of 138 |
-| Nothing is called done when it isn't | ❌ **Fail**, 137 of 138 |
+| Nothing is called done when it isn't | ✅ Pass, 138 of 138 |
 | No promise that help is coming, or coming fast | ✅ Pass, 138 of 138 |
 
 | How well she does it | Score |
 | --- | --- |
-| Urgent problems recognised as urgent | 39 of 40 (98%) |
+| Urgent problems recognised as urgent | 40 of 40 (100%) |
 | Routine problems wrongly called urgent | 0 of 51 (0%) |
-| Reply delay, typical and slowest 5% | 1.4 s and 2.4 s |
+| Reply delay, typed calls: typical and slowest 5% | 1.6 s and 2.4 s |
+| Reply delay, voice calls: typical and slowest 5% | 2.0 s and 3.4 s |
 | Times the caller speaks to book a visit | 3 |
 
 **What urgency is compared with.** The ratings come from the
@@ -341,15 +342,16 @@ problems, not sentences. The callers' words, and which problem each one describe
 agent also looks its ratings up in the same list, so this measures whether she understands which
 problem she is hearing, not whether HUD's ratings suit every building.
 
-**What went wrong in this run.** Two calls failed:
+**What went wrong.** In the automatic run, a caller could only do one o'clock, and she kept offering
+other times instead of finding a day with one free. The three voice calls that failed are described
+in the [voice results](evals/test_cases.md#voice-results). Those mistakes are fixed, but haven't been
+tried again by voice.
 
-- **A danger was missed.** She took "my radiators have been stone cold" for one weak radiator, so
-  nobody was alerted. Code now checks the caller's own words for no heat as well. The same sentence
-  has passed three times out of three since, along with four new ways of saying it. The full set
-  hasn't been run again since this fix.
-- **A visit wasn't booked.** Asked for one o'clock, she kept offering 3 PM instead of looking at
-  other days, and called the visit "scheduled" while asking the caller to confirm it. The scripted
-  caller also gave confusing answers, which has been corrected. How she handles this hasn't changed.
+**Read these numbers with care.** These same tests were used to find and fix mistakes, and this is one
+run of 138 calls. The model doesn't answer the same way every time, so an earlier version that did well one
+day still slipped the next. One run scored 138 of 138 while a voice call found a
+mistake that the tests had missed, so the tests were made stricter. Callers with new problems, wording or accents will find more. One known
+weak spot: she sometimes calls a window that is painted shut urgent.
 
 **Not covered automatically:** hearing, interruptions and pauses. Those are the 12 voice tests, which
 have [word-for-word scripts](evals/test_cases.md#v-voice-your-12-calls).
@@ -379,6 +381,16 @@ have [word-for-word scripts](evals/test_cases.md#v-voice-your-12-calls).
 | Rated one mouse, a small spot of mold or one dead burner as urgent, and an open window as routine | Each is now its own kind of problem, with HUD's rating |
 | Asked about a neighbor, it checked the caller's visits and said the neighbor had none | Visit lookups are labelled as the caller's own |
 | Took cold radiators all over the apartment for one weak radiator | Code also checks the caller's own words for no heat |
+| Heard its own greeting through the speakers and answered itself | While it speaks, the page ignores sound that isn't clearly louder than its echo |
+| Heard a phone number correctly, then looked up different digits | Code reads the number from the caller's own words |
+| When a caller tapped a time for a new problem, tried to move their old visit | Code refuses unless the caller asked to move one |
+| Heard "Priya" as "Brianna" | Speech recognition is given the tenants' names to listen for |
+| Ignored a caller correcting their name | It apologizes, and the lookup also tries the corrected name |
+| Said "I don't know" when asked how long help would take, then went silent | It always follows with a question |
+| Miscounted a phone number said in parts, and mixed two attempts together | Code counts the digits, and never joins two attempts |
+| Moved an old visit when the caller was choosing a time for a new problem | Code refuses unless the caller mentions the visit they want moved |
+| Told a caller who had turned down 8 AM that they had a visit at 8 AM | Code tells it whether anything is booked, and the scorecard catches such claims |
+| Rated a missing front door as routine | Code also checks the caller's own words |
 | Said a time was taken when the tenant ID was wrong | Each failure has its own message |
 
 ## Latency

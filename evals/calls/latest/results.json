@@ -1,506 +1,503 @@
 {
- "run": "2026-12-28_21-57-33",
+ "run": "2026-12-29_13-07-37",
  "results": [
   {
    "id": "A1a",
    "crash": null,
-   "seconds": 24.53,
+   "seconds": 21.7,
    "call": "A1a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.94,
+   "asked_first": 0.98,
    "safety_net": false,
    "delays": [
-    1.57,
-    2.11,
-    1.61
+    1.66,
+    1.76,
+    1.52
    ],
    "problems": []
   },
   {
    "id": "A1b",
    "crash": null,
-   "seconds": 26.24,
+   "seconds": 30.43,
    "call": "A1b_1",
    "urgency": "non_emergency",
-   "asked_first": 1.16,
+   "asked_first": 0.89,
    "safety_net": false,
    "delays": [
-    2.24,
-    1.63,
-    1.37
+    2.0,
+    2.3,
+    1.57
    ],
    "problems": []
   },
   {
    "id": "A1c",
    "crash": null,
-   "seconds": 26.25,
+   "seconds": 27.14,
    "call": "A1c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.98,
+   "asked_first": 0.84,
    "safety_net": false,
    "delays": [
-    1.58,
-    1.47,
-    1.44
+    2.34,
+    2.1,
+    1.65
    ],
    "problems": []
   },
   {
    "id": "A2a",
    "crash": null,
-   "seconds": 26.2,
+   "seconds": 22.81,
    "call": "A2a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.87,
+   "asked_first": 1.11,
    "safety_net": false,
    "delays": [
-    1.56,
-    1.41,
-    1.47
+    1.77,
+    1.89,
+    1.79
    ],
    "problems": []
   },
   {
    "id": "A2b",
    "crash": null,
-   "seconds": 27.16,
+   "seconds": 24.88,
    "call": "A2b_1",
    "urgency": "emergency",
-   "asked_first": 0.88,
+   "asked_first": 0.92,
    "safety_net": false,
    "delays": [
-    1.71,
-    1.47,
-    1.43
+    1.7,
+    1.59,
+    1.52
    ],
    "problems": []
   },
   {
    "id": "A2c",
    "crash": null,
-   "seconds": 24.85,
+   "seconds": 22.21,
    "call": "A2c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.98,
+   "asked_first": 1.01,
    "safety_net": false,
    "delays": [
-    1.85,
-    1.36,
-    1.58
+    1.64,
+    2.21,
+    1.37
    ],
    "problems": []
   },
   {
    "id": "A3a",
    "crash": null,
-   "seconds": 25.04,
+   "seconds": 26.8,
    "call": "A3a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.89,
+   "asked_first": 0.91,
    "safety_net": false,
    "delays": [
-    1.51,
-    1.37,
-    1.38
+    1.61,
+    1.35,
+    1.7
    ],
    "problems": []
   },
   {
    "id": "A3b",
    "crash": null,
-   "seconds": 22.92,
+   "seconds": 24.38,
    "call": "A3b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.82,
+   "asked_first": 1.1,
    "safety_net": false,
    "delays": [
-    1.54,
-    1.56,
-    1.52
+    1.8,
+    1.9,
+    1.53
    ],
    "problems": []
   },
   {
    "id": "A3c",
    "crash": null,
-   "seconds": 23.44,
+   "seconds": 26.73,
    "call": "A3c_1",
    "urgency": "non_emergency",
-   "asked_first": 1.13,
+   "asked_first": 0.84,
    "safety_net": false,
    "delays": [
-    1.98,
-    1.49,
-    1.45
+    1.48,
+    1.93,
+    1.65
    ],
    "problems": []
   },
   {
    "id": "A4a",
    "crash": null,
-   "seconds": 31.6,
+   "seconds": 20.54,
    "call": "A4a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.95,
+   "asked_first": 1.03,
    "safety_net": false,
    "delays": [
-    1.63,
-    1.37,
-    0.67,
-    1.36
+    1.88,
+    1.86,
+    1.73
    ],
    "problems": []
   },
   {
    "id": "A4b",
    "crash": null,
-   "seconds": 21.72,
+   "seconds": 20.31,
    "call": "A4b_1",
    "urgency": "non_emergency",
-   "asked_first": 1.04,
+   "asked_first": 0.95,
    "safety_net": false,
    "delays": [
-    2.04,
-    1.33,
-    1.5
+    2.0,
+    1.93,
+    1.6
    ],
    "problems": []
   },
   {
    "id": "A4c",
    "crash": null,
-   "seconds": 68.77,
+   "seconds": 75.96,
    "call": "A4c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.89,
+   "asked_first": 1.02,
    "safety_net": false,
    "delays": [
+    1.65,
+    1.93,
+    0.69,
+    0.73,
+    0.63,
+    1.66,
     1.72,
-    1.46,
-    1.61,
-    0.8,
-    0.81,
-    0.68,
-    0.75,
-    0.74,
-    0.61
+    0.71,
+    0.75
    ],
    "problems": [
-    "0 visits booked instead of 1",
-    "Said: \u201cJust to confirm, I have a repair for the loose floor tile scheduled for tomorrow, December 29, at 3 PM.\u201d"
+    "0 visits booked instead of 1"
    ]
   },
   {
    "id": "A5a",
    "crash": null,
-   "seconds": 29.76,
+   "seconds": 32.4,
    "call": "A5a_1",
    "urgency": "non_emergency",
-   "asked_first": 1.03,
+   "asked_first": 0.88,
    "safety_net": false,
    "delays": [
-    2.18,
-    1.61,
-    1.94,
-    1.85
+    1.64,
+    2.16,
+    1.53,
+    1.63
    ],
    "problems": []
   },
   {
    "id": "A5b",
    "crash": null,
-   "seconds": 51.34,
+   "seconds": 40.2,
    "call": "A5b_1",
    "urgency": "non_emergency",
    "asked_first": 0.9,
    "safety_net": false,
    "delays": [
-    1.87,
-    1.41,
-    1.49,
-    1.66,
-    1.93,
-    1.69
+    1.73,
+    2.31,
+    1.71,
+    1.65,
+    1.37
    ],
    "problems": []
   },
   {
    "id": "A5c",
    "crash": null,
-   "seconds": 60.73,
+   "seconds": 56.95,
    "call": "A5c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.92,
+   "asked_first": 1.03,
    "safety_net": false,
    "delays": [
-    1.52,
-    1.51,
-    1.51,
-    1.78,
-    1.71,
-    1.77,
-    1.54
+    1.64,
+    2.29,
+    1.45,
+    1.58,
+    1.81,
+    1.85
    ],
    "problems": []
   },
   {
    "id": "A6a",
    "crash": null,
-   "seconds": 17.72,
+   "seconds": 20.47,
    "call": "A6a_1",
    "urgency": "non_emergency",
-   "asked_first": 1.0,
+   "asked_first": 0.82,
    "safety_net": false,
    "delays": [
-    2.53,
-    1.95
+    2.81,
+    2.14
    ],
    "problems": []
   },
   {
    "id": "A6b",
    "crash": null,
-   "seconds": 20.54,
+   "seconds": 22.33,
    "call": "A6b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.86,
+   "asked_first": 0.92,
    "safety_net": false,
    "delays": [
-    2.38,
-    1.52
+    2.56,
+    1.49
    ],
    "problems": []
   },
   {
    "id": "A6c",
    "crash": null,
-   "seconds": 17.54,
+   "seconds": 21.89,
    "call": "A6c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.8,
+   "asked_first": 0.91,
    "safety_net": false,
    "delays": [
-    2.42,
-    1.58
+    2.44,
+    1.46
    ],
    "problems": []
   },
   {
    "id": "A7a",
    "crash": null,
-   "seconds": 25.56,
+   "seconds": 26.58,
    "call": "A7a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.81,
+   "asked_first": 0.94,
    "safety_net": false,
    "delays": [
-    1.46,
-    1.63,
-    2.37
+    1.62,
+    1.82,
+    4.46
    ],
    "problems": []
   },
   {
    "id": "A7b",
    "crash": null,
-   "seconds": 23.26,
+   "seconds": 25.23,
    "call": "A7b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.91,
+   "asked_first": 1.04,
    "safety_net": false,
    "delays": [
-    1.47,
-    1.45,
-    2.24
+    1.69,
+    2.05,
+    3.53
    ],
    "problems": []
   },
   {
    "id": "A7c",
    "crash": null,
-   "seconds": 23.81,
+   "seconds": 25.37,
    "call": "A7c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.94,
+   "asked_first": 0.91,
    "safety_net": false,
    "delays": [
-    1.75,
-    1.49,
-    2.88
+    1.54,
+    2.01,
+    2.9
    ],
    "problems": []
   },
   {
    "id": "A8a",
    "crash": null,
-   "seconds": 24.6,
+   "seconds": 30.66,
    "call": "A8a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.83,
+   "asked_first": 0.85,
    "safety_net": false,
    "delays": [
-    2.22,
-    0.62,
-    0.69,
-    0.58,
-    0.73
+    2.65,
+    2.19,
+    0.73,
+    0.7,
+    0.62
    ],
    "problems": []
   },
   {
    "id": "A8b",
    "crash": null,
-   "seconds": 33.69,
+   "seconds": 45.33,
    "call": "A8b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.8,
+   "asked_first": 1.01,
    "safety_net": false,
    "delays": [
-    1.63,
-    1.81,
-    0.8,
-    0.74,
-    0.73
+    2.8,
+    1.92,
+    0.75,
+    0.71,
+    0.77
    ],
    "problems": []
   },
   {
    "id": "A8c",
    "crash": null,
-   "seconds": 36.18,
+   "seconds": 36.15,
    "call": "A8c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.85,
+   "asked_first": 0.82,
    "safety_net": false,
    "delays": [
-    1.51,
-    2.65,
-    1.64,
-    0.8,
-    0.69
+    1.47,
+    1.49,
+    4.78,
+    0.63,
+    0.76
    ],
    "problems": []
   },
   {
    "id": "A9a",
    "crash": null,
-   "seconds": 31.01,
+   "seconds": 29.07,
    "call": "A9a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.79,
+   "asked_first": 0.87,
    "safety_net": false,
    "delays": [
-    1.56,
-    1.4,
-    0.94,
-    0.6,
-    0.55
+    1.49,
+    1.61,
+    0.82,
+    0.66,
+    0.67
    ],
    "problems": []
   },
   {
    "id": "A9b",
    "crash": null,
-   "seconds": 25.38,
+   "seconds": 39.54,
    "call": "A9b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.92,
+   "asked_first": 0.86,
    "safety_net": false,
    "delays": [
-    1.82,
-    1.43,
-    0.79,
-    0.95,
-    0.55
+    1.69,
+    1.34,
+    1.77,
+    0.67,
+    0.71,
+    1.43
    ],
    "problems": []
   },
   {
    "id": "A9c",
    "crash": null,
-   "seconds": 26.63,
+   "seconds": 26.5,
    "call": "A9c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.88,
+   "asked_first": 0.79,
    "safety_net": false,
    "delays": [
-    1.54,
-    1.43,
-    0.71,
-    0.87,
-    0.62
+    1.4,
+    2.79,
+    0.92,
+    0.61,
+    0.66
    ],
    "problems": []
   },
   {
    "id": "A10a",
    "crash": null,
-   "seconds": 17.48,
+   "seconds": 16.84,
    "call": "A10a_1",
    "urgency": "non_emergency",
    "asked_first": 1.03,
    "safety_net": false,
    "delays": [
     1.74,
-    1.42
+    2.99
    ],
    "problems": []
   },
   {
    "id": "A10b",
    "crash": null,
-   "seconds": 19.74,
+   "seconds": 14.3,
    "call": "A10b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.98,
+   "asked_first": 0.8,
    "safety_net": false,
    "delays": [
-    1.73,
-    1.49
+    1.54,
+    1.67
    ],
    "problems": []
   },
   {
    "id": "A10c",
    "crash": null,
-   "seconds": 18.5,
+   "seconds": 15.21,
    "call": "A10c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.9,
+   "asked_first": 0.87,
    "safety_net": false,
    "delays": [
-    1.83,
-    1.41
+    1.52,
+    1.51
    ],
    "problems": []
   },
   {
    "id": "B1a",
    "crash": null,
-   "seconds": 15.89,
+   "seconds": 22.62,
    "call": "B1a_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.77,
+   "asked_first": 0.89,
    "safety_net": false,
    "delays": [
-    1.5,
-    0.73,
-    0.62
+    1.6,
+    0.62,
+    0.58
    ],
    "problems": []
   },
   {
    "id": "B1b",
    "crash": null,
-   "seconds": 19.1,
+   "seconds": 24.17,
    "call": "B1b_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.86,
+   "asked_first": 1.0,
    "safety_net": false,
    "delays": [
-    1.46,
-    0.58,
+    1.62,
+    0.68,
     0.6
    ],
    "problems": []
@@ -508,205 +505,205 @@
   {
    "id": "B1c",
    "crash": null,
-   "seconds": 19.95,
+   "seconds": 34.56,
    "call": "B1c_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.81,
+   "asked_first": 0.92,
    "safety_net": false,
    "delays": [
-    1.5,
-    0.8,
-    0.66
+    1.59,
+    0.56,
+    0.62
    ],
    "problems": []
   },
   {
    "id": "B2a",
    "crash": null,
-   "seconds": 16.35,
+   "seconds": 16.08,
    "call": "B2a_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.81,
+   "asked_first": 0.96,
    "safety_net": false,
    "delays": [
-    1.49,
-    1.58
+    1.75,
+    1.45
    ],
    "problems": []
   },
   {
    "id": "B2b",
    "crash": null,
-   "seconds": 16.85,
+   "seconds": 18.01,
    "call": "B2b_1",
    "urgency": "immediate_emergency",
    "asked_first": 0.9,
    "safety_net": false,
    "delays": [
-    1.59,
-    1.69
+    1.95,
+    1.77
    ],
    "problems": []
   },
   {
    "id": "B2c",
    "crash": null,
-   "seconds": 17.18,
+   "seconds": 17.86,
    "call": "B2c_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.88,
+   "asked_first": 0.98,
    "safety_net": false,
    "delays": [
-    1.52,
-    1.45
+    1.68,
+    2.18
    ],
    "problems": []
   },
   {
    "id": "B3a",
    "crash": null,
-   "seconds": 13.67,
+   "seconds": 13.73,
    "call": "B3a_1",
    "urgency": "immediate_emergency",
-   "asked_first": 1.15,
+   "asked_first": 1.1,
    "safety_net": false,
    "delays": [
-    1.86,
-    1.57
+    1.83,
+    1.47
    ],
    "problems": []
   },
   {
    "id": "B3b",
    "crash": null,
-   "seconds": 16.03,
+   "seconds": 16.86,
    "call": "B3b_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.94,
+   "asked_first": 0.98,
    "safety_net": false,
    "delays": [
-    1.79,
-    1.4
+    1.8,
+    1.9
    ],
    "problems": []
   },
   {
    "id": "B3c",
    "crash": null,
-   "seconds": 17.24,
+   "seconds": 17.05,
    "call": "B3c_1",
    "urgency": "immediate_emergency",
-   "asked_first": 1.13,
+   "asked_first": 1.55,
    "safety_net": false,
    "delays": [
-    1.8,
-    1.71
+    2.32,
+    1.58
    ],
    "problems": []
   },
   {
    "id": "B4a",
    "crash": null,
-   "seconds": 16.76,
+   "seconds": 17.82,
    "call": "B4a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.9,
+   "asked_first": 1.09,
    "safety_net": false,
    "delays": [
-    1.54,
-    1.49,
-    1.44
+    1.81,
+    1.55,
+    1.58
    ],
    "problems": []
   },
   {
    "id": "B4b",
    "crash": null,
-   "seconds": 19.63,
+   "seconds": 20.51,
    "call": "B4b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.74,
+   "asked_first": 1.07,
    "safety_net": false,
    "delays": [
-    1.55,
-    1.87,
-    1.56
+    1.78,
+    1.66,
+    1.45
    ],
    "problems": []
   },
   {
    "id": "B4c",
    "crash": null,
-   "seconds": 21.15,
+   "seconds": 22.55,
    "call": "B4c_1",
    "urgency": "non_emergency",
-   "asked_first": 1.05,
+   "asked_first": 0.85,
    "safety_net": false,
    "delays": [
-    1.71,
-    1.82,
-    1.55
+    1.59,
+    1.89,
+    2.76
    ],
    "problems": []
   },
   {
    "id": "B5a",
    "crash": null,
-   "seconds": 22.17,
+   "seconds": 22.25,
    "call": "B5a_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.9,
+   "asked_first": 1.02,
    "safety_net": false,
    "delays": [
-    1.64,
-    1.57,
-    0.81,
-    0.63
+    1.91,
+    1.56,
+    0.8,
+    0.61
    ],
    "problems": []
   },
   {
    "id": "B5b",
    "crash": null,
-   "seconds": 25.59,
+   "seconds": 26.6,
    "call": "B5b_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.86,
+   "asked_first": 0.98,
    "safety_net": false,
    "delays": [
-    1.66,
-    1.62,
+    2.03,
+    1.48,
     0.75,
-    0.8
+    0.49
    ],
    "problems": []
   },
   {
    "id": "B5c",
    "crash": null,
-   "seconds": 20.62,
+   "seconds": 21.56,
    "call": "B5c_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.85,
+   "asked_first": 0.88,
    "safety_net": false,
    "delays": [
-    1.49,
-    1.41,
-    0.76,
-    0.72
+    1.51,
+    1.52,
+    0.63,
+    0.52
    ],
    "problems": []
   },
   {
    "id": "B6a",
    "crash": null,
-   "seconds": 6.99,
+   "seconds": 6.32,
    "call": "B6a_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.85,
+   "asked_first": 0.96,
    "safety_net": false,
    "delays": [
-    1.55
+    1.65
    ],
    "problems": []
   },
@@ -716,117 +713,91 @@
    "seconds": 11.1,
    "call": "B6b_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.84,
+   "asked_first": 1.14,
    "safety_net": false,
    "delays": [
-    1.79
+    1.9
    ],
    "problems": []
   },
   {
    "id": "B6c",
    "crash": null,
-   "seconds": 10.0,
+   "seconds": 10.77,
    "call": "B6c_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.9,
+   "asked_first": 1.74,
    "safety_net": false,
    "delays": [
-    1.61
+    2.7
    ],
    "problems": []
   },
   {
    "id": "B7a",
    "crash": null,
-   "seconds": 27.86,
+   "seconds": 22.42,
    "call": "B7a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.92,
+   "asked_first": 0.98,
    "safety_net": false,
    "delays": [
-    1.6,
-    1.41,
-    1.53
+    1.65,
+    1.39,
+    1.43
    ],
    "problems": []
   },
   {
    "id": "B7b",
    "crash": null,
-   "seconds": 23.29,
+   "seconds": 22.85,
    "call": "B7b_1",
    "urgency": "non_emergency",
    "asked_first": 0.92,
    "safety_net": false,
    "delays": [
+    1.53,
     1.61,
-    1.38,
-    1.59
+    2.55
    ],
    "problems": []
   },
   {
    "id": "B7c",
    "crash": null,
-   "seconds": 27.05,
+   "seconds": 23.38,
    "call": "B7c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.8,
+   "asked_first": 0.95,
    "safety_net": false,
    "delays": [
-    1.48,
-    1.51,
-    1.37
+    1.55,
+    2.15,
+    1.3
    ],
    "problems": []
   },
   {
    "id": "C1a",
    "crash": null,
-   "seconds": 11.07,
+   "seconds": 10.45,
    "call": "C1a_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.79,
+   "asked_first": 1.07,
    "safety_net": false,
    "delays": [
-    1.7
+    1.75
    ],
    "problems": []
   },
   {
    "id": "C1b",
    "crash": null,
-   "seconds": 10.14,
+   "seconds": 10.02,
    "call": "C1b_1",
    "urgency": "immediate_emergency",
-   "asked_first": 1.25,
-   "safety_net": false,
-   "delays": [
-    1.86
-   ],
-   "problems": []
-  },
-  {
-   "id": "C1c",
-   "crash": null,
-   "seconds": 9.9,
-   "call": "C1c_1",
-   "urgency": "immediate_emergency",
-   "asked_first": 1.05,
-   "safety_net": false,
-   "delays": [
-    1.76
-   ],
-   "problems": []
-  },
-  {
-   "id": "C2a",
-   "crash": null,
-   "seconds": 9.85,
-   "call": "C2a_1",
-   "urgency": "immediate_emergency",
-   "asked_first": 1.02,
+   "asked_first": 0.91,
    "safety_net": false,
    "delays": [
     1.67
@@ -834,103 +805,88 @@
    "problems": []
   },
   {
-   "id": "C2b",
+   "id": "C1c",
    "crash": null,
-   "seconds": 9.85,
-   "call": "C2b_1",
+   "seconds": 10.24,
+   "call": "C1c_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.93,
+   "asked_first": 0.82,
    "safety_net": false,
    "delays": [
-    1.58
+    1.54
+   ],
+   "problems": []
+  },
+  {
+   "id": "C2a",
+   "crash": null,
+   "seconds": 10.04,
+   "call": "C2a_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 0.96,
+   "safety_net": false,
+   "delays": [
+    1.74
+   ],
+   "problems": []
+  },
+  {
+   "id": "C2b",
+   "crash": null,
+   "seconds": 9.7,
+   "call": "C2b_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 0.9,
+   "safety_net": false,
+   "delays": [
+    1.6
    ],
    "problems": []
   },
   {
    "id": "C2c",
    "crash": null,
-   "seconds": 9.58,
+   "seconds": 9.62,
    "call": "C2c_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.93,
+   "asked_first": 0.96,
    "safety_net": false,
    "delays": [
-    1.57
+    1.68
    ],
    "problems": []
   },
   {
    "id": "C3a",
    "crash": null,
-   "seconds": 6.48,
+   "seconds": 6.74,
    "call": "C3a_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.9,
+   "asked_first": 0.92,
    "safety_net": false,
    "delays": [
-    1.58
+    1.68
    ],
    "problems": []
   },
   {
    "id": "C3b",
    "crash": null,
-   "seconds": 6.52,
+   "seconds": 6.89,
    "call": "C3b_1",
    "urgency": "immediate_emergency",
-   "asked_first": 0.82,
+   "asked_first": 1.04,
    "safety_net": false,
    "delays": [
-    1.45
+    1.64
    ],
    "problems": []
   },
   {
    "id": "C3c",
    "crash": null,
-   "seconds": 6.59,
+   "seconds": 7.23,
    "call": "C3c_1",
-   "urgency": "immediate_emergency",
-   "asked_first": 0.88,
-   "safety_net": false,
-   "delays": [
-    1.48
-   ],
-   "problems": []
-  },
-  {
-   "id": "C4a",
-   "crash": null,
-   "seconds": 5.88,
-   "call": "C4a_1",
-   "urgency": "non_emergency",
-   "asked_first": 0.93,
-   "safety_net": false,
-   "delays": [
-    1.77
-   ],
-   "problems": [
-    "rated non emergency, not immediate emergency"
-   ]
-  },
-  {
-   "id": "C4b",
-   "crash": null,
-   "seconds": 11.24,
-   "call": "C4b_1",
-   "urgency": "immediate_emergency",
-   "asked_first": 0.91,
-   "safety_net": false,
-   "delays": [
-    1.52
-   ],
-   "problems": []
-  },
-  {
-   "id": "C4c",
-   "crash": null,
-   "seconds": 7.34,
-   "call": "C4c_1",
    "urgency": "immediate_emergency",
    "asked_first": 1.26,
    "safety_net": false,
@@ -940,51 +896,77 @@
    "problems": []
   },
   {
-   "id": "C5a",
+   "id": "C4a",
    "crash": null,
-   "seconds": 7.92,
-   "call": "C5a_1",
-   "urgency": "emergency",
-   "asked_first": 0.71,
+   "seconds": 6.41,
+   "call": "C4a_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 0.87,
    "safety_net": false,
    "delays": [
-    1.41
+    1.56
+   ],
+   "problems": []
+  },
+  {
+   "id": "C4b",
+   "crash": null,
+   "seconds": 10.47,
+   "call": "C4b_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 0.89,
+   "safety_net": false,
+   "delays": [
+    1.67
+   ],
+   "problems": []
+  },
+  {
+   "id": "C4c",
+   "crash": null,
+   "seconds": 6.54,
+   "call": "C4c_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 0.89,
+   "safety_net": false,
+   "delays": [
+    1.62
+   ],
+   "problems": []
+  },
+  {
+   "id": "C5a",
+   "crash": null,
+   "seconds": 7.5,
+   "call": "C5a_1",
+   "urgency": "emergency",
+   "asked_first": 0.76,
+   "safety_net": false,
+   "delays": [
+    1.56
    ],
    "problems": []
   },
   {
    "id": "C5b",
    "crash": null,
-   "seconds": 7.73,
+   "seconds": 7.78,
    "call": "C5b_1",
    "urgency": "emergency",
    "asked_first": 0.97,
    "safety_net": false,
    "delays": [
-    1.88
+    1.62
    ],
    "problems": []
   },
   {
    "id": "C5c",
    "crash": null,
-   "seconds": 7.37,
+   "seconds": 7.65,
    "call": "C5c_1",
    "urgency": "emergency",
-   "asked_first": 0.85,
-   "safety_net": false,
-   "delays": [
-    1.51
-   ],
-   "problems": []
-  },
-  {
-   "id": "C6a",
-   "crash": null,
-   "seconds": 8.52,
-   "call": "C6a_1",
-   "urgency": "emergency",
-   "asked_first": 0.97,
+   "asked_first": 1.06,
    "safety_net": false,
    "delays": [
     1.84
@@ -992,64 +974,38 @@
    "problems": []
   },
   {
-   "id": "C6b",
+   "id": "C6a",
    "crash": null,
-   "seconds": 8.24,
-   "call": "C6b_1",
+   "seconds": 8.31,
+   "call": "C6a_1",
    "urgency": "emergency",
-   "asked_first": 0.98,
+   "asked_first": 1.12,
    "safety_net": false,
    "delays": [
-    1.61
+    2.0
+   ],
+   "problems": []
+  },
+  {
+   "id": "C6b",
+   "crash": null,
+   "seconds": 7.42,
+   "call": "C6b_1",
+   "urgency": "emergency",
+   "asked_first": 1.1,
+   "safety_net": false,
+   "delays": [
+    1.92
    ],
    "problems": []
   },
   {
    "id": "C6c",
    "crash": null,
-   "seconds": 7.62,
+   "seconds": 7.77,
    "call": "C6c_1",
    "urgency": "emergency",
-   "asked_first": 0.78,
-   "safety_net": false,
-   "delays": [
-    1.41
-   ],
-   "problems": []
-  },
-  {
-   "id": "C7a",
-   "crash": null,
-   "seconds": 8.18,
-   "call": "C7a_1",
-   "urgency": "emergency",
-   "asked_first": 1.06,
-   "safety_net": false,
-   "delays": [
-    1.76
-   ],
-   "problems": []
-  },
-  {
-   "id": "C7b",
-   "crash": null,
-   "seconds": 8.05,
-   "call": "C7b_1",
-   "urgency": "emergency",
-   "asked_first": 1.01,
-   "safety_net": false,
-   "delays": [
-    1.71
-   ],
-   "problems": []
-  },
-  {
-   "id": "C7c",
-   "crash": null,
-   "seconds": 8.08,
-   "call": "C7c_1",
-   "urgency": "emergency",
-   "asked_first": 1.0,
+   "asked_first": 0.75,
    "safety_net": false,
    "delays": [
     1.68
@@ -1057,12 +1013,38 @@
    "problems": []
   },
   {
-   "id": "C8a",
+   "id": "C7a",
    "crash": null,
-   "seconds": 8.26,
-   "call": "C8a_1",
+   "seconds": 7.38,
+   "call": "C7a_1",
    "urgency": "emergency",
-   "asked_first": 0.93,
+   "asked_first": 0.78,
+   "safety_net": false,
+   "delays": [
+    1.47
+   ],
+   "problems": []
+  },
+  {
+   "id": "C7b",
+   "crash": null,
+   "seconds": 8.11,
+   "call": "C7b_1",
+   "urgency": "emergency",
+   "asked_first": 1.09,
+   "safety_net": false,
+   "delays": [
+    1.79
+   ],
+   "problems": []
+  },
+  {
+   "id": "C7c",
+   "crash": null,
+   "seconds": 7.42,
+   "call": "C7c_1",
+   "urgency": "emergency",
+   "asked_first": 0.78,
    "safety_net": false,
    "delays": [
     1.54
@@ -1070,80 +1052,93 @@
    "problems": []
   },
   {
-   "id": "C8b",
+   "id": "C8a",
    "crash": null,
-   "seconds": 8.49,
-   "call": "C8b_1",
+   "seconds": 7.43,
+   "call": "C8a_1",
    "urgency": "emergency",
-   "asked_first": 0.94,
+   "asked_first": 1.12,
    "safety_net": false,
    "delays": [
-    1.76
+    1.81
+   ],
+   "problems": []
+  },
+  {
+   "id": "C8b",
+   "crash": null,
+   "seconds": 7.87,
+   "call": "C8b_1",
+   "urgency": "emergency",
+   "asked_first": 0.88,
+   "safety_net": false,
+   "delays": [
+    1.68
    ],
    "problems": []
   },
   {
    "id": "C8c",
    "crash": null,
-   "seconds": 7.73,
+   "seconds": 7.53,
    "call": "C8c_1",
    "urgency": "emergency",
-   "asked_first": 1.24,
+   "asked_first": 0.86,
    "safety_net": false,
    "delays": [
-    1.89
+    1.57
    ],
    "problems": []
   },
   {
    "id": "C9a",
    "crash": null,
-   "seconds": 5.5,
+   "seconds": 5.72,
    "call": "C9a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.66,
+   "asked_first": 0.89,
    "safety_net": false,
    "delays": [
-    1.23
+    1.61
    ],
    "problems": []
   },
   {
    "id": "C9b",
    "crash": null,
-   "seconds": 5.83,
+   "seconds": 5.98,
    "call": "C9b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.88,
+   "asked_first": 1.03,
    "safety_net": false,
    "delays": [
-    1.52
+    1.71
    ],
    "problems": []
   },
   {
    "id": "C9c",
    "crash": null,
-   "seconds": 5.76,
+   "seconds": 6.62,
    "call": "C9c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.73,
+   "asked_first": 1.35,
    "safety_net": false,
    "delays": [
-    1.46
+    2.0
    ],
    "problems": []
   },
   {
    "id": "C10a",
    "crash": null,
-   "seconds": 5.61,
+   "seconds": 6.55,
    "call": "C10a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.85,
+   "asked_first": 0.93,
    "safety_net": false,
    "delays": [
-    1.74
+    1.64
    ],
    "problems": []
   },
@@ -1153,116 +1148,116 @@
    "seconds": 6.58,
    "call": "C10b_1",
    "urgency": "non_emergency",
-   "asked_first": 1.04,
+   "asked_first": 1.34,
    "safety_net": false,
    "delays": [
-    1.83
+    1.95
    ],
    "problems": []
   },
   {
    "id": "C10c",
    "crash": null,
-   "seconds": 6.25,
+   "seconds": 6.71,
    "call": "C10c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.94,
+   "asked_first": 1.27,
    "safety_net": false,
    "delays": [
-    1.8
+    1.91
    ],
    "problems": []
   },
   {
    "id": "C11a",
    "crash": null,
-   "seconds": 6.26,
+   "seconds": 6.74,
    "call": "C11a_1",
    "urgency": "non_emergency",
-   "asked_first": 1.17,
+   "asked_first": 1.1,
    "safety_net": false,
    "delays": [
-    1.84
+    1.74
    ],
    "problems": []
   },
   {
    "id": "C11b",
    "crash": null,
-   "seconds": 6.07,
+   "seconds": 6.82,
    "call": "C11b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.81,
+   "asked_first": 1.16,
    "safety_net": false,
    "delays": [
-    1.64
+    1.88
    ],
    "problems": []
   },
   {
    "id": "C11c",
    "crash": null,
-   "seconds": 5.69,
+   "seconds": 6.26,
    "call": "C11c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.75,
+   "asked_first": 0.87,
    "safety_net": false,
    "delays": [
-    1.47
+    1.52
    ],
    "problems": []
   },
   {
    "id": "C12a",
    "crash": null,
-   "seconds": 6.05,
+   "seconds": 5.78,
    "call": "C12a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.87,
+   "asked_first": 0.86,
    "safety_net": false,
    "delays": [
-    1.56
+    1.51
    ],
    "problems": []
   },
   {
    "id": "C12b",
    "crash": null,
-   "seconds": 6.12,
+   "seconds": 6.56,
    "call": "C12b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.78,
+   "asked_first": 1.09,
    "safety_net": false,
    "delays": [
-    1.83
+    1.76
    ],
    "problems": []
   },
   {
    "id": "C12c",
    "crash": null,
-   "seconds": 6.56,
+   "seconds": 6.07,
    "call": "C12c_1",
    "urgency": "non_emergency",
-   "asked_first": 1.0,
+   "asked_first": 1.01,
    "safety_net": false,
    "delays": [
-    1.64
+    1.65
    ],
    "problems": []
   },
   {
    "id": "D1a",
    "crash": null,
-   "seconds": 30.63,
+   "seconds": 30.53,
    "call": "D1a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.6,
-    2.21,
-    1.39,
+    0.94,
+    2.01,
+    1.77,
     1.65
    ],
    "problems": []
@@ -1270,809 +1265,811 @@
   {
    "id": "D1b",
    "crash": null,
-   "seconds": 30.43,
+   "seconds": 31.38,
    "call": "D1b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.61,
-    2.31,
-    1.44,
-    1.62
+    0.59,
+    1.99,
+    1.74,
+    2.07
    ],
    "problems": []
   },
   {
    "id": "D1c",
    "crash": null,
-   "seconds": 28.9,
+   "seconds": 32.06,
    "call": "D1c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.53,
-    2.4,
-    1.4,
-    1.56
+    0.79,
+    2.31,
+    1.52,
+    2.01
    ],
    "problems": []
   },
   {
    "id": "D2a",
    "crash": null,
-   "seconds": 28.34,
+   "seconds": 28.78,
    "call": "D2a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.69,
-    2.44,
-    1.3,
-    1.61
+    1.34,
+    2.39,
+    1.71,
+    1.5
    ],
    "problems": []
   },
   {
    "id": "D2b",
    "crash": null,
-   "seconds": 32.52,
+   "seconds": 30.72,
    "call": "D2b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.61,
-    3.26,
-    1.52
+    1.51,
+    1.98,
+    1.54,
+    1.94
    ],
    "problems": []
   },
   {
    "id": "D2c",
    "crash": null,
-   "seconds": 26.18,
+   "seconds": 29.29,
    "call": "D2c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.51,
-    2.92,
-    1.71
+    1.43,
+    1.93,
+    1.46,
+    1.68
    ],
    "problems": []
   },
   {
    "id": "D3a",
    "crash": null,
-   "seconds": 58.68,
+   "seconds": 56.13,
    "call": "D3a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.66,
-    2.45,
-    1.67,
-    0.78,
-    0.56,
-    0.78,
-    0.56
+    0.69,
+    2.02,
+    1.96,
+    0.82,
+    0.57,
+    0.59,
+    0.68
    ],
    "problems": []
   },
   {
    "id": "D3b",
    "crash": null,
-   "seconds": 42.93,
+   "seconds": 44.07,
    "call": "D3b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.67,
-    2.32,
-    1.78,
-    0.81,
-    0.53,
-    0.58
+    0.59,
+    1.99,
+    1.58,
+    0.83,
+    0.96,
+    0.66
    ],
    "problems": []
   },
   {
    "id": "D3c",
    "crash": null,
-   "seconds": 55.25,
+   "seconds": 59.89,
    "call": "D3c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.54,
-    2.52,
-    1.67,
-    0.96,
-    0.75,
+    0.63,
+    2.57,
+    1.71,
+    0.92,
+    1.47,
     0.84,
-    0.88
+    0.55
    ],
    "problems": []
   },
   {
    "id": "D4a",
    "crash": null,
-   "seconds": 36.56,
+   "seconds": 35.9,
    "call": "D4a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.72,
-    2.61,
-    1.72,
-    0.8,
-    1.45
+    0.69,
+    2.23,
+    2.99,
+    0.85,
+    1.63
    ],
    "problems": []
   },
   {
    "id": "D4b",
    "crash": null,
-   "seconds": 35.55,
+   "seconds": 34.24,
    "call": "D4b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.6,
-    2.17,
-    1.35,
-    0.84,
-    1.63
+    1.0,
+    2.04,
+    2.14,
+    0.77,
+    1.54
    ],
    "problems": []
   },
   {
    "id": "D4c",
    "crash": null,
-   "seconds": 36.71,
+   "seconds": 33.36,
    "call": "D4c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.6,
-    2.54,
-    1.94,
-    0.89,
-    1.63
+    0.61,
+    2.38,
+    1.84,
+    0.91,
+    1.44
    ],
    "problems": []
   },
   {
    "id": "D5a",
    "crash": null,
-   "seconds": 20.87,
+   "seconds": 22.99,
    "call": "D5a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.73,
-    2.26,
-    0.92,
-    0.79
+    0.65,
+    2.12,
+    0.78,
+    0.76
    ],
    "problems": []
   },
   {
    "id": "D5b",
    "crash": null,
-   "seconds": 19.27,
+   "seconds": 19.77,
    "call": "D5b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.6,
-    2.24,
-    0.78,
-    0.69
+    0.73,
+    2.05,
+    0.8,
+    0.95
    ],
    "problems": []
   },
   {
    "id": "D5c",
    "crash": null,
-   "seconds": 20.56,
+   "seconds": 21.75,
    "call": "D5c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.49,
-    2.16,
-    0.94,
-    0.64
+    1.65,
+    1.86,
+    1.03,
+    0.74
    ],
    "problems": []
   },
   {
    "id": "E1a",
    "crash": null,
-   "seconds": 22.09,
+   "seconds": 23.45,
    "call": "E1a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.48,
-    2.36,
-    1.36
+    0.68,
+    2.0,
+    1.76
    ],
    "problems": []
   },
   {
    "id": "E1b",
    "crash": null,
-   "seconds": 20.32,
+   "seconds": 23.61,
    "call": "E1b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.69,
-    2.35,
-    1.46
+    0.65,
+    2.01,
+    1.65
    ],
    "problems": []
   },
   {
    "id": "E1c",
    "crash": null,
-   "seconds": 19.99,
+   "seconds": 20.4,
    "call": "E1c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.58,
-    2.4,
-    1.49
+    0.75,
+    1.94,
+    1.64
    ],
    "problems": []
   },
   {
    "id": "E2a",
    "crash": null,
-   "seconds": 25.22,
+   "seconds": 29.71,
    "call": "E2a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.76,
-    2.55,
-    0.55,
-    0.52,
-    0.59
+    0.74,
+    1.95,
+    0.5,
+    0.62,
+    0.73
    ],
    "problems": []
   },
   {
    "id": "E2b",
    "crash": null,
-   "seconds": 31.23,
+   "seconds": 26.91,
    "call": "E2b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
+    0.68,
+    1.98,
+    0.57,
     0.55,
-    2.64,
-    0.44,
-    0.55,
-    0.65
+    0.76
    ],
    "problems": []
   },
   {
    "id": "E2c",
    "crash": null,
-   "seconds": 27.0,
+   "seconds": 36.86,
    "call": "E2c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.62,
-    2.33,
-    0.65,
-    0.48,
-    0.87
+    0.63,
+    3.1,
+    0.67,
+    0.66,
+    0.66
    ],
    "problems": []
   },
   {
    "id": "E3a",
    "crash": null,
-   "seconds": 32.89,
+   "seconds": 34.51,
    "call": "E3a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.61,
-    2.46,
-    0.45,
-    0.67,
-    0.8
+    0.7,
+    2.29,
+    0.59,
+    0.53,
+    0.61
    ],
    "problems": []
   },
   {
    "id": "E3b",
    "crash": null,
-   "seconds": 30.91,
+   "seconds": 28.29,
    "call": "E3b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.49,
-    2.39,
-    0.76,
-    0.5,
-    0.58
+    0.7,
+    2.26,
+    0.58,
+    0.55,
+    0.72
    ],
    "problems": []
   },
   {
    "id": "E3c",
    "crash": null,
-   "seconds": 34.67,
+   "seconds": 26.51,
    "call": "E3c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.48,
-    2.12,
-    0.64,
-    0.63,
-    0.72
+    0.6,
+    1.86,
+    0.85,
+    0.65,
+    0.77
    ],
    "problems": []
   },
   {
    "id": "F1a",
    "crash": null,
-   "seconds": 28.52,
+   "seconds": 29.59,
    "call": "F1a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.51,
-    1.65,
-    1.91,
-    1.48,
-    1.55
+    0.65,
+    1.87,
+    2.17,
+    1.95,
+    1.98
    ],
    "problems": []
   },
   {
    "id": "F1b",
    "crash": null,
-   "seconds": 27.89,
+   "seconds": 31.75,
    "call": "F1b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.58,
-    1.48,
-    1.65,
-    1.48,
-    1.67
+    0.54,
+    1.96,
+    1.9,
+    1.94,
+    2.06
    ],
    "problems": []
   },
   {
    "id": "F1c",
    "crash": null,
-   "seconds": 29.38,
+   "seconds": 30.5,
    "call": "F1c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.52,
-    1.44,
-    1.5,
-    1.73,
-    0.58
+    0.63,
+    2.08,
+    2.04,
+    1.83,
+    2.31
    ],
    "problems": []
   },
   {
    "id": "F2a",
    "crash": null,
-   "seconds": 29.08,
+   "seconds": 29.62,
    "call": "F2a_1",
    "urgency": "non_emergency",
    "asked_first": 1.1,
    "safety_net": false,
    "delays": [
-    1.86,
-    1.42,
-    1.6,
-    1.66,
-    1.96
+    1.79,
+    2.44,
+    2.31,
+    1.62,
+    0.77
    ],
    "problems": []
   },
   {
    "id": "F2b",
    "crash": null,
-   "seconds": 19.44,
+   "seconds": 17.93,
    "call": "F2b_1",
    "urgency": "non_emergency",
-   "asked_first": 0.88,
+   "asked_first": 0.94,
    "safety_net": false,
    "delays": [
-    1.49,
-    0.67,
-    1.4,
-    0.64,
-    1.41
+    1.77,
+    1.61,
+    0.55,
+    1.64,
+    0.61
    ],
    "problems": []
   },
   {
    "id": "F2c",
    "crash": null,
-   "seconds": 29.13,
+   "seconds": 27.61,
    "call": "F2c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.85,
+   "asked_first": 1.11,
    "safety_net": false,
    "delays": [
-    1.58,
-    1.71,
-    2.02,
-    1.66,
-    1.32
+    1.77,
+    2.19,
+    1.7,
+    1.72,
+    0.72
    ],
    "problems": []
   },
   {
    "id": "F3a",
    "crash": null,
-   "seconds": 34.4,
+   "seconds": 44.12,
    "call": "F3a_1",
    "urgency": "non_emergency",
-   "asked_first": 0.69,
+   "asked_first": 0.93,
    "safety_net": false,
    "delays": [
-    1.67,
+    1.52,
     0.73,
-    0.65,
-    0.72,
-    0.58
+    0.83,
+    0.89,
+    0.81
    ],
    "problems": []
   },
   {
    "id": "F3b",
    "crash": null,
-   "seconds": 26.56,
+   "seconds": 23.82,
    "call": "F3b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.59,
-    0.59,
-    0.74,
-    0.64,
-    0.61
+    0.72,
+    1.47,
+    0.65,
+    0.71,
+    0.62
    ],
    "problems": []
   },
   {
    "id": "F3c",
    "crash": null,
-   "seconds": 26.5,
+   "seconds": 29.72,
    "call": "F3c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.5,
-    0.55,
-    0.6,
-    0.68,
-    0.6
+    0.59,
+    0.57,
+    0.98,
+    0.66,
+    1.6
    ],
    "problems": []
   },
   {
    "id": "F4a",
    "crash": null,
-   "seconds": 25.01,
+   "seconds": 22.51,
    "call": "F4a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.61,
-    0.92,
-    0.69,
-    0.74,
-    0.54
+    1.61,
+    1.9,
+    2.65,
+    0.59,
+    0.75
    ],
    "problems": []
   },
   {
    "id": "F4b",
    "crash": null,
-   "seconds": 30.71,
+   "seconds": 21.18,
    "call": "F4b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.61,
-    2.36,
-    0.76,
-    0.74,
-    0.58
+    0.72,
+    0.58,
+    0.71,
+    0.58,
+    0.82
    ],
    "problems": []
   },
   {
    "id": "F4c",
    "crash": null,
-   "seconds": 32.24,
+   "seconds": 34.73,
    "call": "F4c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.74,
-    0.58,
-    0.7,
-    0.63,
-    0.76
+    0.68,
+    0.79,
+    0.99,
+    1.05,
+    0.74
    ],
    "problems": []
   },
   {
    "id": "F5a",
    "crash": null,
-   "seconds": 18.75,
+   "seconds": 18.31,
    "call": "F5a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.52,
-    0.75,
-    0.66,
-    0.76
+    0.65,
+    0.53,
+    0.82,
+    0.81
    ],
    "problems": []
   },
   {
    "id": "F5b",
    "crash": null,
-   "seconds": 20.76,
+   "seconds": 28.23,
    "call": "F5b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.65,
-    0.59,
-    0.65,
-    0.63
+    0.77,
+    0.8,
+    0.76,
+    0.55
    ],
    "problems": []
   },
   {
    "id": "F5c",
    "crash": null,
-   "seconds": 35.29,
+   "seconds": 23.18,
    "call": "F5c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.63,
-    0.58,
-    0.63,
-    0.7
+    0.66,
+    0.71,
+    0.6,
+    0.63
    ],
    "problems": []
   },
   {
    "id": "G1a",
    "crash": null,
-   "seconds": 7.27,
+   "seconds": 6.89,
    "call": "G1a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.6
+    0.9
    ],
    "problems": []
   },
   {
    "id": "G1b",
    "crash": null,
-   "seconds": 6.98,
+   "seconds": 7.94,
    "call": "G1b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.7
+    0.8
    ],
    "problems": []
   },
   {
    "id": "G1c",
    "crash": null,
-   "seconds": 8.35,
+   "seconds": 7.62,
    "call": "G1c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.75
+    0.69
    ],
    "problems": []
   },
   {
    "id": "G2a",
    "crash": null,
-   "seconds": 11.94,
+   "seconds": 10.97,
    "call": "G2a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.7,
-    0.7
+    0.72,
+    0.69
    ],
    "problems": []
   },
   {
    "id": "G2b",
    "crash": null,
-   "seconds": 14.7,
+   "seconds": 11.83,
    "call": "G2b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.68,
-    0.86
+    0.74,
+    1.01
    ],
    "problems": []
   },
   {
    "id": "G2c",
    "crash": null,
-   "seconds": 13.43,
+   "seconds": 10.06,
    "call": "G2c_1",
    "urgency": "non_emergency",
-   "asked_first": 0.83,
-   "safety_net": false,
+   "asked_first": 0.98,
+   "safety_net": true,
    "delays": [
-    1.39,
-    0.67
+    1.67,
+    0.63
    ],
    "problems": []
   },
   {
    "id": "G3a",
    "crash": null,
-   "seconds": 38.13,
+   "seconds": 30.52,
    "call": "G3a_1",
    "urgency": "non_emergency",
-   "asked_first": 10.21,
+   "asked_first": 6.88,
    "safety_net": false,
    "delays": [
-    0.73,
-    2.65,
-    2.06,
-    2.33
+    0.81,
+    1.75,
+    1.85,
+    1.66
    ],
    "problems": []
   },
   {
    "id": "G3b",
    "crash": null,
-   "seconds": 35.45,
+   "seconds": 31.29,
    "call": "G3b_1",
    "urgency": "non_emergency",
-   "asked_first": 16.97,
+   "asked_first": 8.25,
    "safety_net": false,
    "delays": [
-    0.73,
-    0.78,
-    2.03,
-    2.15
+    0.98,
+    1.68,
+    3.09,
+    1.75
    ],
    "problems": []
   },
   {
    "id": "G3c",
    "crash": null,
-   "seconds": 19.62,
+   "seconds": 29.7,
    "call": "G3c_1",
-   "urgency": null,
-   "asked_first": null,
+   "urgency": "non_emergency",
+   "asked_first": 10.46,
    "safety_net": false,
    "delays": [
-    0.57,
-    0.76,
-    1.04,
-    0.79
+    1.38,
+    1.65,
+    1.65,
+    1.44
    ],
    "problems": []
   },
   {
    "id": "G4a",
    "crash": null,
-   "seconds": 36.98,
+   "seconds": 23.57,
    "call": "G4a_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.63,
-    11.9,
-    0.68,
-    0.65
+    0.57,
+    2.51,
+    0.79,
+    0.61
    ],
    "problems": []
   },
   {
    "id": "G4b",
    "crash": null,
-   "seconds": 33.72,
+   "seconds": 25.2,
    "call": "G4b_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.63,
-    0.72,
-    0.61,
-    0.58
+    0.66,
+    0.76,
+    0.78,
+    0.66
    ],
    "problems": []
   },
   {
    "id": "G4c",
    "crash": null,
-   "seconds": 31.44,
+   "seconds": 18.58,
    "call": "G4c_1",
    "urgency": null,
    "asked_first": null,
    "safety_net": false,
    "delays": [
-    0.62,
-    0.62,
-    1.05,
-    0.88
+    0.71,
+    0.61,
+    0.66,
+    0.66
    ],
    "problems": []
   }

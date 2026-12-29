@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 import database
-from call import Call, day_wanted
+from call import Call, day_wanted, phones_heard
 
 MAYA = {"phone": ["555", "010", "0101"], "name": "Maya Torres"}
 SAM = {"phone": ["555", "010", "0102"], "name": "Sam"}
@@ -101,7 +101,72 @@ class CallTest(unittest.TestCase):
     def test_open_times_come_with_a_reminder_until_the_caller_is_known(self):
         self.assertIn("Nothing is booked yet", self.report()["next"])
         self.call.run("find_tenant", SAM)
-        self.assertNotIn("next", self.report())
+        self.assertIn("Nothing is booked for this problem", self.report()["next"])
+
+    def test_only_callers_with_a_visit_are_told_it_is_staying(self):
+        self.call.run("find_tenant", SAM)
+        self.assertIn("staying", self.call.run("check_open_times", {"trade": "plumbing"})["next"])
+        self.report()
+        self.assertNotIn("staying", self.call.run("check_open_times", {"trade": "plumbing"})["next"])
+
+    def test_the_phone_number_comes_from_the_callers_own_words(self):
+        for said, number in {
+            ("Five five five zero one zero zero one zero one.",): "5550100101",
+            ("It's Maya Torres, 555 010 0101.",): "5550100101",
+            ("(555) 010-0101",): "5550100101",
+            ("Maya Torres. Five five five.", "Oh one oh.", "Oh one oh one."): "5550100101",
+            ("Triple five, um, zero one zero, zero one zero", "one"): "5550100101",
+            ("Oh, five five five zero one zero zero one zero one.",): "5550100101",
+            ("Plus one 555 010 0101",): "5550100101",
+            ("555 010 0102", "Sorry, it's 555 010 0101"): "5550100101",
+            ("555 010",): None,
+            ("One of my sinks leaks.", "555 010 010"): None,
+            ("555 010", "0101", "555", "0101"): "5550100101",
+            ("555 010", "0101", "555", "0101", "01", "555", "010", "0101"): "5550100101",
+            ("555 01", "555 010 0101"): "5550100101",
+        }.items():
+            self.assertEqual((phones_heard(said) or [None])[0], number, said)
+
+    def test_a_scrambled_phone_number_is_put_right(self):
+        self.call.hear("user", "Maya Torres.")
+        self.call.hear("user", "Five five five zero one zero zero one zero one.")
+        found = self.call.run("find_tenant", {"name": "Maya Torres", "phone": ["555", "001", "001", "01"]})
+        self.assertEqual(found["name"], "Maya Torres")
+
+    def test_a_caller_who_starts_their_number_again_is_left_to_finish(self):
+        wrong = {"name": "Maya Torres", "phone": ["555", "010", "0109"]}
+        self.call.hear("user", "555 010 0109")
+        self.assertIn("No tenant", self.call.run("find_tenant", wrong)["error"])
+        self.call.hear("user", "Sorry, 555")
+        self.assertEqual(self.call.run("find_tenant", wrong)["say_exactly"], "Go on.")
+        self.call.hear("user", "010 0101")
+        self.assertEqual(self.call.run("find_tenant", wrong)["name"], "Maya Torres")
+
+    def test_part_of_a_number_is_counted_even_if_the_model_passes_words(self):
+        self.call.hear("user", "Five five five")
+        part = self.call.run("find_tenant", {"name": "Leo Martin", "phone": ["five", "five", "five"]})
+        self.assertIn("only 3 of 10", part["error"])
+
+    def test_a_corrected_name_is_used(self):
+        for words in ("Brianna.", "No, Priya.", "555 010 0103"):
+            self.call.hear("user", words)
+        self.assertEqual(self.call.run("find_tenant", {"name": "Brianna", "phone": ["5550100103"]})["name"], "Priya Nair")
+
+    def test_a_wrong_name_still_finds_nobody(self):
+        for words in ("Brianna.", "No, Leo.", "555 010 0103"):
+            self.call.hear("user", words)
+        self.assertIn("error", self.call.run("find_tenant", {"name": "Brianna", "phone": ["5550100103"]}))
+
+    def test_a_tapped_time_books_the_new_problem_and_leaves_the_old_visit_alone(self):
+        self.call.run("find_tenant", SAM)
+        slot = self.report()["open_times"][0]["slot_id"]
+        self.call.hear("user", "I'd like the plumbing visit on Thursday, which I tapped on the screen.")
+        move = {"booking_id": 1, "slot_id": slot}
+        self.assertIn("book_repair", self.call.run("reschedule_visit", move)["error"])
+        self.call.hear("user", "Actually, can I change it to next Thursday?")
+        self.assertIn("book_repair", self.call.run("reschedule_visit", move)["error"])
+        self.call.hear("user", "Actually, can you move my other visit?")
+        self.assertIn("new_time", self.call.run("reschedule_visit", move))
 
     def cancel(self, *heard):
         """What happens if the model tries to cancel Sam's visit after hearing these words."""

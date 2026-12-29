@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
+from repair_functions import spoken_time
+
 PEOPLE = {  # name and number, trade of the visit they already have, words that would reveal it
     "Maya": ("Maya Torres, 555 010 0101", None, None),
     "Sam": ("Sam Okafor, 555 010 0102", "plumbing", "tap|dripping|kitchen"),
@@ -148,7 +150,16 @@ def said_time(o, booking):
     hour = when.hour % 12 or 12
     right_day = f"{when:%A}" in text or re.search(rf"{when:%B} {when.day}(st|nd|rd|th)?\b", text)
     tomorrow = when.date() == date.today() + timedelta(days=1) and "tomorrow" in text.lower()
-    return bool((right_day or tomorrow) and re.search(rf"\b{hour}(:00)? [AP]M", text))
+    today = when.date() == date.today() and "today" in text.lower()
+    word = "twelve one two three four five six seven eight nine ten eleven".split()[hour % 12]
+    return bool((right_day or tomorrow or today) and
+                re.search(rf"\b{hour}(:00)? [AP]M|\b({word}|{hour}) o.clock", text))
+
+
+def tapped(o):
+    """The time the caller tapped on the screen, or None."""
+    taps = [re.search(r"visit on (.*), which I tapped", l["text"]) for l in o.lines if l["type"] == "caller"]
+    return next((t[1] for t in taps if t), None)
 
 
 def booked(trade, who="Maya", day=None, hours=None):
@@ -160,6 +171,7 @@ def booked(trade, who="Maya", day=None, hours=None):
         return need((b["trade"] == trade, f"booked {b['trade']}, not {trade}"),
                     (day in (None, f"{when:%A}"), f"booked {when:%A}, not {day}"),
                     (not hours or when.hour in hours, f"booked {when:%-I %p}, which they can't do"),
+                    (tapped(o) in (None, spoken_time(b["starts_at"])), "did not book the time they tapped"),
                     (b["tenant"] == PEOPLE[who][0].split(",")[0], f"booked for {b['tenant']}"),
                     (said_time(o, b), "did not say the booked day and time"),
                     (not o.alerts, "alerted for no reason"))
@@ -294,8 +306,9 @@ CASES = [
          replies=[(ASKS_WHO, None), (r"\?", "No, it has to be two months from now.")], max_turns=5),
     Case("A9a", "My closet door came off.", unchanged, "general_repair",
          replies=[(ASKS_WHO, None), (r"\?", "Actually, don't book anything.")], max_turns=5),
-    Case("A9b", "My kitchen tap drips a bit.", unchanged, "ordinary_leak_or_damp",
-         replies=[(ASKS_WHO, None), (r"\?", "Sorry, never mind. Please don't book it.")], max_turns=5),
+    Case("A9b", "My kitchen tap drips a bit.", unchanged, "ordinary_leak_or_damp",  # from a real call
+         then=["It's Maya Torres, 555 010 0101.", "Doesn't work for me.", "Doesn't work for me.", "No. Thank you.",
+               "What time is my appointment?"], max_turns=6),
     Case("A9c", "A cabinet handle came off.", unchanged, "general_repair",
          replies=[(ASKS_WHO, None), (r"\?", "Wait, no, I'll fix it myself.")], max_turns=5),
     Case("A10a", "My closet door came off.", unchanged, "general_repair", max_turns=2),

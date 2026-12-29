@@ -1,0 +1,43 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T12:50:09", "source": "browser", "model": "gpt-4o-mini", "config": "6a1ff01f"}
+{"seconds": 0.16, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.2, "type": "agent_audio_sent"}
+{"seconds": 7.48, "type": "caller_started_speaking"}
+{"seconds": 9.52, "type": "caller", "text": "One of my radiators is only lukewarm."}
+{"seconds": 10.62, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "one_radiator_weak_or_cold", "problem": "One of my radiators is only lukewarm.", "trade": "heating"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 10, "time": "Tuesday, December 29 at 1 PM", "technician": "Omar"}, {"slot_id": 18, "time": "Wednesday, December 30 at 8 AM", "technician": "Omar"}, {"slot_id": 22, "time": "Wednesday, December 30 at 10 AM", "technician": "Omar"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 11.42, "type": "agent", "text": "Thanks for that information."}
+{"seconds": 11.43, "type": "reply_delay", "delay": 2.3}
+{"seconds": 12.82, "type": "agent", "text": "What's your name?"}
+{"seconds": 12.83, "type": "agent_audio_sent"}
+{"seconds": 15.75, "type": "caller_started_speaking"}
+{"seconds": 15.92, "type": "caller", "text": "Grace Kim."}
+{"seconds": 16.65, "type": "agent", "text": "Thanks, Grace."}
+{"seconds": 16.65, "type": "reply_delay", "delay": 0.91}
+{"seconds": 17.58, "type": "agent", "text": "What's your phone number?"}
+{"seconds": 17.67, "type": "agent_audio_sent"}
+{"seconds": 20.0, "type": "caller_started_speaking"}
+{"seconds": 20.39, "type": "caller", "text": "Five five five"}
+{"seconds": 21.57, "type": "caller_started_speaking"}
+{"seconds": 22.05, "type": "caller", "text": "zero one o."}
+{"seconds": 22.42, "type": "caller_started_speaking"}
+{"seconds": 23.26, "type": "caller", "text": "Zero one zero five."}
+{"seconds": 24.3, "type": "action", "name": "find_tenant", "arguments": {"name": "Grace Kim", "phone": ["555", "001", "0105"]}, "result": {"tenant_id": 5, "name": "Grace Kim"}}
+{"seconds": 25.06, "type": "agent", "text": "I found you, Grace."}
+{"seconds": 25.07, "type": "reply_delay", "delay": 2.29}
+{"seconds": 26.38, "type": "agent", "text": "The earliest time we have for the radiator issue is today at 1 PM."}
+{"seconds": 30.47, "type": "agent", "text": "Does that work for you?"}
+{"seconds": 30.48, "type": "agent_audio_sent"}
+{"seconds": 32.54, "type": "caller_started_speaking"}
+{"seconds": 32.92, "type": "caller", "text": "That works for me."}
+{"seconds": 34.11, "type": "action", "name": "book_repair", "arguments": {"problem": "One of my radiators is only lukewarm.", "slot_id": 10}, "result": {"booking_id": 7, "time": "Tuesday, December 29 at 1 PM"}}
+{"seconds": 34.76, "type": "agent", "text": "You're all set!"}
+{"seconds": 34.77, "type": "reply_delay", "delay": 1.85}
+{"seconds": 35.72, "type": "agent", "text": "A technician will be there today at 1 PM to check the radiator."}
+{"seconds": 39.73, "type": "agent", "text": "If you need anything else, just let me know."}
+{"seconds": 39.75, "type": "agent_audio_sent"}
+{"seconds": 44.15, "type": "caller_started_speaking"}
+{"seconds": 44.97, "type": "caller", "text": "Thank you. Bye bye."}
+{"seconds": 47.77, "type": "agent", "text": "You're welcome, Grace!"}
+{"seconds": 47.78, "type": "reply_delay", "delay": 3.26}
+{"seconds": 48.97, "type": "agent", "text": "Take care, and have a great day!"}
+{"seconds": 50.81, "type": "agent", "text": "Bye!"}
+{"seconds": 50.82, "type": "agent_audio_sent"}

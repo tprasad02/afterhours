@@ -1,0 +1,55 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T12:32:07", "source": "browser", "model": "gpt-4o-mini", "config": "915b9eb4"}
+{"seconds": 0.15, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.51, "type": "agent_audio_sent"}
+{"seconds": 7.9, "type": "caller_started_speaking"}
+{"seconds": 8.64, "type": "caller", "text": "Water is pouring to my ceiling."}
+{"seconds": 10.04, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "flooding", "problem": "Water is pouring to my ceiling.", "trade": "plumbing"}, "result": {"urgency": "immediate_emergency", "alert_id": 1, "status": "The on-call person has been alerted", "say_exactly": "I've alerted our on-call person. What's your name and phone number, so they know where to go?"}}
+{"seconds": 10.74, "type": "agent", "text": "I've alerted our on-call person."}
+{"seconds": 10.74, "type": "reply_delay", "delay": 2.1}
+{"seconds": 12.58, "type": "agent", "text": "What's your name and phone number, so they know where to go?"}
+{"seconds": 12.61, "type": "agent_audio_sent"}
+{"seconds": 17.06, "type": "caller_started_speaking"}
+{"seconds": 17.89, "type": "caller", "text": "How long until they get here?"}
+{"seconds": 18.66, "type": "agent", "text": "I don't know, I can only tell you that they've been alerted."}
+{"seconds": 18.66, "type": "reply_delay", "delay": 1.23}
+{"seconds": 19.92, "type": "agent_audio_sent"}
+{"seconds": 35.83, "type": "caller_started_speaking"}
+{"seconds": 36.25, "type": "caller", "text": "Okay."}
+{"seconds": 37.22, "type": "agent", "text": "Could you please provide your name and phone number?"}
+{"seconds": 37.22, "type": "reply_delay", "delay": 1.38}
+{"seconds": 38.28, "type": "agent_audio_sent"}
+{"seconds": 41.45, "type": "caller_started_speaking"}
+{"seconds": 41.94, "type": "caller", "text": "Brianna Nair."}
+{"seconds": 42.62, "type": "agent", "text": "And what's your phone number, Brianna?"}
+{"seconds": 42.62, "type": "reply_delay", "delay": 1.18}
+{"seconds": 43.51, "type": "agent_audio_sent"}
+{"seconds": 47.5, "type": "caller_started_speaking"}
+{"seconds": 47.5, "type": "caller", "text": "Priya"}
+{"seconds": 48.41, "type": "agent", "text": "I need your phone number, please."}
+{"seconds": 48.41, "type": "reply_delay", "delay": 1.35}
+{"seconds": 49.07, "type": "caller_started_speaking"}
+{"seconds": 49.07, "type": "agent_audio_sent"}
+{"seconds": 49.07, "type": "caller", "text": "Nir."}
+{"seconds": 49.81, "type": "agent", "text": "I still need your full phone number, Brianna."}
+{"seconds": 49.81, "type": "reply_delay", "delay": 1.12}
+{"seconds": 52.12, "type": "agent", "text": "Could you please provide it?"}
+{"seconds": 52.14, "type": "agent_audio_sent"}
+{"seconds": 56.26, "type": "caller_started_speaking"}
+{"seconds": 59.09, "type": "caller", "text": "Five five five zero one zero zero one zero three."}
+{"seconds": 59.94, "type": "action", "name": "find_tenant", "arguments": {"name": "Brianna Nair", "phone": ["555", "010", "0103"]}, "result": {"tenant_id": 3, "name": "Priya Nair", "say_exactly": "Thank you. Our on-call person has your name and address now. Is there anything else they should know?"}}
+{"seconds": 60.55, "type": "agent", "text": "Thank you."}
+{"seconds": 60.55, "type": "reply_delay", "delay": 1.81}
+{"seconds": 61.14, "type": "agent", "text": "Our on-call person has your name and address now."}
+{"seconds": 64.07, "type": "agent", "text": "Is there anything else they should know?"}
+{"seconds": 64.09, "type": "agent_audio_sent"}
+{"seconds": 69.09, "type": "caller_started_speaking"}
+{"seconds": 69.84, "type": "caller", "text": "How long until they get here?"}
+{"seconds": 70.78, "type": "agent", "text": "I don't know, I can only tell you that they've been alerted."}
+{"seconds": 70.78, "type": "reply_delay", "delay": 1.29}
+{"seconds": 72.08, "type": "agent_audio_sent"}
+{"seconds": 75.87, "type": "caller_started_speaking"}
+{"seconds": 76.61, "type": "caller", "text": "Thank you."}
+{"seconds": 77.81, "type": "agent", "text": "You're welcome!"}
+{"seconds": 77.81, "type": "reply_delay", "delay": 1.59}
+{"seconds": 78.89, "type": "agent", "text": "If you need anything else, just let me know."}
+{"seconds": 78.91, "type": "agent_audio_sent"}

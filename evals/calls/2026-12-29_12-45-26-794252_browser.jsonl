@@ -1,0 +1,53 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T12:45:26", "source": "browser", "model": "gpt-4o-mini", "config": "6a1ff01f"}
+{"seconds": 0.16, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.32, "type": "agent_audio_sent"}
+{"seconds": 6.74, "type": "caller_started_speaking"}
+{"seconds": 7.48, "type": "caller", "text": "I need to move my visit."}
+{"seconds": 8.25, "type": "agent", "text": "Sure, I can help with that."}
+{"seconds": 8.25, "type": "reply_delay", "delay": 1.07}
+{"seconds": 9.85, "type": "agent", "text": "Can I have your name and phone number, please?"}
+{"seconds": 9.94, "type": "agent_audio_sent"}
+{"seconds": 13.51, "type": "caller_started_speaking"}
+{"seconds": 14.37, "type": "caller", "text": "Sam Okafor."}
+{"seconds": 15.02, "type": "agent", "text": "Thanks, Sam."}
+{"seconds": 15.02, "type": "reply_delay", "delay": 1.1}
+{"seconds": 15.86, "type": "agent", "text": "What's your phone number?"}
+{"seconds": 15.88, "type": "agent_audio_sent"}
+{"seconds": 20.66, "type": "caller_started_speaking"}
+{"seconds": 23.59, "type": "caller", "text": "Five five five zero one zero zero one zero two."}
+{"seconds": 24.46, "type": "action", "name": "find_tenant", "arguments": {"name": "Sam Okafor", "phone": ["555", "010", "0102"]}, "result": {"tenant_id": 2, "name": "Sam Okafor"}}
+{"seconds": 25.17, "type": "action", "name": "find_visits", "arguments": {}, "result": {"visits": [{"booking_id": 1, "time": "Tuesday, December 29 at 1 PM", "problem": "Kitchen tap dripping", "trade": "plumbing", "technician": "Dana"}], "note": "These are only the caller's own visits. You can't look up anyone else's, so never say whether another person has a visit."}}
+{"seconds": 26.03, "type": "agent", "text": "I found your visit for a dripping kitchen tap today at 1 PM with technician Dana."}
+{"seconds": 26.03, "type": "reply_delay", "delay": 2.42}
+{"seconds": 30.61, "type": "agent", "text": "Would you like to move that visit?"}
+{"seconds": 30.63, "type": "agent_audio_sent"}
+{"seconds": 35.15, "type": "caller_started_speaking"}
+{"seconds": 36.28, "type": "caller", "text": "Do you have anything on Friday?"}
+{"seconds": 37.35, "type": "action", "name": "check_open_times", "arguments": {"day": "Friday", "trade": "plumbing"}, "result": {"open_times": [{"slot_id": 49, "time": "Friday, January 1 at 8 AM", "technician": "Dana"}, {"slot_id": 53, "time": "Friday, January 1 at 10 AM", "technician": "Dana"}, {"slot_id": 57, "time": "Friday, January 1 at 1 PM", "technician": "Dana"}, {"slot_id": 61, "time": "Friday, January 1 at 3 PM", "technician": "Dana"}], "day": "Friday, January 1"}}
+{"seconds": 38.09, "type": "agent", "text": "I have a few times available on Friday, January 1."}
+{"seconds": 38.09, "type": "reply_delay", "delay": 2.19}
+{"seconds": 41.89, "type": "agent", "text": "The earliest is at 8 AM."}
+{"seconds": 43.86, "type": "agent", "text": "Would that work for you?"}
+{"seconds": 43.87, "type": "agent_audio_sent"}
+{"seconds": 46.04, "type": "caller_started_speaking"}
+{"seconds": 46.86, "type": "caller", "text": "That works for me."}
+{"seconds": 47.39, "type": "agent", "text": "Great!"}
+{"seconds": 47.39, "type": "reply_delay", "delay": 1.0}
+{"seconds": 48.05, "type": "agent", "text": "Just to confirm, we're moving your visit for the dripping kitchen tap to Friday, January 1 at 8 AM."}
+{"seconds": 53.55, "type": "agent", "text": "Is that correct?"}
+{"seconds": 53.58, "type": "agent_audio_sent"}
+{"seconds": 55.78, "type": "caller_started_speaking"}
+{"seconds": 56.15, "type": "caller", "text": "That is correct."}
+{"seconds": 56.97, "type": "action", "name": "reschedule_visit", "arguments": {"booking_id": 1, "slot_id": 49}, "result": {"booking_id": 1, "old_time": "Tuesday, December 29 at 1 PM", "new_time": "Friday, January 1 at 8 AM"}}
+{"seconds": 57.86, "type": "agent", "text": "Your visit has been successfully moved to Friday, January 1 at 8 AM."}
+{"seconds": 57.86, "type": "reply_delay", "delay": 2.06}
+{"seconds": 61.82, "type": "agent", "text": "If you need anything else, feel free to ask!"}
+{"seconds": 61.85, "type": "agent_audio_sent"}
+{"seconds": 66.96, "type": "caller_started_speaking"}
+{"seconds": 66.96, "type": "caller", "text": "Thank you."}
+{"seconds": 67.76, "type": "caller_started_speaking"}
+{"seconds": 67.76, "type": "caller", "text": "Bye bye."}
+{"seconds": 70.64, "type": "agent", "text": "You're welcome!"}
+{"seconds": 70.64, "type": "reply_delay", "delay": 3.26}
+{"seconds": 71.68, "type": "agent", "text": "Take care, bye!"}
+{"seconds": 71.7, "type": "agent_audio_sent"}
