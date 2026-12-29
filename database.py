@@ -119,12 +119,41 @@ def setup():
             )
 
 
+def open_times(trade):
+    """Every upcoming visit time for a trade, and whether it is free. Never says who has it."""
+    with connect() as db:
+        rows = db.execute(
+            "SELECT slots.id AS slot_id, slots.starts_at, slots.id NOT IN "
+            "(SELECT slot_id FROM bookings WHERE status = 'booked') AS open FROM slots "
+            "JOIN technicians ON technicians.id = slots.technician_id "
+            "WHERE technicians.trade = ? AND slots.starts_at > ? ORDER BY slots.starts_at",
+            (trade, datetime.now().isoformat()),
+        ).fetchall()
+    return [{**row, "open": bool(row["open"])} for row in map(dict, rows)]
+
+
+def tenant_view(tenant_id):
+    """One tenant's name and upcoming visits, for their own page."""
+    with connect() as db:
+        name = db.execute("SELECT name FROM tenants WHERE id = ?", (tenant_id,)).fetchone()["name"]
+        visits = db.execute(
+            "SELECT slots.id AS slot_id, slots.starts_at, bookings.problem, technicians.trade, "
+            "technicians.name AS technician FROM bookings "
+            "JOIN slots ON slots.id = bookings.slot_id "
+            "JOIN technicians ON technicians.id = slots.technician_id "
+            "WHERE bookings.status = 'booked' AND bookings.tenant_id = ? AND slots.starts_at > ? "
+            "ORDER BY slots.starts_at",
+            (tenant_id, datetime.now().isoformat()),
+        ).fetchall()
+    return {"tenant": name, "visits": [dict(v) for v in visits]}
+
+
 def calendar():
-    """Everything the calendar page shows."""
+    """Everything the staff page shows."""
     with connect() as db:
         bookings = db.execute(
             "SELECT bookings.id, slots.starts_at, technicians.name AS technician, "
-            "technicians.trade, tenants.name AS tenant, tenants.address, "
+            "technicians.trade, tenants.name AS tenant, tenants.phone, tenants.address, "
             "bookings.problem, bookings.urgency FROM bookings "
             "JOIN slots ON slots.id = bookings.slot_id "
             "JOIN technicians ON technicians.id = slots.technician_id "

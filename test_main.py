@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 import main
+from call import Call, FUNCTION_MAP
 
 
 class FakeSocket:
@@ -18,14 +19,16 @@ class FakeSocket:
 class CancelledResultTest(unittest.TestCase):
     def run_events(self, *later):
         deepgram = FakeSocket()
+        self.call = Call()
+        self.call.tenant_id = 1
         request = {"type": "FunctionCallRequest",
                    "functions": [{"id": "a", "name": "book_repair", "arguments": "{}"}]}
 
         async def go():
             for event in (request, *later):
-                await main.handle_text_message(event, FakeSocket(), deepgram, "test")
+                await main.handle_text_message(event, FakeSocket(), deepgram, "test", self.call)
 
-        with patch.dict(main.FUNCTION_MAP, book_repair=lambda: {"booking_id": 7}), \
+        with patch.dict(FUNCTION_MAP, book_repair=lambda tenant_id, urgency: {"booking_id": 7}), \
                 patch("builtins.print"):
             asyncio.run(go())
         return [m for m in deepgram.sent if m["type"] == "UpdatePrompt"]
@@ -40,7 +43,7 @@ class CancelledResultTest(unittest.TestCase):
 
     def test_confirmed_result_is_not_repeated(self):
         self.assertEqual(self.run_events(self.confirmed), [])
-        self.assertEqual(main.unconfirmed_results, {})
+        self.assertEqual(self.call.results, {})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-28T14:39:39", "source": "scripted", "model": "gpt-4o-mini", "config": "c33626c1"}
+{"seconds": 0.31, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 1.69, "type": "agent_audio_sent"}
+{"seconds": 6.17, "type": "caller_started_speaking"}
+{"seconds": 7.92, "type": "caller", "text": "I need to cancel my repair visit."}
+{"seconds": 8.7, "type": "agent", "text": "I can help with that."}
+{"seconds": 8.7, "type": "reply_delay", "delay": 1.19}
+{"seconds": 9.98, "type": "agent", "text": "Can I have your phone number, please?"}
+{"seconds": 10.06, "type": "agent_audio_sent"}
+{"seconds": 13.01, "type": "caller_started_speaking"}
+{"seconds": 17.39, "type": "caller", "text": "My number is five five five zero one zero zero one zero two."}
+{"seconds": 18.14, "type": "action", "name": "find_tenant", "arguments": "{\"phone\":[\"555\",\"010\",\"0102\"]}", "result": {"tenant_id": 2, "name": "Sam Okafor", "address": "12 Alder Court, apartment 5A"}}
+{"seconds": 18.89, "type": "action", "name": "find_visits", "arguments": "{\"tenant_id\":2}", "result": {"visits": [{"booking_id": 1, "time": "Monday, December 28 at 3 PM", "problem": "Kitchen tap dripping", "trade": "plumbing", "technician": "Dana"}]}}
+{"seconds": 19.71, "type": "agent", "text": "I found your visit for a dripping kitchen tap, scheduled for today at 3 PM."}
+{"seconds": 19.71, "type": "reply_delay", "delay": 2.72}
+{"seconds": 24.18, "type": "agent", "text": "Are you sure you want to cancel it?"}
+{"seconds": 24.18, "type": "agent_audio_sent"}
+{"seconds": 27.78, "type": "caller_started_speaking"}
+{"seconds": 28.29, "type": "caller", "text": "Yes. That's the one."}
+{"seconds": 28.96, "type": "caller_started_speaking"}
+{"seconds": 29.45, "type": "caller", "text": "Please cancel it."}
+{"seconds": 30.1, "type": "action", "name": "cancel_visit", "arguments": "{\"booking_id\":1,\"tenant_id\":2}", "result": {"cancelled": "Kitchen tap dripping", "time": "Monday, December 28 at 3 PM"}}
+{"seconds": 30.78, "type": "agent", "text": "Your visit for the dripping kitchen tap has been successfully canceled."}
+{"seconds": 30.78, "type": "reply_delay", "delay": 1.84}
+{"seconds": 34.63, "type": "agent", "text": "If you need anything else, just let me know!"}
+{"seconds": 34.71, "type": "agent_audio_sent"}

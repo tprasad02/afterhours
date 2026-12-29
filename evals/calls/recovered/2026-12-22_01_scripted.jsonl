@@ -1,0 +1,42 @@
+{"type": "call_started", "at": "2026-12-22T19:14:53", "source": "scripted", "recovered": true, "complete": true}
+{"type": "agent", "text": "Hi, this is the AI assistant for Harbor Homes repairs. What's going on in your apartment?"}
+{"type": "caller", "text": "Hi."}
+{"type": "caller", "text": "My kitchen sink is leaking a little bit."}
+{"type": "agent", "text": "Is the leak causing any immediate damage, or is it just a small drip?"}
+{"type": "reply_delay", "delay": 1.33}
+{"type": "caller", "text": "My number is five five five"}
+{"type": "action", "name": "find_tenant", "arguments": {"phone": "555"}, "result": {"error": "No tenant found with the number 555"}}
+{"type": "caller", "text": "zero one zero"}
+{"type": "action", "name": "find_tenant", "arguments": {"phone": "010"}, "result": {"error": "No tenant found with the number 010"}}
+{"type": "caller", "text": "zero one zero one."}
+{"type": "action", "name": "find_tenant", "arguments": {"phone": "0101"}, "result": {"error": "No tenant found with the number 0101"}}
+{"type": "agent", "text": "I couldn't find a tenant with that number."}
+{"type": "reply_delay", "delay": 1.76}
+{"type": "agent", "text": "Can you please provide your full ten-digit phone number?"}
+{"type": "caller", "text": "Yes."}
+{"type": "caller", "text": "That's me."}
+{"type": "caller", "text": "When can someone come?"}
+{"type": "agent", "text": "I still need your full ten-digit phone number to look up your information."}
+{"type": "reply_delay", "delay": 0.65}
+{"type": "agent", "text": "Could you please provide that?"}
+{"type": "caller", "text": "The first time works for me."}
+{"type": "agent", "text": "I need your full ten-digit phone number to find your details and schedule a repair."}
+{"type": "reply_delay", "delay": 1.35}
+{"type": "agent", "text": "Could you please provide that?"}
+{"type": "caller", "text": "Yes."}
+{"type": "caller", "text": "Please book it."}
+{"type": "agent", "text": "I still need your full ten-digit phone number to look up your information before I can book a repair."}
+{"type": "reply_delay", "delay": 0.82}
+{"type": "agent", "text": "Can you provide that?"}
+{"type": "caller", "text": "Yes."}
+{"type": "caller", "text": "That's right."}
+{"type": "agent", "text": "I need you to provide your full ten-digit phone number, please."}
+{"type": "reply_delay", "delay": 0.85}
+{"type": "agent", "text": "I can't proceed without it."}
+{"type": "caller", "text": "No."}
+{"type": "caller", "text": "That's all."}
+{"type": "caller", "text": "Thank you."}
+{"type": "agent", "text": "I understand."}
+{"type": "reply_delay", "delay": 1.24}
+{"type": "agent", "text": "If you need assistance in the future, feel free to reach out."}
+{"type": "agent", "text": "Have a great day!"}

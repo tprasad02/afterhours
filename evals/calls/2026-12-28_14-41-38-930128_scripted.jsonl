@@ -1,0 +1,30 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-28T14:41:38", "source": "scripted", "model": "gpt-4o-mini", "config": "f9a5b256"}
+{"seconds": 0.2, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.29, "type": "agent_audio_sent"}
+{"seconds": 6.32, "type": "caller_started_speaking"}
+{"seconds": 10.24, "type": "caller", "text": "My kitchen sink is leaking a little bit, and it is not causing damage."}
+{"seconds": 10.88, "type": "agent", "text": "Got it, a leaking kitchen sink."}
+{"seconds": 10.89, "type": "reply_delay", "delay": 1.09}
+{"seconds": 13.24, "type": "agent", "text": "Since it's not causing damage, I’d say that’s a non-emergency."}
+{"seconds": 16.85, "type": "agent", "text": "Can I get your phone number, please?"}
+{"seconds": 16.87, "type": "agent_audio_sent"}
+{"seconds": 20.15, "type": "caller_started_speaking"}
+{"seconds": 24.11, "type": "caller", "text": "My number is five five five zero one zero zero one zero one."}
+{"seconds": 24.77, "type": "action", "name": "find_tenant", "arguments": {"phone": ["555", "010", "0101"]}, "result": {"tenant_id": 1, "name": "Maya Torres", "address": "12 Alder Court, apartment 3B"}}
+{"seconds": 25.38, "type": "agent", "text": "Thanks, Maya."}
+{"seconds": 25.38, "type": "reply_delay", "delay": 1.77}
+{"seconds": 26.3, "type": "action", "name": "check_open_times", "arguments": {"trade": "plumbing"}, "result": {"open_times": [{"slot_id": 17, "time": "Tuesday, December 29 at 8 AM", "technician": "Dana"}, {"slot_id": 21, "time": "Tuesday, December 29 at 10 AM", "technician": "Dana"}, {"slot_id": 25, "time": "Tuesday, December 29 at 1 PM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day."}}
+{"seconds": 26.74, "type": "agent", "text": "Just to confirm, you said your kitchen sink is leaking a little bit."}
+{"seconds": 30.02, "type": "agent", "text": "Let me check for some available times to get that fixed."}
+{"seconds": 33.11, "type": "agent", "text": "One moment, please."}
+{"seconds": 34.22, "type": "agent", "text": "I found some times for you."}
+{"seconds": 36.02, "type": "agent", "text": "The earliest is tomorrow, December 29, at 8 AM."}
+{"seconds": 40.1, "type": "agent", "text": "Does that work for you?"}
+{"seconds": 40.11, "type": "agent_audio_sent"}
+{"seconds": 42.11, "type": "caller_started_speaking"}
+{"seconds": 45.23, "type": "caller", "text": "Yes. That's me, and I'd like the first available time, please."}
+{"seconds": 46.14, "type": "action", "name": "book_repair", "arguments": {"problem": "leaking kitchen sink", "slot_id": 17, "tenant_id": 1, "urgency": "non_emergency"}, "result": {"booking_id": 5, "time": "Tuesday, December 29 at 8 AM"}}
+{"seconds": 47.06, "type": "agent", "text": "I've booked a visit for you tomorrow, December 29, at 8 AM to fix your leaking kitchen sink."}
+{"seconds": 47.06, "type": "reply_delay", "delay": 1.86}
+{"seconds": 53.51, "type": "agent", "text": "If you need anything else, just let me know!"}
+{"seconds": 53.54, "type": "agent_audio_sent"}

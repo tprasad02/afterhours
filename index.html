@@ -5,38 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harbor Homes repairs</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
-  button { font: inherit; padding: .5rem 1.25rem; margin-right: .5rem; }
-  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-  section { min-width: 0; }
-  h2 { font-size: 1.1rem; }
-  h3 { font-size: .95rem; margin: 1rem 0 .25rem; }
-  #log p { margin: .5rem 0; }
-  .item { border-left: 4px solid #4a7fb5; padding: .25rem .75rem; margin: .5rem 0; }
-  .item.new { background: #4a7fb533; }
-  .item.alert { border-color: #c0392b; }
-  .item small { display: block; opacity: .75; }
-  .tool { overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: .85rem; opacity: .7; }
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#f5f6f4, #161a18); --card: light-dark(#fff, #1f2522);
+    --text: light-dark(#1d2521, #e8ece9); --quiet: light-dark(#5d6963, #9aa6a0);
+    --line: light-dark(#dde2de, #333c37); --main: light-dark(#1f6b4f, #5fc39a);
+    --on-main: light-dark(#fff, #10211a); --soft: light-dark(#e3f1ea, #21392f);
+    --urgent: light-dark(#b3341f, #ff8d78); --urgent-soft: light-dark(#fbe9e5, #40231d);
+  }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: var(--text); background: var(--page); }
+  header, main { max-width: 1120px; margin: 0 auto; padding: 1rem; }
+  header { padding-top: 1.5rem; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 .75rem; }
+  header p, .quiet { color: var(--quiet); margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 8px; padding: .5rem 1rem; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .5; }
+  button:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+  main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; align-items: start; }
+  @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } }
+  #start { background: var(--main); border-color: var(--main); color: var(--on-main); font-weight: 600; }
+  #status { margin: .75rem 0; }
+  #log { max-height: 55vh; overflow-y: auto; }
+  #log p { margin: .5rem 0; padding: .5rem .75rem; border-radius: 10px; background: var(--page); }
+  #log .you { background: var(--soft); margin-left: 2rem; }
+  #log small { display: block; color: var(--quiet); }
+  #visits { margin-bottom: 1.25rem; }
+  .visit { background: var(--soft); border-radius: 8px; padding: .5rem .75rem; margin-top: .5rem; }
+  .visit::first-letter { text-transform: uppercase; }
+  .visit small { display: block; color: var(--quiet); }
+  .bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .75rem; }
+  .bar button { padding: .3rem .75rem; }
+  .bar [aria-pressed=true] { background: var(--soft); border-color: var(--main); opacity: 1; }
+  #week { margin-left: auto; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 440px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+  th { font-weight: 500; font-size: .85rem; color: var(--quiet); }
+  td { height: 2.75rem; text-align: center; font-size: .9rem; border-radius: 8px; }
+  td.taken { color: var(--quiet); background: var(--page); font-size: .8rem; }
+  td.yours { background: var(--main); color: var(--on-main); font-weight: 600; }
+  td button { width: 100%; height: 100%; padding: 0; border-color: var(--main); }
+  td button:disabled { opacity: 1; }
+  td button:not(:disabled):hover { background: var(--soft); }
+  td button.offered { background: var(--soft); border-width: 3px; font-weight: 700; }
 </style>
 </head>
 <body>
-<h1>Harbor Homes repairs</h1>
-<button id="start">Start talking</button>
-<button id="stop" disabled>Hang up</button>
-<p id="status">Not connected.</p>
+<header>
+  <h1>Harbor Homes repairs</h1>
+  <p>Talk to Claire to book, move or cancel a visit. In danger? Leave and call 911.</p>
+</header>
 <main>
-  <section><h2>Conversation</h2><div id="log"></div></section>
-  <section>
-    <h2>Urgent alerts</h2><div id="alerts"></div>
-    <h2>Technicians' calendar</h2><div id="bookings"></div>
+  <section class="card">
+    <button id="start">Start talking</button>
+    <button id="stop" disabled>Hang up</button>
+    <p id="status" class="quiet" role="status">Not connected.</p>
+    <div id="log"></div>
+  </section>
+  <section class="card">
+    <h2 id="visits-title">Your visits</h2>
+    <div id="visits"></div>
+    <h2>Open times</h2>
+    <div class="bar">
+      <span id="trades" class="bar" style="margin: 0"></span>
+      <button id="week"></button>
+    </div>
+    <div class="scroll"><table id="times"></table></div>
+    <p id="hint" class="quiet"></p>
   </section>
 </main>
 
 <script>
 const RATE = 8000; // phone-quality audio, matching config.json
+const NOBODY = { trade: null, offered: [], tenant: null, visits: [] };
+const TRADES = ["plumbing", "heating", "electrical", "general"];
 const $ = id => document.getElementById(id);
 let ws, stream, context, processor, playAt = 0, playing = [];
+let view = { ...NOBODY }; // what this call may show, sent by the server
+let trade = "plumbing", week = 0;
+let jump = false; // set when Claire offers new times, to move to that week once
 
 // Phone audio is "mu-law": each 16-bit sample squeezed into 8 bits.
 function toMulaw(x) {
@@ -90,65 +139,122 @@ function clearPlayback() {
   playAt = 0;
 }
 
-function addLine(text, className) {
-  const p = document.createElement("p");
-  p.textContent = text;
-  p.className = className || "";
-  $("log").append(p);
-  p.scrollIntoView({ block: "nearest" });
+function make(tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text || "";
+  element.className = className || "";
+  return element;
 }
 
-let seen = null; // ids already on the page, so new ones can be highlighted
+const inCall = () => ws?.readyState === WebSocket.OPEN;
+const dayName = (when, weekday = "long") =>
+  when.toLocaleDateString([], { weekday, month: weekday === "long" ? "long" : "short", day: "numeric" });
+const timeName = when => when.toLocaleTimeString([], { hour: "numeric" });
 
-function addItem(parent, key, className, title, detail) {
-  const div = document.createElement("div");
-  div.className = `item ${className} ${seen && !seen.has(key) ? "new" : ""}`;
-  div.textContent = title;
-  const small = document.createElement("small");
-  small.textContent = detail;
-  div.append(small);
-  parent.append(div);
-  return key;
-}
-
-async function showCalendar() {
-  const { bookings, alerts } = await (await fetch("/calendar")).json();
-  const keys = new Set();
-  $("alerts").replaceChildren(alerts.length ? "" : "None.");
-  for (const a of alerts) {
-    const who = a.tenant ? `${a.tenant}, ${a.address}` : "Caller not identified";
-    keys.add(addItem($("alerts"), `a${a.id}`, "alert", a.problem, who));
+function showVisits() {
+  $("visits-title").textContent = view.tenant ? `${view.tenant}'s visits` : "Your visits";
+  if (!view.visits.length) {
+    $("visits").replaceChildren(make("p", view.tenant ? "Nothing booked."
+      : "These appear once Claire knows who you are.", "quiet"));
+    return;
   }
-  $("bookings").replaceChildren(bookings.length ? "" : "Nothing booked.");
-  let lastDay;
-  for (const b of bookings) {
-    const when = new Date(b.starts_at);
-    const day = when.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
-    if (day !== lastDay) {
-      const heading = document.createElement("h3");
-      heading.textContent = lastDay = day;
-      $("bookings").append(heading);
-    }
-    const time = when.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-    keys.add(addItem($("bookings"), `b${b.id} ${b.starts_at}`, "", `${time} ${b.problem}`,
-      `${b.technician} (${b.trade}) for ${b.tenant}, ${b.address}. ${b.urgency.replaceAll("_", " ")}`));
-  }
-  seen ??= keys;
+  $("visits").replaceChildren(...view.visits.map(v => {
+    const when = new Date(v.starts_at), div = make("div", v.problem, "visit");
+    div.append(make("small", `${dayName(when)} at ${timeName(when)} with ${v.technician} (${v.trade})`));
+    return div;
+  }));
 }
-showCalendar();
-setInterval(showCalendar, 5000); // pick up changes made by phone callers
+
+function cell(slot) {
+  if (!slot) return make("td");
+  if (view.visits.some(v => v.slot_id === slot.slot_id)) return make("td", "Your visit", "yours");
+  if (!slot.open) return make("td", "Unavailable", "taken");
+  const when = new Date(slot.starts_at), td = make("td");
+  const button = make("button", timeName(when), view.offered.includes(slot.slot_id) ? "offered" : "");
+  button.disabled = !inCall();
+  button.setAttribute("aria-label", `${dayName(when)} at ${timeName(when)}`);
+  button.onclick = () => {
+    clearPlayback();
+    ws.send(JSON.stringify({ event: "say", text: `I'd like the ${trade} visit on ` +
+      `${dayName(when)} at ${timeName(when)}, which I tapped on the screen. (slot_id ${slot.slot_id})` }));
+  };
+  td.append(button);
+  return td;
+}
+
+let request = 0;
+async function showTimes() {
+  const mine = ++request;
+  const slots = await (await fetch(`/open?trade=${trade}`)).json();
+  if (mine !== request) return; // a newer update has started
+
+  $("trades").replaceChildren(...TRADES.map(name => {
+    const button = make("button", name[0].toUpperCase() + name.slice(1));
+    button.setAttribute("aria-pressed", name === trade);
+    button.disabled = inCall() && !!view.trade; // Claire has already picked the right one
+    button.onclick = () => { trade = name; showTimes(); };
+    return button;
+  }));
+
+  const monday = new Date();
+  monday.setHours(0, 0, 0, 0);
+  monday.setDate(monday.getDate() - (monday.getDay() + 6) % 7);
+  const weekOf = s => Math.round((new Date(s.starts_at).setHours(0, 0, 0, 0) - monday) / 864e5 / 7 - .3);
+  const firstOffer = slots.find(s => view.offered.includes(s.slot_id));
+  if (jump && firstOffer) week = weekOf(firstOffer);
+  jump = false;
+  const weeks = [...new Set(slots.map(weekOf))];
+  if (!weeks.includes(week)) week = weeks[0] ?? 0;
+  const next = weeks[(weeks.indexOf(week) + 1) % weeks.length];
+  $("week").textContent = next > week ? "Later dates" : "Earlier dates";
+  $("week").hidden = weeks.length < 2;
+  $("week").onclick = () => { week = next; showTimes(); };
+
+  const days = [0, 1, 2, 3, 4].map(i => {
+    const day = new Date(monday);
+    day.setDate(day.getDate() + week * 7 + i);
+    return day;
+  });
+  const hours = [...new Set(slots.map(s => new Date(s.starts_at).getHours()))].sort((a, b) => a - b);
+  const head = make("tr");
+  head.append(...days.map(day => make("th", dayName(day, "short"))));
+  $("times").replaceChildren(head, ...hours.map(hour => {
+    const row = make("tr");
+    row.append(...days.map(day => {
+      const when = new Date(day).setHours(hour);
+      return cell(slots.find(s => +new Date(s.starts_at) === when));
+    }));
+    return row;
+  }));
+  $("hint").textContent = !inCall() ? "Start talking to book one of these."
+    : view.offered.length ? "Claire is offering the highlighted times. Say one, or tap any open time."
+    : "Say a time, or tap one.";
+}
+function showView(data) {
+  jump = String(data.offered) !== String(view.offered);
+  view = data;
+  if (view.trade) trade = view.trade;
+  showVisits();
+  showTimes();
+}
 
 function showEvent(e) {
-  if (e.type === "ConversationText") addLine(`${e.role === "user" ? "You" : "Agent"}: ${e.content}`);
-  if (e.type === "FunctionCallRequest") {
-    e.functions.forEach(f => addLine(`tool call: ${f.name} ${f.arguments}`, "tool"));
-    showCalendar(); // the action has already run by the time this arrives
-  }
-  if (e.type === "Error") addLine(`Error: ${e.description}`, "tool");
+  const line = make("p", "", e.role === "user" ? "you" : "");
+  line.append(make("small", e.type === "Error" ? "Error" : e.role === "user" ? "You" : "Claire"));
+  line.append(e.type === "Error" ? e.description : e.content.replace(/ *\(slot_id \d+\)/, ""));
+  $("log").append(line);
+  $("log").scrollTop = $("log").scrollHeight;
 }
+
+showVisits();
+showTimes();
+setInterval(showTimes, 5000); // someone else may have taken a time
 
 async function start() {
   $("start").disabled = true;
+  $("log").replaceChildren();
+  view = { ...NOBODY };
+  showVisits();
   try {
     // Echo cancellation keeps the agent from hearing itself through your speakers.
     stream = await navigator.mediaDevices.getUserMedia({
@@ -179,12 +285,14 @@ async function start() {
     mic.connect(processor);
     processor.connect(context.destination);
     $("status").textContent = "Connected. Start talking.";
+    showTimes();
   };
   ws.onmessage = message => {
     const data = JSON.parse(message.data);
     if (data.event === "media") play(data.media.payload);
     if (data.event === "clear") clearPlayback();
     if (data.event === "log") showEvent(data.data);
+    if (data.event === "view") showView(data.data);
   };
   ws.onclose = () => end("Call ended.");
 }
@@ -199,6 +307,8 @@ function end(reason) {
   $("status").textContent = reason;
   $("start").disabled = false;
   $("stop").disabled = true;
+  view.offered = [];
+  showTimes();
 }
 
 $("start").onclick = start;

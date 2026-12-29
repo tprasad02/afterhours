@@ -1,0 +1,150 @@
+"""Checks what one call may do and see, using a temporary database."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import database
+from call import Call, day_wanted
+
+MAYA = {"phone": ["555", "010", "0101"], "name": "Maya Torres"}
+SAM = {"phone": ["555", "010", "0102"], "name": "Sam"}
+
+
+class CallTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(setattr, database, "DB_PATH", database.DB_PATH)
+        database.DB_PATH = Path(folder.name) / "test.db"
+        database.setup()
+        self.call = Call()
+
+    def report(self, kind="general_repair"):
+        return self.call.run("report_problem",
+                             {"problem": "Leaking sink", "trade": "plumbing", "kind": kind})
+
+    def book(self, **extra):
+        slot = self.report()["open_times"][0]["slot_id"]
+        return self.call.run("book_repair", {"slot_id": slot, "problem": "Leaking sink", **extra})
+
+    def test_nothing_personal_happens_before_the_caller_is_identified(self):
+        before = database.calendar()
+        self.assertIn("error", self.book())
+        for name, arguments in (("find_visits", {}), ("cancel_visit", {"booking_id": 1})):
+            self.assertIn("error", self.call.run(name, arguments))
+        self.call.run("find_tenant", {**MAYA, "name": "Sam"})
+        self.assertIsNone(self.call.view()["tenant"])
+        self.assertEqual(database.calendar(), before)
+
+    def test_model_cannot_choose_another_tenant(self):
+        self.call.run("find_tenant", MAYA)
+        self.assertIn("booking_id", self.book(tenant_id=2))
+        self.assertEqual([v["problem"] for v in self.call.view()["visits"]], ["Leaking sink"])
+        self.assertEqual(self.call.run("find_visits", {"tenant_id": 2})["visits"][0]["problem"],
+                         "Leaking sink")
+
+    def test_view_only_has_the_callers_own_details(self):
+        self.report()
+        self.assertEqual(len(self.call.view()["offered"]), 3)
+        self.call.run("find_tenant", SAM)
+        view = json.dumps(self.call.view())
+        self.assertIn("Kitchen tap dripping", view)
+        for tenant in database.TENANTS:
+            self.assertEqual(tenant[1] in view, tenant[1] == "Sam Okafor")
+            self.assertNotIn(tenant[3], view)
+
+    def test_open_times_never_say_who_has_them(self):
+        times = database.open_times("plumbing")
+        self.assertTrue(any(not t["open"] for t in times))
+        self.assertEqual({key for t in times for key in t}, {"slot_id", "starts_at", "open"})
+
+    def test_caller_is_added_to_the_same_alert(self):
+        self.report("flooding")
+        self.assertIsNone(database.calendar()["alerts"][0]["tenant"])
+        self.call.run("find_tenant", MAYA)
+        self.report("flooding")
+        self.assertEqual([a["tenant"] for a in database.calendar()["alerts"]], ["Maya Torres"])
+
+    def test_promised_alert_is_sent_even_if_the_model_forgets(self):
+        self.call.hear("assistant", "Hi, this is Claire. How can I help?")
+        self.call.hear("user", "I smell gas")
+        self.call.hear("assistant", "Please leave now and call 911 from outside.")
+        self.call.hear("assistant", "I'll alert the on-call person.")
+        self.call.run("find_tenant", MAYA)
+        alerts = [(a["problem"], a["tenant"]) for a in database.calendar()["alerts"]]
+        self.assertEqual(alerts, [("I smell gas", "Maya Torres")])
+
+    def test_burn_risk_the_model_missed_still_alerts(self):
+        self.call.hear("user", "The shower is scalding")
+        self.assertIn("alert_id", self.report())
+
+    def test_a_report_that_keeps_failing_alerts_a_person(self):
+        broken = {"problem": "No heat", "trade": "heating"}
+        self.assertIn("left out kind", self.call.run("report_problem", dict(broken))["error"])
+        self.assertEqual(database.calendar()["alerts"], [])
+        self.assertIn("say_exactly", self.call.run("report_problem", dict(broken)))
+        self.assertEqual(len(database.calendar()["alerts"]), 1)
+
+    def test_the_day_asked_for_is_heard_in_the_callers_own_words(self):
+        for words, day in {
+            "My sink drips and Tuesday works for me.": "tuesday",
+            "I'm free any time tomorrow. The tap drips.": "tomorrow",
+            "It's been dripping since Tuesday.": None,
+            "It broke last Friday. Can someone come?": None,
+            "I can't do Monday.": None,
+            "Monday or Tuesday would be great.": None,
+            "My sink drips.": None,
+        }.items():
+            self.assertEqual(day_wanted(words), day, words)
+
+    def test_open_times_come_with_a_reminder_until_the_caller_is_known(self):
+        self.assertIn("Nothing is booked yet", self.report()["next"])
+        self.call.run("find_tenant", SAM)
+        self.assertNotIn("next", self.report())
+
+    def cancel(self, *heard):
+        """What happens if the model tries to cancel Sam's visit after hearing these words."""
+        call = Call()
+        call.run("find_tenant", SAM)
+        for words in heard:
+            call.hear("user", words)
+        booking = call.run("find_visits", {})["visits"][0]["booking_id"]
+        return call.run("cancel_visit", {"booking_id": booking})
+
+    def test_turning_down_times_never_cancels(self):
+        before = database.calendar()
+        for heard in (["I need to move my visit", "None of the move times work for me"],
+                      ["I need to move my visit", "No, none of those work", "No"],
+                      ["I want to cancel", "Actually no, please keep it"],
+                      ["I want to cancel", "No"],
+                      ["Please don't cancel my visit", "Yes"]):
+            self.assertIn("still booked", self.cancel(*heard)["error"], heard)
+        self.assertEqual(database.calendar(), before)
+
+    def test_a_clear_request_cancels(self):
+        self.assertIn("cancelled", self.cancel("I need to cancel my visit", "Yes, I'm sure"))
+
+    def test_agreeing_when_claire_asks_about_cancelling_works(self):
+        call = Call()
+        call.run("find_tenant", SAM)
+        call.hear("user", "The tap has stopped dripping by itself")
+        call.hear("assistant", "Great! Would you like to cancel the visit?")
+        call.hear("user", "Yes please")
+        booking = call.run("find_visits", {})["visits"][0]["booking_id"]
+        self.assertIn("cancelled", call.run("cancel_visit", {"booking_id": booking}))
+
+    def test_changing_from_moving_to_cancelling_works(self):
+        self.assertIn("cancelled", self.cancel("Can I move my visit?", "None of those work, just cancel it"))
+
+    def test_ordinary_talk_sends_no_alert(self):
+        self.call.hear("user", "My tap drips")
+        self.call.hear("assistant", "I can book that. What's your name and phone number?")
+        self.assertEqual(database.calendar()["alerts"], [])
+
+    def test_unknown_action_is_an_error(self):
+        self.assertIn("error", self.call.run("open_the_door", {}))
+
+
+if __name__ == "__main__":
+    unittest.main()

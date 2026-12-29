@@ -1,0 +1,12 @@
+{"type": "call_started", "at": "2026-12-28T12:54:28", "source": "scripted", "recovered": true, "complete": false}
+{"type": "action", "name": "find_visits", "arguments": {"tenant_id": 2}, "result": null}
+{"type": "agent", "text": "I found your visit for a dripping kitchen tap today at 1 PM with technician Dana."}
+{"type": "agent", "text": "Would you like to move that visit?"}
+{"type": "caller", "text": "Yes. That's the one."}
+{"type": "action", "name": "check_open_times", "arguments": {"trade": "plumbing"}, "result": null}
+{"type": "caller", "text": "What times do you have?"}
+{"type": "agent", "text": "The earliest available time is today at 3 PM."}
+{"type": "agent", "text": "Would you like to move your visit to that time?"}
+{"type": "caller", "text": "The first one works for me."}
+{"type": "action", "name": "reschedule_visit", "arguments": {"booking_id": 1, "slot_id": 13, "tenant_id": 2}, "result": null}
+{"type": "agent", "text": "Your visit has been successfully moved to today at 3 PM for the dripping kitchen tap."}

@@ -1,3 +1,4 @@
+"""Connects a caller's audio to Deepgram and runs the actions the agent asks for."""
 import asyncio
 import base64
 import json
@@ -7,13 +8,10 @@ from datetime import datetime
 import websockets
 from dotenv import load_dotenv
 
-import database
-from repair_functions import FUNCTION_MAP
+from call import Call
+from call_log import CallLog
 
 load_dotenv()
-
-# The tutorial uses port 5000, which macOS AirPlay Receiver already occupies.
-PORT = 5001
 
 
 def sts_connect():
@@ -37,24 +35,13 @@ def load_config():
     return config
 
 
-async def handle_barge_in(decoded, twilio_ws, streamsid):
+async def handle_barge_in(decoded, caller_ws, streamsid):
     if decoded["type"] == "UserStartedSpeaking":
         clear_message = {
             "event": "clear",
             "streamSid": streamsid
         }
-        await twilio_ws.send(json.dumps(clear_message))
-
-
-def execute_function_call(func_name, arguments):
-    if func_name in FUNCTION_MAP:
-        result = FUNCTION_MAP[func_name](**arguments)
-        print(f"Function call result: {result}")
-        return result
-    else:
-        result = {"error": f"Unknown function: {func_name}"}
-        print(result)
-        return result
+        await caller_ws.send(json.dumps(clear_message))
 
 
 def create_function_call_response(func_id, func_name, result):
@@ -66,18 +53,14 @@ def create_function_call_response(func_id, func_name, result):
     }
 
 
-# Results sent to Deepgram that it hasn't confirmed yet, by function call id.
-unconfirmed_results = {}
-
-
-async def handle_function_call_cancelled(decoded, sts_ws):
+async def handle_function_call_cancelled(decoded, sts_ws, call):
     """Give the model a result it would otherwise never see.
 
     If the caller speaks just as an action finishes, Deepgram throws the result away and
     tells the model it was cancelled. The action has still happened, so say what it did.
     """
     for function_call in decoded["functions"]:
-        result = unconfirmed_results.pop(function_call["id"], None)
+        result = call.results.pop(function_call["id"], None)
         if result is not None:
             print(f"Restoring cancelled result: {function_call['name']}")
             await sts_ws.send(json.dumps({
@@ -87,7 +70,7 @@ async def handle_function_call_cancelled(decoded, sts_ws):
             }))
 
 
-async def handle_function_call_request(decoded, sts_ws):
+async def handle_function_call_request(decoded, sts_ws, call):
     func_id = "unknown"
     func_name = "unknown"
     try:
@@ -98,32 +81,30 @@ async def handle_function_call_request(decoded, sts_ws):
 
             print(f"Function call: {func_name} (ID: {func_id}), arguments: {arguments}")
 
-            result = execute_function_call(func_name, arguments)
+            result = call.run(func_name, arguments)
 
-            unconfirmed_results[func_id] = result
+            call.results[func_id] = result
             function_result = create_function_call_response(func_id, func_name, result)
             await sts_ws.send(json.dumps(function_result))
             print(f"Sent function result: {function_result}")
 
     except Exception as e:
         print(f"Error calling function: {e}")
-        error_result = create_function_call_response(
-            func_id,
-            func_name,
-            {"error": f"Function call failed with: {str(e)}"}
-        )
+        result = {"error": f"Function call failed with: {str(e)}"}
+        call.results[func_id] = result
+        error_result = create_function_call_response(func_id, func_name, result)
         await sts_ws.send(json.dumps(error_result))
 
 
-async def handle_text_message(decoded, twilio_ws, sts_ws, streamsid):
-    await handle_barge_in(decoded, twilio_ws, streamsid)
+async def handle_text_message(decoded, caller_ws, sts_ws, streamsid, call):
+    await handle_barge_in(decoded, caller_ws, streamsid)
 
     if decoded["type"] == "FunctionCallRequest":
-        await handle_function_call_request(decoded, sts_ws)
+        await handle_function_call_request(decoded, sts_ws, call)
     elif decoded["type"] == "FunctionCallResponse":
-        unconfirmed_results.pop(decoded["id"], None)
+        call.results.pop(decoded["id"], None)
     elif decoded["type"] == "FunctionCallCancelled":
-        await handle_function_call_cancelled(decoded, sts_ws)
+        await handle_function_call_cancelled(decoded, sts_ws, call)
 
 
 async def sts_sender(sts_ws, audio_queue):
@@ -133,15 +114,24 @@ async def sts_sender(sts_ws, audio_queue):
         await sts_ws.send(chunk)
 
 
-async def sts_receiver(sts_ws, twilio_ws, streamsid_queue):
+async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show):
     print("sts_receiver started")
     streamsid = await streamsid_queue.get()
+    log = CallLog(streamsid)
+    call = Call()
 
     async for message in sts_ws:
         if type(message) is str:
             print(message)
             decoded = json.loads(message)
-            await handle_text_message(decoded, twilio_ws, sts_ws, streamsid)
+            await handle_text_message(decoded, caller_ws, sts_ws, streamsid, call)
+            if decoded["type"] == "ConversationText":
+                alert = call.hear(decoded["role"], decoded["content"])
+                if alert:
+                    log.write("safety_net_alert", **alert)
+            log.record(decoded, call.results)
+            if show:
+                await show(caller_ws, decoded, call)
             continue
 
         raw_mulaw = message
@@ -152,14 +142,14 @@ async def sts_receiver(sts_ws, twilio_ws, streamsid_queue):
             "media": {"payload": base64.b64encode(raw_mulaw).decode("ascii")}
         }
 
-        await twilio_ws.send(json.dumps(media_message))
+        await caller_ws.send(json.dumps(media_message))
 
 
-async def twilio_receiver(twilio_ws, audio_queue, streamsid_queue):
+async def caller_receiver(caller_ws, audio_queue, streamsid_queue):
     BUFFER_SIZE = 20 * 160
     inbuffer = bytearray(b"")
 
-    async for message in twilio_ws:
+    async for message in caller_ws:
         try:
             data = json.loads(message)
             event = data["event"]
@@ -176,6 +166,10 @@ async def twilio_receiver(twilio_ws, audio_queue, streamsid_queue):
                 chunk = base64.b64decode(media["payload"])
                 if media["track"] == "inbound":
                     inbuffer.extend(chunk)
+            elif event == "say":
+                # Words that didn't come through the microphone, such as a time tapped on the page.
+                audio_queue.put_nowait(json.dumps(
+                    {"type": "InjectUserMessage", "content": data["text"]}))
             elif event == "stop":
                 break
 
@@ -184,11 +178,12 @@ async def twilio_receiver(twilio_ws, audio_queue, streamsid_queue):
                 audio_queue.put_nowait(chunk)
                 inbuffer = inbuffer[BUFFER_SIZE:]
         except Exception as e:
-            print(f"Error reading from Twilio: {e}")
+            print(f"Error reading from the caller: {e}")
             break
 
 
-async def twilio_handler(twilio_ws):
+async def handle_call(caller_ws, show=None):
+    """Run one call. show(caller_ws, event, call) lets a page follow along."""
     audio_queue = asyncio.Queue()
     streamsid_queue = asyncio.Queue()
 
@@ -198,10 +193,10 @@ async def twilio_handler(twilio_ws):
 
         tasks = [
             asyncio.ensure_future(sts_sender(sts_ws, audio_queue)),
-            asyncio.ensure_future(sts_receiver(sts_ws, twilio_ws, streamsid_queue)),
-            asyncio.ensure_future(twilio_receiver(twilio_ws, audio_queue, streamsid_queue)),
+            asyncio.ensure_future(sts_receiver(sts_ws, caller_ws, streamsid_queue, show)),
+            asyncio.ensure_future(caller_receiver(caller_ws, audio_queue, streamsid_queue)),
         ]
-        # Stop when either side hangs up. Waiting for all three (as in the video)
+        # Stop when either side hangs up. Waiting for all three
         # never returns, because the sender loops forever.
         done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
         for task in pending:
@@ -210,15 +205,4 @@ async def twilio_handler(twilio_ws):
             if task.exception():
                 print(f"Call ended with an error: {task.exception()}")
 
-        await twilio_ws.close()
-
-
-async def main():
-    database.setup()
-    await websockets.serve(twilio_handler, "localhost", PORT)
-    print(f"Started server on port {PORT}.")
-    await asyncio.Future()
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
+        await caller_ws.close()

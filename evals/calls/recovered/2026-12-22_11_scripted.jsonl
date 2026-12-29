@@ -1,0 +1,10 @@
+{"type": "call_started", "at": "2026-12-22T20:17:09", "source": "scripted", "recovered": true, "complete": false}
+{"type": "agent", "text": "The earliest time available is tomorrow, Wednesday, December 23 at 10 AM."}
+{"type": "agent", "text": "Does that work for you?"}
+{"type": "caller", "text": "Yes. That's me, and I'd like the first available time, please."}
+{"type": "agent", "text": "It seems that the 10 AM slot has just been taken."}
+{"type": "agent", "text": "The next available time is tomorrow, December 23 at 1 PM."}
+{"type": "agent", "text": "Would you like to book that?"}
+{"type": "caller", "text": "Yes. Please book the first time."}
+{"type": "agent", "text": "I've booked a repair for your leaking kitchen sink tomorrow, December 23 at 1 PM."}
+{"type": "agent", "text": "Thank you, Maya!"}

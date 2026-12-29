@@ -1,0 +1,16 @@
+{"type": "call_started", "at": "2026-12-28T12:51:51", "source": "scripted", "recovered": true, "complete": true}
+{"type": "agent", "text": "Hi, this is the AI assistant for Harbor Homes repairs. What's going on in your apartment?"}
+{"type": "caller", "text": "I need to cancel my repair visit."}
+{"type": "caller", "text": "My number is five five five zero one zero zero one zero two."}
+{"type": "action", "name": "find_tenant", "arguments": {"phone": ["555", "010", "0102"]}, "result": {"tenant_id": 2, "name": "Sam Okafor", "address": "12 Alder Court, apartment 5A"}}
+{"type": "action", "name": "find_visits", "arguments": {"tenant_id": 2}, "result": {"visits": [{"booking_id": 1, "time": "Monday, December 28 at 1 PM", "problem": "Kitchen tap dripping", "trade": "plumbing", "technician": "Dana"}]}}
+{"type": "caller", "text": "Yes."}
+{"type": "caller", "text": "Please cancel it."}
+{"type": "action", "name": "cancel_visit", "arguments": {"booking_id": 1, "tenant_id": 2}, "result": {"cancelled": "Kitchen tap dripping", "time": "Monday, December 28 at 1 PM"}}
+{"type": "agent", "text": "Your repair visit for the dripping kitchen tap scheduled for today at 1 PM has been cancelled."}
+{"type": "reply_delay", "delay": 2.06}
+{"type": "agent", "text": "Is there anything else I can help you with?"}
+{"type": "caller", "text": "Yes. I'm sure."}
+{"type": "agent", "text": "Your visit has been cancelled."}
+{"type": "reply_delay", "delay": 1.08}
+{"type": "agent", "text": "If you need anything else, just let me know!"}

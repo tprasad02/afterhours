@@ -1,0 +1,23 @@
+{"type": "call_started", "at": "2026-12-22T20:13:54", "source": "scripted", "recovered": true, "complete": true}
+{"type": "agent", "text": "Hi, this is the AI assistant for Harbor Homes repairs. What's going on in your apartment?"}
+{"type": "caller", "text": "My kitchen sink is leaking a little bit, and it is not causing damage."}
+{"type": "agent", "text": "That sounds like a non-emergency."}
+{"type": "agent", "text": "Can I have your phone number, please?"}
+{"type": "caller", "text": "My number is five five five"}
+{"type": "agent", "text": "Go on."}
+{"type": "caller", "text": "zero one zero"}
+{"type": "agent", "text": "Go on."}
+{"type": "caller", "text": "zero one zero one"}
+{"type": "action", "name": "find_tenant", "arguments": {"phone": "5550101010"}, "result": {"error": "No tenant found with the number 5550101010"}}
+{"type": "caller", "text": "Yes. That's me, and I'd like the first available time, please."}
+{"type": "agent", "text": "I couldn't find your number in our records."}
+{"type": "agent", "text": "Can you please confirm your full name?"}
+{"type": "caller", "text": "Yes. Please book the first time."}
+{"type": "agent", "text": "I still need your full name to proceed with the booking."}
+{"type": "agent", "text": "Could you please provide that?"}
+{"type": "caller", "text": "Yes. Please book it."}
+{"type": "agent", "text": "I need your full name to find your records and book the repair."}
+{"type": "agent", "text": "Could you please tell me your name?"}
+{"type": "caller", "text": "Yes. That's right."}
+{"type": "agent", "text": "I still need your full name to assist you."}
+{"type": "agent", "text": "Please provide your name so I can help with the booking."}

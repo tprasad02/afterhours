@@ -88,7 +88,7 @@ async def answer(ctx: JobContext):
         return
     voice = rtc.LocalAudioTrack.create_audio_track("agent", call.speaker)
     await ctx.room.local_participant.publish_track(voice)
-    await main.twilio_handler(call)
+    await main.handle_call(call)
     for task in listening:
         task.cancel()
     await ctx.delete_room()  # hangs up if the caller hasn't already

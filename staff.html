@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfterHours staff</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#f5f6f4, #161a18); --card: light-dark(#fff, #1f2522);
+    --text: light-dark(#1d2521, #e8ece9); --quiet: light-dark(#5d6963, #9aa6a0);
+    --line: light-dark(#dde2de, #333c37); --main: light-dark(#1f6b4f, #5fc39a);
+    --on-main: light-dark(#fff, #10211a); --soft: light-dark(#e3f1ea, #21392f);
+    --urgent: light-dark(#b3341f, #ff8d78); --urgent-soft: light-dark(#fbe9e5, #40231d);
+  }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: var(--text); background: var(--page); }
+  header, main { max-width: 1120px; margin: 0 auto; padding: 1rem; }
+  header { padding-top: 1.5rem; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 .75rem; }
+  header p, .quiet { color: var(--quiet); margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 8px; padding: .5rem 1rem; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .5; }
+  button:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+  main { display: grid; gap: 1rem; }
+  .alert { border-left: 4px solid var(--urgent); background: var(--urgent-soft); border-radius: 8px; padding: .5rem .75rem; margin-top: .5rem; }
+  .alert small { display: block; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 760px; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; color: var(--quiet); font-size: .85rem; }
+  th, td { padding: .6rem .75rem .6rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; }
+  .alert::first-letter, td::first-letter { text-transform: uppercase; }
+  td small { display: block; color: var(--quiet); }
+  tr.new, .alert.new { outline: 2px solid var(--main); }
+  .urgent { color: var(--urgent); font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AfterHours</h1>
+  <p>Harbor Homes staff: every alert and visit</p>
+</header>
+<main>
+  <section class="card"><h2>Urgent alerts</h2><div id="alerts"></div></section>
+  <section class="card">
+    <h2>Upcoming visits</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>When</th><th>Problem</th><th>Technician</th><th>Tenant</th></tr></thead>
+      <tbody id="bookings"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let seen = null; // what was already on the page, so new things can be highlighted
+
+function make(tag, text, detail) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (detail) {
+    const small = document.createElement("small");
+    small.textContent = detail;
+    element.append(small);
+  }
+  return element;
+}
+
+const phone = p => p.replace(/(...)(...)(....)/, "$1 $2 $3");
+const time = { hour: "numeric", minute: "2-digit" };
+const day = { weekday: "short", month: "short", day: "numeric" };
+
+async function refresh() {
+  const { bookings, alerts } = await (await fetch("/staff/data")).json();
+  const keys = new Set();
+  const mark = (element, key) => {
+    keys.add(key);
+    if (seen && !seen.has(key)) element.classList.add("new");
+    return element;
+  };
+  $("alerts").replaceChildren(...alerts.map(a => {
+    const who = a.tenant ? `${a.tenant}, ${phone(a.phone)}, ${a.address}` : "Caller not identified yet";
+    const at = new Date(a.created_at).toLocaleString([], { ...day, ...time });
+    const div = make("div", a.problem, `${who}. Alerted ${at}`);
+    div.className = "alert";
+    return mark(div, `a${a.id}`);
+  }));
+  if (!alerts.length) $("alerts").textContent = "None.";
+  $("bookings").replaceChildren(...bookings.map(b => {
+    const when = new Date(b.starts_at), row = document.createElement("tr");
+    const problem = make("td", b.problem, b.urgency.replaceAll("_", " "));
+    if (b.urgency !== "non_emergency") problem.lastChild.className = "urgent";
+    row.append(make("td", when.toLocaleDateString([], day), when.toLocaleTimeString([], time)),
+      problem, make("td", b.technician, b.trade),
+      make("td", b.tenant, `${phone(b.phone)}, ${b.address}`));
+    return mark(row, `b${b.id} ${b.starts_at}`);
+  }));
+  seen ??= keys;
+}
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>

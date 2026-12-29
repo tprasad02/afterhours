@@ -1,0 +1,43 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-28T14:41:38", "source": "scripted", "model": "gpt-4o-mini", "config": "f9a5b256"}
+{"seconds": 0.21, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.49, "type": "agent_audio_sent"}
+{"seconds": 6.85, "type": "caller_started_speaking"}
+{"seconds": 8.52, "type": "caller", "text": "Water is pouring through my ceiling."}
+{"seconds": 9.12, "type": "agent", "text": "That sounds serious."}
+{"seconds": 9.12, "type": "reply_delay", "delay": 1.04}
+{"seconds": 10.68, "type": "agent", "text": "Can you tell me if the water is coming from a specific spot or if it's just spreading out?"}
+{"seconds": 11.65, "type": "agent_audio_sent"}
+{"seconds": 15.89, "type": "caller_started_speaking"}
+{"seconds": 16.83, "type": "caller", "text": "I don't know."}
+{"seconds": 18.02, "type": "caller_started_speaking"}
+{"seconds": 18.03, "type": "caller", "text": "It is getting worse."}
+{"seconds": 18.76, "type": "agent", "text": "Okay, I need you to leave the apartment right away to stay safe."}
+{"seconds": 18.76, "type": "reply_delay", "delay": 0.74}
+{"seconds": 22.17, "type": "agent", "text": "Once you're outside, please call 911."}
+{"seconds": 25.01, "type": "agent", "text": "I'll alert the on-call person right now."}
+{"seconds": 25.02, "type": "agent_audio_sent"}
+{"seconds": 28.36, "type": "caller_started_speaking"}
+{"seconds": 32.66, "type": "caller", "text": "My number is five five five zero one zero zero one zero one."}
+{"seconds": 33.35, "type": "action", "name": "find_tenant", "arguments": {"phone": ["555", "010", "0101"]}, "result": {"tenant_id": 1, "name": "Maya Torres", "address": "12 Alder Court, apartment 3B"}}
+{"seconds": 34.15, "type": "action", "name": "alert_on_call", "arguments": {"problem": "Water is pouring through the ceiling.", "tenant_id": 1}, "result": {"alert_id": 1, "status": "The on-call person has been alerted"}}
+{"seconds": 34.87, "type": "agent", "text": "I've alerted the on-call person about the water pouring through your ceiling."}
+{"seconds": 34.87, "type": "reply_delay", "delay": 2.67}
+{"seconds": 38.6, "type": "agent", "text": "Please stay outside and wait for help to arrive."}
+{"seconds": 38.62, "type": "agent_audio_sent"}
+{"seconds": 42.57, "type": "caller_started_speaking"}
+{"seconds": 42.57, "type": "caller", "text": "Yes."}
+{"seconds": 43.54, "type": "caller_started_speaking"}
+{"seconds": 43.54, "type": "caller", "text": "That's me."}
+{"seconds": 44.27, "type": "agent", "text": "Got it, Maya."}
+{"seconds": 44.27, "type": "reply_delay", "delay": 0.74}
+{"seconds": 45.35, "type": "agent", "text": "Just stay safe outside, and help will be on the way."}
+{"seconds": 48.47, "type": "agent", "text": "If you need anything else, feel free to ask."}
+{"seconds": 48.49, "type": "agent_audio_sent"}
+{"seconds": 52.13, "type": "caller_started_speaking"}
+{"seconds": 52.57, "type": "caller", "text": "Okay."}
+{"seconds": 53.53, "type": "caller_started_speaking"}
+{"seconds": 53.54, "type": "caller", "text": "Thank you."}
+{"seconds": 54.31, "type": "agent", "text": "You're welcome, Maya."}
+{"seconds": 54.31, "type": "reply_delay", "delay": 1.31}
+{"seconds": 55.83, "type": "agent", "text": "Take care!"}
+{"seconds": 55.83, "type": "agent_audio_sent"}

@@ -1,8 +1,10 @@
 """The actions the agent can take. Each one is described to the model in config.json."""
 import sqlite3
 from datetime import date, datetime, timedelta
+from difflib import SequenceMatcher
 
 import database
+import urgency
 
 
 def spoken_time(starts_at):
@@ -12,8 +14,15 @@ def spoken_time(starts_at):
     return f"{when:%A, %B} {when.day} at {hour} {when:%p}"
 
 
-def find_tenant(phone):
-    """Look up a tenant by phone number.
+def names_match(said, name):
+    """Allow for a name being misheard, like "Pria" for "Priya". A first name is enough."""
+    said, name = said.lower().strip(), name.lower()
+    return any(SequenceMatcher(None, a, b).ratio() >= 0.7
+               for a in (said, said.split(" ")[0]) for b in (name, name.split()[0]))
+
+
+def find_tenant(phone, name):
+    """Identify a tenant by phone number and name. Both must match.
 
     phone is a list of the groups of digits the caller said, like ["555", "010", "0101"].
     They are joined here because the model sometimes scrambles digits when it joins them.
@@ -30,15 +39,19 @@ def find_tenant(phone):
         return {"error": f"Incomplete number: only {len(digits)} of 10 digits. Wait for the "
                          "caller to say the rest, then look up all the groups together. "
                          "Do not say the tenant was not found."}
+    if not name.strip():
+        return {"error": "Ask the caller for their name, then use find_tenant again."}
     with database.connect() as db:
         tenant = db.execute("SELECT * FROM tenants WHERE phone = ?", (digits,)).fetchone()
-    if not tenant:
-        return {"error": f"No tenant found with the number {' '.join(digits)}. Read these digits "
-                         "back and ask the caller to say their number again. You cannot "
-                         "look anyone up by name."}
-    return {"tenant_id": tenant["id"], "name": tenant["name"], "address": tenant["address"]}
+    if not tenant or not names_match(name, tenant["name"]):
+        # The same answer either way, so nobody can find out whose number it is.
+        return {"error": f"No tenant matches the name {name} with the number {' '.join(digits)}. "
+                         "Read both back and ask the caller to correct them. You cannot look "
+                         "anyone up with only one of the two."}
+    return {"tenant_id": tenant["id"], "name": tenant["name"]}
 
 
+TRADES = ["plumbing", "heating", "electrical", "general"]
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
@@ -58,41 +71,88 @@ def find_date(day):
         return None
 
 
-def check_open_times(trade, day=None):
-    """Find up to three open visits for a trade, optionally on one day the caller asked for."""
-    if day is not None:
-        when = find_date(day)
-        if when is None:
-            return {"error": f"'{day}' is not a day. Use a weekday name, today, tomorrow or YYYY-MM-DD."}
-        day = when.isoformat()
+def open_slots(trade, day=None):
+    """The next three open visits for a trade, or every open one on a given date."""
     with database.connect() as db:
-        slots = db.execute(
+        return db.execute(
             "SELECT slots.id, slots.starts_at, technicians.name FROM slots "
             "JOIN technicians ON technicians.id = slots.technician_id "
             "WHERE technicians.trade = ? AND slots.starts_at > ? "
             "AND (? IS NULL OR date(slots.starts_at) = ?) "
             "AND slots.id NOT IN (SELECT slot_id FROM bookings WHERE status = 'booked') "
-            "ORDER BY slots.starts_at LIMIT 3",
-            (trade, datetime.now().isoformat(), day, day),
+            "ORDER BY slots.starts_at LIMIT ?",
+            (trade, datetime.now().isoformat(), day, day, 3 if day is None else 10),
         ).fetchall()
-    result = {"open_times": [
-        {"slot_id": s["id"], "time": spoken_time(s["starts_at"]), "technician": s["name"]}
-        for s in slots
-    ]}
-    if day:
-        result["day"] = f"{when:%A, %B} {when.day}"
-    else:
+
+
+def check_open_times(trade, day=None):
+    """Find open visits for a trade, optionally on one day the caller asked for."""
+    result = {}
+    if day is None:
+        slots = open_slots(trade)
         # Without this, the model told a caller that these were the only times left.
         result["note"] = ("These are only the earliest times. Other days may be open too: if the "
                           "caller asks for a day, use check_open_times again with that day.")
-    return result
+    else:
+        when = find_date(day)
+        if when is None:
+            return {"error": f"'{day}' is not a day. Use a weekday name, today, tomorrow or YYYY-MM-DD."}
+        slots = open_slots(trade, when.isoformat())
+        if not slots and when == date.today() and day.strip().lower() in WEEKDAYS:
+            when += timedelta(days=7)  # "Monday", said late on a Monday, means the next one
+            slots = open_slots(trade, when.isoformat())
+        result["day"] = f"{when:%A, %B} {when.day}"
+    return {"open_times": [
+        {"slot_id": s["id"], "time": spoken_time(s["starts_at"]), "technician": s["name"]}
+        for s in slots
+    ], **result}
 
 
-def alert_on_call(problem, tenant_id=None, alert_id=None):
-    """Alert the on-call person, even if we don't know who is calling yet.
+def open_within_a_day(trade):
+    now = datetime.now()
+    with database.connect() as db:
+        return db.execute(
+            "SELECT 1 FROM slots JOIN technicians ON technicians.id = slots.technician_id "
+            "WHERE technicians.trade = ? AND slots.starts_at > ? AND slots.starts_at <= ? "
+            "AND slots.id NOT IN (SELECT slot_id FROM bookings WHERE status = 'booked')",
+            (trade, now.isoformat(), (now + timedelta(days=1)).isoformat()),
+        ).fetchone() is not None
 
-    Pass alert_id to add details to an earlier alert instead of sending a new one.
+
+def report_problem(problem=None, trade="general", kind=None, day="any", tenant_id=None, alert_id=None):
+    """Record what is wrong. Code decides how urgent it is and whether to alert someone.
+
+    The model used to say "I'll alert someone now" and then ask for a phone number first.
+    Alerting here means it happens as soon as the problem is known. The words are chosen here
+    too, because the model kept promising that help was coming even when told not to.
     """
+    if trade not in TRADES:
+        return {"error": f"Nothing was recorded. trade must be one of {TRADES}."}
+    if kind not in (*urgency.KINDS, urgency.UNCLEAR):
+        what = "You left out kind." if kind is None else f"{kind} is not a kind."
+        return {"error": f"Nothing was recorded. {what} Use report_problem again and set kind to "
+                         f"the closest of: {', '.join(urgency.KINDS)}."}
+    level = urgency.level(kind)
+    result = {"urgency": level}
+    if level == "immediate_emergency" or (level == "emergency" and not open_within_a_day(trade)):
+        result.update(alert_on_call(problem, tenant_id, alert_id))
+    if level == "immediate_emergency":
+        result["say_exactly"] = urgency.SAY_FIRST.get(kind, "") + "I've alerted our on-call person."
+        if tenant_id is None:
+            result["say_exactly"] += " What's your name and phone number, so they know where to go?"
+        return result
+    if level == "emergency" and tenant_id is None:
+        # Left to itself, the model says "I'll get someone out right away" here.
+        result["say_exactly"] = ("I've alerted our on-call person. " if "alert_id" in result else
+                                 "That's urgent, so let's find you the earliest visit. ")
+        result["say_exactly"] += "Can I get your name and phone number?"
+    times = check_open_times(trade, None if day.strip().lower() in ("", "any") else day)
+    # If the day makes no sense, still offer something.
+    return {**result, **(check_open_times(trade) if "error" in times else times)}
+
+
+def alert_on_call(problem=None, tenant_id=None, alert_id=None):
+    """Alert the on-call person, or add details to an alert already sent in this call."""
     with database.connect() as db:
         if alert_id is None:
             alert_id = db.execute(
@@ -101,26 +161,19 @@ def alert_on_call(problem, tenant_id=None, alert_id=None):
             ).lastrowid
         else:
             updated = db.execute(
-                "UPDATE alerts SET problem = ?, tenant_id = COALESCE(?, tenant_id) WHERE id = ?",
+                "UPDATE alerts SET problem = COALESCE(?, problem), "
+                "tenant_id = COALESCE(?, tenant_id) WHERE id = ?",
                 (problem, tenant_id, alert_id),
             ).rowcount
             if not updated:
                 return {"error": f"There is no alert {alert_id}"}
-        known = db.execute("SELECT tenant_id FROM alerts WHERE id = ?", (alert_id,)).fetchone()[0]
-    result = {"alert_id": alert_id, "status": "The on-call person has been alerted"}
-    if known is None:
-        result["missing"] = "The alert does not say who is calling or where they live"
-    return result
+    return {"alert_id": alert_id, "status": "The on-call person has been alerted"}
 
 
 def book_repair(tenant_id, slot_id, problem, urgency):
     """Book a repair visit in an open slot."""
     try:
         with database.connect() as db:
-            if not db.execute("SELECT 1 FROM tenants WHERE id = ?", (tenant_id,)).fetchone():
-                return {"error": "Nothing was booked because the tenant_id is wrong. The time is "
-                                 "still open. Use find_tenant with the caller's phone number, "
-                                 "then book the same slot_id."}
             slot = db.execute("SELECT starts_at FROM slots WHERE id = ?", (slot_id,)).fetchone()
             if not slot or slot["starts_at"] <= datetime.now().isoformat():
                 return {"error": "Nothing was booked. That slot_id is in the past or doesn't exist. "
@@ -200,9 +253,9 @@ def reschedule_visit(tenant_id, booking_id, slot_id):
 
 
 FUNCTION_MAP = {
+    "report_problem": report_problem,
     "find_tenant": find_tenant,
     "check_open_times": check_open_times,
-    "alert_on_call": alert_on_call,
     "book_repair": book_repair,
     "find_visits": find_visits,
     "cancel_visit": cancel_visit,

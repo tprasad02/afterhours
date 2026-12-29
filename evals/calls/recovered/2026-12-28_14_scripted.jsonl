@@ -1,0 +1,22 @@
+{"type": "call_started", "at": "2026-12-28T12:47:17", "source": "scripted", "recovered": true, "complete": true}
+{"type": "agent", "text": "Hi, this is the AI assistant for Harbor Homes repairs. What's going on in your apartment?"}
+{"type": "caller", "text": "I need to move my repair visit to a different time."}
+{"type": "agent", "text": "I can help with that."}
+{"type": "agent", "text": "Can I have your phone number, please?"}
+{"type": "caller", "text": "My number is five five five zero one zero zero one zero two."}
+{"type": "action", "name": "find_tenant", "arguments": {"phone": ["555", "010", "0101", "02"]}, "result": {"error": "No tenant found with the number 5 0 1 0 0 1 0 1 0 2. Read these digits back and ask the caller to say their number again. You cannot look anyone up by name."}}
+{"type": "agent", "text": "I couldn't find a tenant with that number."}
+{"type": "agent", "text": "Can you please repeat your phone number?"}
+{"type": "caller", "text": "Yes. That's the one."}
+{"type": "caller", "text": "What times do you have?"}
+{"type": "agent", "text": "I still need your phone number to look up your visit."}
+{"type": "agent", "text": "Please say it again."}
+{"type": "caller", "text": "The first one works for me."}
+{"type": "agent", "text": "I still need your full phone number to assist you."}
+{"type": "agent", "text": "Please provide all ten digits."}
+{"type": "caller", "text": "Yes. Please move it."}
+{"type": "agent", "text": "I need your phone number first to find your visit."}
+{"type": "agent", "text": "Could you please say it again?"}
+{"type": "caller", "text": "Yes. That's right."}
+{"type": "agent", "text": "I still need you to say your phone number in full."}
+{"type": "agent", "text": "Please provide all ten digits."}

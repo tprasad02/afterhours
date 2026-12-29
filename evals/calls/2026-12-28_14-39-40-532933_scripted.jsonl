@@ -1,0 +1,35 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-28T14:39:40", "source": "scripted", "model": "gpt-4o-mini", "config": "c33626c1"}
+{"seconds": 0.18, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 1.47, "type": "agent_audio_sent"}
+{"seconds": 5.35, "type": "caller_started_speaking"}
+{"seconds": 8.0, "type": "caller", "text": "I need to move my repair visit to a different time."}
+{"seconds": 8.53, "type": "agent", "text": "Sure, I can help with that."}
+{"seconds": 8.53, "type": "reply_delay", "delay": 1.04}
+{"seconds": 10.39, "type": "agent", "text": "Can I have your phone number, please?"}
+{"seconds": 10.47, "type": "agent_audio_sent"}
+{"seconds": 13.54, "type": "caller_started_speaking"}
+{"seconds": 17.47, "type": "caller", "text": "My number is five five five zero one zero zero one zero two."}
+{"seconds": 18.15, "type": "action", "name": "find_tenant", "arguments": "{\"phone\":[\"555\",\"010\",\"0102\"]}", "result": {"tenant_id": 2, "name": "Sam Okafor", "address": "12 Alder Court, apartment 5A"}}
+{"seconds": 18.83, "type": "action", "name": "find_visits", "arguments": "{\"tenant_id\":2}", "result": {"visits": [{"booking_id": 1, "time": "Monday, December 28 at 3 PM", "problem": "Kitchen tap dripping", "trade": "plumbing", "technician": "Dana"}]}}
+{"seconds": 19.73, "type": "agent", "text": "I found your visit for the kitchen tap dripping, scheduled for today at 3 PM."}
+{"seconds": 19.73, "type": "reply_delay", "delay": 2.31}
+{"seconds": 24.05, "type": "agent", "text": "Would you like to move that?"}
+{"seconds": 24.13, "type": "agent_audio_sent"}
+{"seconds": 26.91, "type": "caller_started_speaking"}
+{"seconds": 27.82, "type": "caller", "text": "Yes. That's the one."}
+{"seconds": 28.4, "type": "action", "name": "check_open_times", "arguments": "{\"trade\":\"plumbing\"}", "result": {"open_times": [{"slot_id": 17, "time": "Tuesday, December 29 at 8 AM", "technician": "Dana"}, {"slot_id": 21, "time": "Tuesday, December 29 at 10 AM", "technician": "Dana"}, {"slot_id": 25, "time": "Tuesday, December 29 at 1 PM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day."}}
+{"seconds": 28.63, "type": "caller_started_speaking"}
+{"seconds": 29.94, "type": "caller", "text": "Do you have anything on Friday?"}
+{"seconds": 30.72, "type": "action", "name": "check_open_times", "arguments": "{\"day\":\"Friday\",\"trade\":\"plumbing\"}", "result": {"open_times": [{"slot_id": 65, "time": "Friday, January 1 at 8 AM", "technician": "Dana"}, {"slot_id": 69, "time": "Friday, January 1 at 10 AM", "technician": "Dana"}, {"slot_id": 73, "time": "Friday, January 1 at 1 PM", "technician": "Dana"}], "day": "Friday, January 1"}}
+{"seconds": 31.55, "type": "agent", "text": "I have some openings on Friday, January 1."}
+{"seconds": 31.55, "type": "reply_delay", "delay": 2.07}
+{"seconds": 34.52, "type": "agent", "text": "The earliest is at 8 AM."}
+{"seconds": 36.4, "type": "agent", "text": "Would that work for you?"}
+{"seconds": 36.4, "type": "agent_audio_sent"}
+{"seconds": 38.47, "type": "caller_started_speaking"}
+{"seconds": 40.27, "type": "caller", "text": "The first one works for me."}
+{"seconds": 40.95, "type": "action", "name": "reschedule_visit", "arguments": "{\"booking_id\":1,\"slot_id\":65,\"tenant_id\":2}", "result": {"booking_id": 1, "old_time": "Monday, December 28 at 3 PM", "new_time": "Friday, January 1 at 8 AM"}}
+{"seconds": 41.68, "type": "agent", "text": "Your visit has been successfully moved to Friday, January 1 at 8 AM for the kitchen tap dripping."}
+{"seconds": 41.69, "type": "reply_delay", "delay": 1.86}
+{"seconds": 47.17, "type": "agent", "text": "Is there anything else I can help you with?"}
+{"seconds": 47.25, "type": "agent_audio_sent"}
