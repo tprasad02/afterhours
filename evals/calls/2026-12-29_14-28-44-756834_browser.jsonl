@@ -1,0 +1,61 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T14:28:44", "source": "browser", "model": "gpt-4o-mini", "config": "95615be9"}
+{"seconds": 0.24, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 1.48, "type": "agent_audio_sent"}
+{"seconds": 5.75, "type": "caller_started_speaking"}
+{"seconds": 7.37, "type": "caller", "text": "My bathroom sink is"}
+{"seconds": 8.3, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "general_repair", "problem": "My bathroom sink is", "trade": "plumbing"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 17, "time": "Wednesday, December 30 at 8 AM", "technician": "Dana"}, {"slot_id": 21, "time": "Wednesday, December 30 at 10 AM", "technician": "Dana"}, {"slot_id": 25, "time": "Wednesday, December 30 at 1 PM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 9.42, "type": "agent", "text": "Thanks for that."}
+{"seconds": 9.42, "type": "reply_delay", "delay": 2.49}
+{"seconds": 9.73, "type": "caller_started_speaking"}
+{"seconds": 9.73, "type": "agent_audio_sent"}
+{"seconds": 11.03, "type": "caller", "text": "draining really slowly."}
+{"seconds": 11.99, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "general_repair", "problem": "draining really slowly", "trade": "plumbing"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 17, "time": "Wednesday, December 30 at 8 AM", "technician": "Dana"}, {"slot_id": 21, "time": "Wednesday, December 30 at 10 AM", "technician": "Dana"}, {"slot_id": 25, "time": "Wednesday, December 30 at 1 PM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 12.67, "type": "agent", "text": "I see your bathroom sink is draining really slowly."}
+{"seconds": 12.67, "type": "reply_delay", "delay": 2.11}
+{"seconds": 15.83, "type": "agent", "text": "Can I get your name and phone number, please?"}
+{"seconds": 15.92, "type": "agent_audio_sent"}
+{"seconds": 20.13, "type": "caller_started_speaking"}
+{"seconds": 23.49, "type": "caller", "text": "Leo Martin. Five five five zero one zero zero one zero four."}
+{"seconds": 24.22, "type": "action", "name": "find_tenant", "arguments": {"name": "Leo Martin", "phone": ["555", "0100", "104"]}, "result": {"tenant_id": 4, "name": "Leo Martin"}}
+{"seconds": 24.96, "type": "agent", "text": "Thanks, Leo."}
+{"seconds": 24.96, "type": "reply_delay", "delay": 2.05}
+{"seconds": 25.92, "type": "agent", "text": "I found you in our system."}
+{"seconds": 27.4, "type": "agent", "text": "The earliest times available are Wednesday, December 30 at 8 AM, 10 AM, or 1 PM."}
+{"seconds": 33.21, "type": "agent", "text": "Which one works best for you?"}
+{"seconds": 33.29, "type": "agent_audio_sent"}
+{"seconds": 36.16, "type": "caller_started_speaking"}
+{"seconds": 36.61, "type": "caller", "text": "Doesn't work for me."}
+{"seconds": 37.41, "type": "agent", "text": "No problem, let me check for other days."}
+{"seconds": 37.41, "type": "reply_delay", "delay": 1.22}
+{"seconds": 37.85, "type": "action", "name": "check_open_times", "arguments": {"day": "tomorrow", "trade": "plumbing"}, "result": {"open_times": [{"slot_id": 17, "time": "Wednesday, December 30 at 8 AM", "technician": "Dana"}, {"slot_id": 21, "time": "Wednesday, December 30 at 10 AM", "technician": "Dana"}, {"slot_id": 25, "time": "Wednesday, December 30 at 1 PM", "technician": "Dana"}, {"slot_id": 29, "time": "Wednesday, December 30 at 3 PM", "technician": "Dana"}], "day": "Wednesday, December 30"}}
+{"seconds": 40.17, "type": "agent", "text": "Just a moment."}
+{"seconds": 41.32, "type": "agent", "text": "It looks like the same times are available tomorrow, plus an additional slot at 3 PM."}
+{"seconds": 46.33, "type": "agent", "text": "Would any of those work for you?"}
+{"seconds": 46.41, "type": "agent_audio_sent"}
+{"seconds": 49.79, "type": "caller_started_speaking"}
+{"seconds": 50.57, "type": "caller", "text": "Those don't work for me either."}
+{"seconds": 51.28, "type": "agent", "text": "Okay, I can check for another day if you'd like."}
+{"seconds": 51.28, "type": "reply_delay", "delay": 0.73}
+{"seconds": 53.79, "type": "agent", "text": "Which day are you thinking?"}
+{"seconds": 53.9, "type": "agent_audio_sent"}
+{"seconds": 56.26, "type": "caller_started_speaking"}
+{"seconds": 57.89, "type": "caller", "text": "I'm not available any day."}
+{"seconds": 58.48, "type": "agent", "text": "I understand."}
+{"seconds": 58.48, "type": "reply_delay", "delay": 1.01}
+{"seconds": 59.68, "type": "agent", "text": "If you change your mind or need assistance later, feel free to call back."}
+{"seconds": 64.08, "type": "agent", "text": "Have a great day, Leo!"}
+{"seconds": 64.16, "type": "agent_audio_sent"}
+{"seconds": 67.53, "type": "caller_started_speaking"}
+{"seconds": 68.76, "type": "caller", "text": "Is anything booked for my sync?"}
+{"seconds": 69.48, "type": "action", "name": "find_visits", "arguments": {}, "result": {"visits": [], "note": "These are only the caller's own visits. You can't look up anyone else's, so never say whether another person has a visit."}}
+{"seconds": 70.15, "type": "agent", "text": "You don't have any visits booked at the moment."}
+{"seconds": 70.15, "type": "reply_delay", "delay": 1.43}
+{"seconds": 72.66, "type": "agent", "text": "If you need to schedule something in the future, just let me know!"}
+{"seconds": 72.78, "type": "agent_audio_sent"}
+{"seconds": 77.49, "type": "caller_started_speaking"}
+{"seconds": 78.69, "type": "caller", "text": "Okay. Thank you. Bye."}
+{"seconds": 81.9, "type": "agent", "text": "You're welcome!"}
+{"seconds": 81.9, "type": "reply_delay", "delay": 3.63}
+{"seconds": 82.75, "type": "agent", "text": "Take care, Leo."}
+{"seconds": 83.66, "type": "agent", "text": "Bye!"}
+{"seconds": 83.67, "type": "agent_audio_sent"}

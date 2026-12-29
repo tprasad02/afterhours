@@ -7,12 +7,17 @@ import re
 
 import database
 import urgency
-from repair_functions import FUNCTION_MAP, TRADES, alert_on_call
+from repair_functions import FUNCTION_MAP, TRADES, alert_on_call, as_times, open_slots
 
 # Claire saying one of these means the problem is urgent, whether or not she has acted on it.
 URGENT_WORDS = re.compile(r"\b911\b|\balert(ed|ing)?\b|immediate emergency", re.I)
 CANCEL = re.compile(r"\bcancel|\bcall (it|that|the visit) off\b|\b(don't|do not|no longer) need (it|the|that|my|this|you|anyone|someone)\b", re.I)
-KEEP = re.compile(r"\b(don't|do not|not) (want to )?cancel|\bkeep\b|\bnot sure\b", re.I)
+KEEP = re.compile(r"\b(don't|do not|not) (want to )?cancel|"
+                  # Not any "keep": "the tap keeps dripping" was once heard as "the tap keep stripping".
+                  r"\bkeep (it|that|this|them|my|the|both|everything)\b|\b(to|rather|please|just|let's) keep\b|"
+                  r"^\W*keep\b|\bnot sure\b", re.I)
+HOUR = re.compile(r"\b(one|three|eight|ten|1|3|8|10)(?::00)? ?(?:o'?clock|[ap]\.?m\b)", re.I)
+HOURS = {"one": 13, "1": 13, "three": 15, "3": 15, "eight": 8, "8": 8, "ten": 10, "10": 10}
 NO = re.compile(r"^\W*(actually,? |um,? |uh,? )*(no|nope|nah|wait)\b(?! problem)|\bnone of\b", re.I)
 YES = re.compile(r"^\W*(yes|yeah|yep|yup|sure|correct|right|please do|go ahead)\b", re.I)
 DAY = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow)\b", re.I)
@@ -96,9 +101,16 @@ def names_said(heard):
     return [" ".join(name) for name in names if 1 <= len(name) <= 3]
 
 
+def hour_wanted(heard):
+    """The visit hour the caller asked for most recently, such as 13 for "one o'clock"."""
+    hours = [h for words in heard for h in HOUR.findall(words.replace("’", "'"))]
+    return HOURS[hours[-1].lower()] if hours else None
+
+
 class Call:
     def __init__(self):
         self.tenant_id = None
+        self.name = None
         self.alert_id = None
         self.trade = None    # the kind of repair being discussed
         self.offered = []    # slot_ids of the times most recently found
@@ -195,6 +207,8 @@ class Call:
                 result = FUNCTION_MAP[name](phone=[rest], name=arguments.get("name", ""))
         if "error" not in result:
             self.remember(name, arguments, result)
+            if "open_times" in result:
+                self.add_times_at_their_hour(result)
             if result.get("open_times") and self.tenant_id is None:
                 # It once said "I've scheduled a visit" before it knew who was calling.
                 result["next"] = ("Nothing is booked yet. You can say whether the day they asked for is open, "
@@ -206,6 +220,9 @@ class Call:
                     result["next"] = ("Nothing is booked for this problem. If they turn a time down, it is "
                                       "still not booked: offer another time or day. If none suits them, "
                                       "say \"Okay, nothing is booked for this yet.\"")
+                    if name == "report_problem":  # it once asked a caller for their name twice
+                        result["next"] += (f" You already know this is {self.name}, so don't ask for "
+                                           "their name or phone number again.")
                 elif name == "check_open_times":
                     result["next"] = ("If they already have a visit and no new time suits them, do not cancel "
                                       "it: tell them it is staying at its old time, and offer another day.")
@@ -213,9 +230,22 @@ class Call:
             self.failed_reports += 1
         return result
 
+    def add_times_at_their_hour(self, result):
+        """Find other days for a caller who can only do one o'clock, say.
+
+        It once kept offering such a caller 8 AM and 10 AM until they gave up.
+        """
+        hour = hour_wanted(self.heard)
+        if hour is None or not self.trade:
+            return
+        times = as_times(open_slots(self.trade, hour=hour))
+        found = {t["slot_id"] for t in result["open_times"]}
+        if times and not found & {t["slot_id"] for t in times}:
+            result["other_days_at_the_hour_they_asked_for"] = times
+
     def remember(self, name, arguments, result):
         if name == "find_tenant":
-            self.tenant_id = result["tenant_id"]
+            self.tenant_id, self.name = result["tenant_id"], result["name"]
             if self.alert_id:
                 alert_on_call(tenant_id=self.tenant_id, alert_id=self.alert_id)
                 result["say_exactly"] = (f"Thank you, {result['name'].split()[0]}. Our on-call person has your name and address now. "

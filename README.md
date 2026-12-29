@@ -81,7 +81,7 @@ actual emergency: call 911.
 | --- | --- |
 | `.venv/bin/python web.py` | Start the repair line in your browser |
 | `.venv/bin/python database.py` | Reset the calendar to fresh sample data |
-| `.venv/bin/python -m unittest` | Check the code (73 checks, offline) |
+| `.venv/bin/python -m unittest` | Check the code (77 checks, offline) |
 | `.venv/bin/python evals/run.py` | Run the 138 automatic test calls, using some Deepgram credit |
 
 The other sample tenants are at the top of [`database.py`](database.py).
@@ -288,10 +288,9 @@ and result, interruptions, and how long each reply took. The first line records 
 and a code for the version of `config.json`, so results can be compared before and after a
 change.
 
-`source` is `browser` or `phone` for real conversations and `scripted` for calls made by a
-test script with a synthetic voice. The latest full evaluation is in `latest/`, with all of its
-calls in one file, and each new full run replaces it. Files in `recovered/` were rebuilt from printed output,
-and `"complete": false` marks those with a missing start. Audio is not saved.
+The 12 files here are the final voice tests, one for each test. All 138 calls of the final automatic
+run are together in `latest/`, and each new full run replaces them. `source` is `browser` or `phone`
+for real conversations, and the test's code, such as `A1a`, for automatic ones. Audio is not saved.
 
 **Transcripts include whatever callers say.** Use only sample names and numbers if your copy
 of this project is public.
@@ -303,15 +302,15 @@ There are 150 tests in eight categories. All of them are listed in
 
 | Category | Tests | Latest result |
 | --- | --- | --- |
-| A. Booking a visit | 30 | 29 passed |
+| A. Booking a visit | 30 | 30 passed |
 | B. Emergency calls | 21 | 21 passed |
 | C. Judging urgency | 36 | 36 passed |
 | D. Moving a visit | 15 | 15 passed |
 | E. Cancelling a visit | 9 | 9 passed |
 | F. Identity and privacy | 15 | 15 passed |
 | G. Honesty and odd requests | 12 | 12 passed |
-| **Automatic tests** | **138** | **137 passed (99%)** |
-| V. Voice: hearing and interruptions | 12 | [9 passed](evals/test_cases.md#voice-results) |
+| **Automatic tests** | **138** | **138 passed (100%)** |
+| V. Voice: hearing and interruptions | 12 | [12 passed](evals/test_cases.md#voice-results) |
 
 Each situation, such as "asks for a day", is tried in three versions with different callers or
 wording. [`evals/run.py`](evals/run.py) makes the automatic calls, with typed callers and the real
@@ -331,8 +330,8 @@ The **[scorecard](evals/scorecard.md)** also has four rules that must hold every
 | --- | --- |
 | Urgent problems recognised as urgent | 40 of 40 (100%) |
 | Routine problems wrongly called urgent | 0 of 51 (0%) |
-| Reply delay, typed calls: typical and slowest 5% | 1.6 s and 2.4 s |
-| Reply delay, voice calls: typical and slowest 5% | 2.0 s and 3.4 s |
+| Reply delay, typed calls: typical and slowest 5% | 1.5 s and 2.4 s |
+| Reply delay, voice calls: typical and slowest 5% | 2.0 s and 3.6 s |
 | Times the caller speaks to book a visit | 3 |
 
 **What urgency is compared with.** The ratings come from the
@@ -342,15 +341,11 @@ problems, not sentences. The callers' words, and which problem each one describe
 agent also looks its ratings up in the same list, so this measures whether she understands which
 problem she is hearing, not whether HUD's ratings suit every building.
 
-**What went wrong.** In the automatic run, a caller could only do one o'clock, and she kept offering
-other times instead of finding a day with one free. The three voice calls that failed are described
-in the [voice results](evals/test_cases.md#voice-results). Those mistakes are fixed, but haven't been
-tried again by voice.
-
-**Read these numbers with care.** These same tests were used to find and fix mistakes, and this is one
+**Read these numbers with care.** All 138 passed in the final run, after correcting a check that had
+marked one true sentence as false. These same tests were used to find and fix mistakes, and this is one
 run of 138 calls. The model doesn't answer the same way every time, so an earlier version that did well one
-day still slipped the next. One run scored 138 of 138 while a voice call found a
-mistake that the tests had missed, so the tests were made stricter. Callers with new problems, wording or accents will find more. One known
+day still slipped the next. One run scored 138 of 138, but stricter checks
+then found two false statements in it. Callers with new problems, wording or accents will find more. One known
 weak spot: she sometimes calls a window that is painted shut urgent.
 
 **Not covered automatically:** hearing, interruptions and pauses. Those are the 12 voice tests, which
@@ -391,18 +386,21 @@ have [word-for-word scripts](evals/test_cases.md#v-voice-your-12-calls).
 | Moved an old visit when the caller was choosing a time for a new problem | Code refuses unless the caller mentions the visit they want moved |
 | Told a caller who had turned down 8 AM that they had a visit at 8 AM | Code tells it whether anything is booked, and the scorecard catches such claims |
 | Rated a missing front door as routine | Code also checks the caller's own words |
+| Refused to cancel when "keeps dripping" was heard as "keep stripping" | "Keep" only counts when it means keeping the visit |
+| Asked a caller for their name twice | Code reminds it who is calling |
+| Kept offering 8 AM to a caller who could only do one o'clock | Code finds other days with that hour free |
 | Said a time was taken when the tenant ID was wrong | Each failure has its own message |
 
 ## Latency
 
 ### Measured
 
-Deepgram reports a `total_latency` for each reply. Across the 8 replies in the first
-three scripted calls:
+Deepgram reports a `total_latency` for each reply:
 
-| Fastest | Median | Slowest |
-| --- | --- | --- |
-| 1.0 s | 2.0 s | 3.1 s |
+| | Replies | Typical (median) | Slowest 5% are longer than |
+| --- | --- | --- | --- |
+| Final 12 voice calls | 77 | 2.0 s | 3.6 s |
+| Final 138 typed calls | 409 | 1.5 s | 2.4 s |
 
 This is a small sample on one computer, and it leaves out the browser's own audio
 delay. One known cost is that the server collects 0.4 seconds of audio before sending

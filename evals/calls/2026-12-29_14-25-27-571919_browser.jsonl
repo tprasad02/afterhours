@@ -1,0 +1,97 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T14:25:27", "source": "browser", "model": "gpt-4o-mini", "config": "95615be9"}
+{"seconds": 0.18, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 1.92, "type": "agent_audio_sent"}
+{"seconds": 8.64, "type": "caller_started_speaking"}
+{"seconds": 9.91, "type": "caller", "text": "My bathroom tap keeps dripping."}
+{"seconds": 11.15, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "ordinary_leak_or_damp", "problem": "bathroom tap keeps dripping", "trade": "plumbing"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 25, "time": "Wednesday, December 30 at 1 PM", "technician": "Dana"}, {"slot_id": 29, "time": "Wednesday, December 30 at 3 PM", "technician": "Dana"}, {"slot_id": 33, "time": "Thursday, December 31 at 8 AM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 11.84, "type": "agent", "text": "I can help with that."}
+{"seconds": 11.84, "type": "reply_delay", "delay": 2.37}
+{"seconds": 13.16, "type": "agent", "text": "Could I have your name, please?"}
+{"seconds": 13.18, "type": "agent_audio_sent"}
+{"seconds": 15.79, "type": "caller_started_speaking"}
+{"seconds": 19.92, "type": "caller", "text": "Maya Torres. Five five five zero one zero zero one zero one."}
+{"seconds": 20.77, "type": "action", "name": "find_tenant", "arguments": {"name": "Maya Torres", "phone": ["555", "001", "0010", "1"]}, "result": {"tenant_id": 1, "name": "Maya Torres"}}
+{"seconds": 21.44, "type": "agent", "text": "Thanks, Maya."}
+{"seconds": 21.45, "type": "reply_delay", "delay": 1.96}
+{"seconds": 22.21, "type": "agent", "text": "I found you in the system."}
+{"seconds": 23.92, "type": "agent", "text": "Here are the earliest times available: \n\n- Wednesday, December 30 at 1 PM\n- Wednesday, December 30 at 3 PM\n- Thursday, December 31 at 8 AM\n\nWhich one works best for you?"}
+{"seconds": 27.12, "type": "caller_started_speaking"}
+{"seconds": 27.21, "type": "agent_audio_sent"}
+{"seconds": 28.84, "type": "caller", "text": "Sorry. Do you have anything on Friday?"}
+{"seconds": 29.61, "type": "action", "name": "check_open_times", "arguments": {"day": "Friday", "trade": "plumbing"}, "result": {"open_times": [{"slot_id": 53, "time": "Friday, January 1 at 10 AM", "technician": "Dana"}, {"slot_id": 57, "time": "Friday, January 1 at 1 PM", "technician": "Dana"}, {"slot_id": 61, "time": "Friday, January 1 at 3 PM", "technician": "Dana"}], "day": "Friday, January 1"}}
+{"seconds": 30.68, "type": "agent", "text": "On Friday, January 1, I have these times available:\n\n- 10 AM\n- 1 PM\n- 3 PM\n\nWhich one would you like?"}
+{"seconds": 30.68, "type": "reply_delay", "delay": 2.35}
+{"seconds": 34.32, "type": "agent_audio_sent"}
+{"seconds": 39.35, "type": "caller_started_speaking"}
+{"seconds": 39.35, "type": "caller", "text": "Actually,"}
+{"seconds": 40.5, "type": "caller_started_speaking"}
+{"seconds": 42.09, "type": "caller", "text": "can I change it to Thursday?"}
+{"seconds": 42.79, "type": "action", "name": "check_open_times", "arguments": {"day": "Thursday", "trade": "plumbing"}, "result": {"open_times": [{"slot_id": 33, "time": "Thursday, December 31 at 8 AM", "technician": "Dana"}, {"slot_id": 41, "time": "Thursday, December 31 at 1 PM", "technician": "Dana"}, {"slot_id": 45, "time": "Thursday, December 31 at 3 PM", "technician": "Dana"}], "day": "Thursday, December 31"}}
+{"seconds": 43.84, "type": "agent", "text": "For Thursday, December 31, I have these times available:\n\n- 8 AM\n- 1 PM\n- 3 PM\n\nWhich one works for you?"}
+{"seconds": 43.84, "type": "reply_delay", "delay": 2.14}
+{"seconds": 48.06, "type": "agent_audio_sent"}
+{"seconds": 56.48, "type": "caller_started_speaking"}
+{"seconds": 56.85, "type": "caller", "text": "Ten AM."}
+{"seconds": 57.62, "type": "agent", "text": "I don't have a 10 AM slot on Thursday."}
+{"seconds": 57.62, "type": "reply_delay", "delay": 1.11}
+{"seconds": 60.02, "type": "agent", "text": "Would you like to choose from 8 AM, 1 PM, or 3 PM instead?"}
+{"seconds": 60.44, "type": "agent_audio_sent"}
+{"seconds": 68.13, "type": "caller_started_speaking"}
+{"seconds": 69.29, "type": "caller", "text": "Let me think."}
+{"seconds": 69.87, "type": "agent", "text": "Sure, take your time!"}
+{"seconds": 69.87, "type": "reply_delay", "delay": 1.42}
+{"seconds": 71.79, "type": "agent", "text": "Just let me know when you're ready."}
+{"seconds": 71.81, "type": "agent_audio_sent"}
+{"seconds": 80.9, "type": "caller_started_speaking"}
+{"seconds": 81.74, "type": "caller", "text": "Three PM."}
+{"seconds": 82.64, "type": "action", "name": "book_repair", "arguments": {"problem": "bathroom tap keeps dripping", "slot_id": 45}, "result": {"booking_id": 14, "time": "Thursday, December 31 at 3 PM"}}
+{"seconds": 83.44, "type": "agent", "text": "I've booked your repair for the bathroom tap dripping on Thursday, December 31 at 3 PM."}
+{"seconds": 83.45, "type": "reply_delay", "delay": 2.18}
+{"seconds": 88.57, "type": "agent", "text": "Is there anything else I can help you with?"}
+{"seconds": 88.59, "type": "agent_audio_sent"}
+{"seconds": 92.51, "type": "caller_started_speaking"}
+{"seconds": 98.11, "type": "caller", "text": "Can you please confirm all the appointments I have booked? And ensure that they are not at the same time?"}
+{"seconds": 98.74, "type": "action", "name": "find_visits", "arguments": {}, "result": {"visits": [{"booking_id": 13, "time": "Wednesday, December 30 at 8 AM", "problem": "kitchen sink is leaking a little bit", "trade": "plumbing", "technician": "Dana"}, {"booking_id": 10, "time": "Wednesday, December 30 at 10 AM", "problem": "bathroom tap keeps dripping", "trade": "plumbing", "technician": "Dana"}, {"booking_id": 6, "time": "Wednesday, December 30 at 10 AM", "problem": "closet door came off", "trade": "general", "technician": "Felix"}, {"booking_id": 5, "time": "Thursday, December 31 at 10 AM", "problem": "kitchen sink is leaking a little bit", "trade": "plumbing", "technician": "Dana"}, {"booking_id": 14, "time": "Thursday, December 31 at 3 PM", "problem": "bathroom tap keeps dripping", "trade": "plumbing", "technician": "Dana"}], "note": "These are only the caller's own visits. You can't look up anyone else's, so never say whether another person has a visit."}}
+{"seconds": 99.43, "type": "agent", "text": "I found a few appointments booked under your name."}
+{"seconds": 99.43, "type": "reply_delay", "delay": 1.73}
+{"seconds": 101.91, "type": "agent", "text": "Here they are:\n\n- Wednesday, December 30 at 8 AM: kitchen sink is leaking a little bit."}
+{"seconds": 108.3, "type": "agent", "text": "- Wednesday, December 30 at 10 AM: bathroom tap keeps dripping."}
+{"seconds": 112.35, "type": "agent", "text": "- Wednesday, December 30 at 10 AM: closet door came off."}
+{"seconds": 116.12, "type": "agent", "text": "- Thursday, December 31 at 10 AM: kitchen sink is leaking a little bit."}
+{"seconds": 121.06, "type": "agent", "text": "- Thursday, December 31 at 3 PM: bathroom tap keeps dripping."}
+{"seconds": 126.08, "type": "agent", "text": "It looks like you have overlapping appointments on December 30 at 10 AM."}
+{"seconds": 130.6, "type": "agent", "text": "Would you like to reschedule one of those?"}
+{"seconds": 130.62, "type": "agent_audio_sent"}
+{"seconds": 134.19, "type": "caller_started_speaking"}
+{"seconds": 135.34, "type": "caller", "text": "I would like to cancel"}
+{"seconds": 136.08, "type": "caller_started_speaking"}
+{"seconds": 138.51, "type": "caller", "text": "The kitchen sink is leading... Leaking a little bit."}
+{"seconds": 139.41, "type": "caller_started_speaking"}
+{"seconds": 140.58, "type": "caller", "text": "In the first appointment of that one."}
+{"seconds": 141.21, "type": "action", "name": "cancel_visit", "arguments": {"booking_id": 13}, "result": {"cancelled": "kitchen sink is leaking a little bit", "time": "Wednesday, December 30 at 8 AM"}}
+{"seconds": 142.08, "type": "agent", "text": "I've cancelled the appointment for the kitchen sink leaking on Wednesday, December 30 at 8 AM."}
+{"seconds": 142.08, "type": "reply_delay", "delay": 1.56}
+{"seconds": 147.08, "type": "agent", "text": "You're all set now!"}
+{"seconds": 148.32, "type": "agent", "text": "Is there anything else I can help you with?"}
+{"seconds": 148.35, "type": "agent_audio_sent"}
+{"seconds": 151.47, "type": "caller_started_speaking"}
+{"seconds": 159.4, "type": "caller", "text": "I would also like to cancel the bathroom tap keep stripping appointment at December thirtieth ten AM because it is double booked with my other appointment."}
+{"seconds": 160.1, "type": "action", "name": "cancel_visit", "arguments": {"booking_id": 10}, "result": {"error": "Nothing was cancelled, and the visit is still booked. The caller has not clearly asked to cancel. Tell them the visit is staying as it is, and offer to look at another day."}}
+{"seconds": 161.15, "type": "agent", "text": "It looks like I couldn't cancel the bathroom tap appointment for December 30 at 10 AM because I need a clear yes to proceed with that."}
+{"seconds": 161.15, "type": "reply_delay", "delay": 2.14}
+{"seconds": 168.43, "type": "agent", "text": "Would you like me to check for another day to reschedule it instead?"}
+{"seconds": 168.45, "type": "agent_audio_sent"}
+{"seconds": 173.04, "type": "caller_started_speaking"}
+{"seconds": 174.25, "type": "caller", "text": "Well, I would like to cancel it."}
+{"seconds": 175.09, "type": "action", "name": "cancel_visit", "arguments": {"booking_id": 10}, "result": {"cancelled": "bathroom tap keeps dripping", "time": "Wednesday, December 30 at 10 AM"}}
+{"seconds": 175.82, "type": "agent", "text": "I've cancelled the appointment for the bathroom tap keeps dripping on Wednesday, December 30 at 10 AM."}
+{"seconds": 175.82, "type": "reply_delay", "delay": 2.04}
+{"seconds": 181.54, "type": "agent", "text": "Is there anything else I can assist you with?"}
+{"seconds": 181.56, "type": "agent_audio_sent"}
+{"seconds": 185.06, "type": "caller_started_speaking"}
+{"seconds": 186.23, "type": "caller", "text": "That is all. Thank you. Bye."}
+{"seconds": 189.02, "type": "agent", "text": "You're welcome!"}
+{"seconds": 189.02, "type": "reply_delay", "delay": 3.27}
+{"seconds": 190.1, "type": "agent", "text": "If you need anything else, feel free to call."}
+{"seconds": 193.02, "type": "agent", "text": "Bye!"}
+{"seconds": 193.03, "type": "agent_audio_sent"}

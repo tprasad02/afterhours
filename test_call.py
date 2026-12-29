@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 import database
-from call import Call, day_wanted, phones_heard
+from call import Call, day_wanted, hour_wanted, phones_heard
 
 MAYA = {"phone": ["555", "010", "0101"], "name": "Maya Torres"}
 SAM = {"phone": ["555", "010", "0102"], "name": "Sam"}
@@ -43,6 +43,45 @@ class CallTest(unittest.TestCase):
         self.assertEqual([v["problem"] for v in self.call.view()["visits"]], ["Leaking sink"])
         self.assertEqual(self.call.run("find_visits", {"tenant_id": 2})["visits"][0]["problem"],
                          "Leaking sink")
+
+    def test_a_known_caller_is_not_asked_their_name_again(self):
+        self.assertNotIn("already know", self.report()["next"])
+        self.call.run("find_tenant", MAYA)
+        self.assertIn("already know this is Maya Torres", self.report()["next"])
+
+    def test_keep_only_stops_a_cancellation_when_it_means_keep_the_visit(self):
+        for words, cancels in (
+            ("I would also like to cancel the bathroom tap keep stripping appointment.", True),
+            ("Please cancel it, the tap doesn't keep dripping now.", True),
+            ("Don't cancel it.", False),
+            ("Actually, keep it.", False),
+            ("I asked to cancel, but I'd like to keep my appointment.", False),
+            ("Keep the visit.", False),
+        ):
+            call = Call()
+            call.hear("user", "I want to cancel my visit.")
+            call.hear("user", words)
+            self.assertEqual(call.wants_to_cancel(), cancels, words)
+
+    def test_other_days_are_found_for_a_caller_who_needs_one_hour(self):
+        self.assertEqual(hour_wanted(["Could someone come at one o'clock?"]), 13)
+        self.assertEqual(hour_wanted(["1 PM", "Ten AM."]), 10)
+        self.assertIsNone(hour_wanted(["Five five five zero one zero.", "The first one is fine."]))
+        self.call.run("find_tenant", MAYA)
+        self.assertNotIn("other_days_at_the_hour_they_asked_for", self.report())
+        self.call.hear("user", "I can only do one o'clock.")
+        with database.connect() as db:  # take away one o'clock on one day
+            day = db.execute("SELECT date(starts_at) AS day FROM slots WHERE starts_at > datetime('now', '+1 day') "
+                             "ORDER BY starts_at LIMIT 1").fetchone()["day"]
+            db.execute("DELETE FROM slots WHERE date(starts_at) = ? AND strftime('%H', starts_at) = '13' "
+                       "AND id NOT IN (SELECT slot_id FROM bookings)", (day,))
+        found = self.call.run("check_open_times", {"trade": "plumbing", "day": day})
+        times = found["other_days_at_the_hour_they_asked_for"]
+        self.assertTrue(times and all("1 PM" in t["time"] for t in times))
+        self.assertIn("booking_id", self.call.run("book_repair", {"slot_id": times[0]["slot_id"], "problem": "Tap"}))
+
+    def test_any_day_is_accepted(self):
+        self.assertEqual(len(self.call.run("check_open_times", {"trade": "plumbing", "day": "any"})["open_times"]), 3)
 
     def test_view_only_has_the_callers_own_details(self):
         self.report()

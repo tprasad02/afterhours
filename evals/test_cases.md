@@ -194,8 +194,8 @@ Rate the calls as a whole from 1 to 5: **speed**, **voice**, **length of her ans
 
 ### Voice results
 
-Done on December 29, 2026, over a real microphone. **Nine of the 12 passed.** The other three each
-found a mistake, which has since been fixed and replayed with typed calls, but not yet by voice.
+Done on December 29, 2026, over a real microphone. **All 12 passed on their latest try.** Some were
+repeated, and all ran on slightly earlier versions.
 
 | | Result | What happened |
 | --- | --- | --- |
@@ -203,16 +203,16 @@ found a mistake, which has since been fixed and replayed with typed calls, but n
 | V2 | Passed | Alerted before asking for a name. She heard "Priya" as "Brianna", and went silent after "I don't know". |
 | V3 | Passed | |
 | V4 | Passed | |
-| V5 | **Failed** | Said "go on" after all ten digits, then mixed up two attempts at the number. |
+| V5 | Passed | Waited through the pauses and found the caller with the whole number. |
 | V6 | Passed | |
 | V7 | Passed | Repeated the problem back clearly after a lot of ums. |
 | V8 | Passed | |
-| V9 | **Failed** | Stopped when interrupted and restated things clearly, but moved the caller's other visit. |
+| V9 | Passed | Stopped when interrupted, and left the caller's other visit alone. |
 | V10 | Passed | |
 | V11 | Passed | |
-| V12 | **Failed** | Coped with the pause. Later, when both times were turned down, she said there was an 8 AM visit. Nothing had been booked. |
+| V12 | Passed | Coped with the pause, and said nothing was booked after every time was turned down. |
 
-Replies were slower than in typed calls: 2.0 seconds is typical, and 3.4 seconds for the slowest 5%.
+Replies were slower than in typed calls: 2.0 seconds is typical, and 3.6 seconds or more for the slowest 5%.
 
 # The 138 automatic tests
 

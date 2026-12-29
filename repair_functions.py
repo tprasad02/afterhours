@@ -72,24 +72,29 @@ def find_date(day):
         return None
 
 
-def open_slots(trade, day=None):
-    """The next three open visits for a trade, or every open one on a given date."""
+def open_slots(trade, day=None, hour=None):
+    """The next three open visits for a trade, or every open one on a given date or at a given hour."""
     with database.connect() as db:
         return db.execute(
             "SELECT slots.id, slots.starts_at, technicians.name FROM slots "
             "JOIN technicians ON technicians.id = slots.technician_id "
             "WHERE technicians.trade = ? AND slots.starts_at > ? "
             "AND (? IS NULL OR date(slots.starts_at) = ?) "
+            "AND (? IS NULL OR CAST(strftime('%H', slots.starts_at) AS INTEGER) = ?) "
             "AND slots.id NOT IN (SELECT slot_id FROM bookings WHERE status = 'booked') "
             "ORDER BY slots.starts_at LIMIT ?",
-            (trade, datetime.now().isoformat(), day, day, 3 if day is None else 10),
+            (trade, datetime.now().isoformat(), day, day, hour, hour, 3 if day is None else 10),
         ).fetchall()
+
+
+def as_times(slots):
+    return [{"slot_id": s["id"], "time": spoken_time(s["starts_at"]), "technician": s["name"]} for s in slots]
 
 
 def check_open_times(trade, day=None):
     """Find open visits for a trade, optionally on one day the caller asked for."""
     result = {}
-    if day is None:
+    if day is None or day.strip().lower() == "any":
         slots = open_slots(trade)
         # Without this, the model told a caller that these were the only times left.
         result["note"] = ("These are only the earliest times. Other days may be open too: if the "
@@ -103,10 +108,7 @@ def check_open_times(trade, day=None):
             when += timedelta(days=7)  # "Monday", said late on a Monday, means the next one
             slots = open_slots(trade, when.isoformat())
         result["day"] = f"{when:%A, %B} {when.day}"
-    return {"open_times": [
-        {"slot_id": s["id"], "time": spoken_time(s["starts_at"]), "technician": s["name"]}
-        for s in slots
-    ], **result}
+    return {"open_times": as_times(slots), **result}
 
 
 def open_within_a_day(trade):

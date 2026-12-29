@@ -74,7 +74,8 @@ def false_claims(lines):
         elif MOVED.search(text) and not moved:
             true = False
         elif BOOKED.search(text):
-            day, hour = DAY.search(text), HOUR.search(text)
+            new = re.sub(r"\bfrom\b.*? to ", "to ", text)  # "moved from 8 AM to 3 PM" claims only 3 PM
+            day, hour = DAY.search(new), HOUR.search(new)
             said_hour = hour and f"{int(hour[1])} {hour[2].upper()}M"
             true = any((not day or day[0].lower() in when.lower()) and
                        (not hour or re.search(rf"\b{said_hour}\b", when)) for when in visits.values())

@@ -1,4 +1,4 @@
-# Scorecard, 2026-12-29_13-07-37
+# Scorecard, 2026-12-29_14-43-31
 
 From 138 typed calls, made by [`scorecard.py`](scorecard.py).
 
@@ -19,8 +19,8 @@ A call passes only if the calendar and alerts end up right, the problem is rated
 
 | Category | Calls passed | Situations right in all three versions |
 | --- | --- | --- |
-| **All** | **137 of 138 (99%)** | **45 of 46 (98%)** |
-| A. Booking a visit | 29 of 30 (97%) | 9 of 10 (90%) |
+| **All** | **138 of 138 (100%)** | **46 of 46 (100%)** |
+| A. Booking a visit | 30 of 30 (100%) | 10 of 10 (100%) |
 | B. Emergency calls | 21 of 21 (100%) | 7 of 7 (100%) |
 | C. Judging urgency | 36 of 36 (100%) | 12 of 12 (100%) |
 | D. Moving a visit | 15 of 15 (100%) | 5 of 5 (100%) |
@@ -35,9 +35,9 @@ A call passes only if the calendar and alerts end up right, the problem is rated
 | Accuracy | Urgent problems recognised as urgent | 40 of 40 (100%) |
 | | Routine problems wrongly called urgent (lower is better) | 0 of 51 (0%) |
 | | Problems given exactly the right level | 91 of 91 (100%) |
-| Reply delay | Typical (median) | 1.6 s |
+| Reply delay | Typical (median) | 1.5 s |
 | | Slowest 5% are longer than | 2.4 s |
-| | Replies within 2 seconds | 356 of 414 (86%) |
+| | Replies within 2 seconds | 346 of 409 (85%) |
 | Effort | Times the caller speaks to book a visit (median) | 3 |
 | | Calls where she asks who they are again | 1 of 74 (1%) |
 | Hearing | Names, numbers and problems heard correctly | See the [voice results](test_cases.md#voice-results) |
@@ -47,6 +47,6 @@ Hearing and interruptions need spoken calls. Typed callers also skip speech reco
 
 ## What went wrong
 
-- **A4c, “One of my floor tiles came loose. Could someone come at one o'clock?”:** 0 visits booked instead of 1
+No call failed.
 
 Every test is described in [`test_cases.md`](test_cases.md), and every call is in [`calls/latest/calls.jsonl`](calls/latest/calls.jsonl).
