@@ -24,7 +24,8 @@ class UnfinishedTest(unittest.TestCase):
 
     def test_real_calls_are_hardly_ever_slowed_down(self):
         slowed = answered = 0
-        for path in Path("evals/calls").glob("2026-12-29*.jsonl"):
+        # The 12 voice tests. Later calls paused on purpose, to test the waiting.
+        for path in sorted(Path("evals/calls").glob("2026-12-29*.jsonl"))[:12]:
             lines, heard = [json.loads(l) for l in path.read_text().splitlines()], []
             for i, line in enumerate(lines):
                 if line["type"] == "caller":

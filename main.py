@@ -3,6 +3,7 @@ import asyncio
 import base64
 import json
 import os
+import time
 from datetime import datetime
 
 import websockets
@@ -15,6 +16,10 @@ from waiting import ReplyHolder
 
 load_dotenv()
 BUFFER_SIZE = 4 * 160  # send 0.08 seconds of sound at a time. It was 0.4, which delayed every reply
+KEEP_ALIVE = 5  # seconds without sound before telling Deepgram we're still here. It asks for every 8
+STALL = 4       # seconds to wait for Deepgram to confirm a result before starting a new connection
+RECONNECTS = 3  # new connections to try in one call
+CARRY_ON = "Sorry, the line cut out for a second. Are you still there?"
 
 
 def sts_connect():
@@ -24,7 +29,8 @@ def sts_connect():
 
     sts_ws = websockets.connect(
         "wss://agent.deepgram.com/v1/agent/converse",
-        subprotocols=["token", api_key]
+        subprotocols=["token", api_key],
+        open_timeout=5
     )
     return sts_ws
 
@@ -115,19 +121,71 @@ async def handle_text_message(decoded, caller_ws, sts_ws, streamsid, call):
         await handle_function_call_cancelled(decoded, sts_ws, call)
 
 
+class Line:
+    """One caller's conversation, kept here so that it can outlive a lost connection to Deepgram."""
+
+    def __init__(self):
+        self.streamsid = self.log = self.call = self.replies = None
+        self.history = []  # what was said and done, in the form Deepgram takes it back
+        self.actions = {}  # every action so far, by id
+
+    def begin(self, streamsid):
+        self.streamsid = streamsid
+        self.log = CallLog(streamsid)
+        self.call = Call(self.log.path.stem)
+        self.replies = ReplyHolder(dropped=lambda: self.log.write("reply_dropped"))
+
+    def remember(self, event):
+        if event["type"] == "History" and (event.get("content") or event.get("function_calls")):
+            self.history.append(event)
+        elif event["type"] == "FunctionCallRequest":
+            for f in event["functions"]:
+                self.actions[f["id"]] = {
+                    "id": f["id"], "name": f["name"], "client_side": True, "arguments": f["arguments"],
+                    "response": json.dumps(self.call.results.get(f["id"]))}
+
+    def carry_on(self, settings):
+        """Change the settings so that a new connection picks up where the last one stopped."""
+        self.replies.close()
+        self.call.results.clear()
+        self.call.last_said = ""
+        # An action may have run without Deepgram hearing about it. Without this it could run twice.
+        known = {f["id"] for event in self.history for f in event.get("function_calls", [])}
+        self.history += [{"type": "History", "function_calls": [action]}
+                         for id, action in self.actions.items() if id not in known]
+        settings["agent"]["context"] = {"messages": list(self.history)}
+        settings["agent"]["greeting"] = CARRY_ON
+
+
 async def sts_sender(sts_ws, audio_queue):
     print("sts_sender started")
     while True:
-        chunk = await audio_queue.get()
+        try:
+            chunk = await asyncio.wait_for(audio_queue.get(), KEEP_ALIVE)
+        except asyncio.TimeoutError:  # no sound from the caller's side, so say we're still here
+            chunk = json.dumps({"type": "KeepAlive"})
         await sts_ws.send(chunk)
 
 
-async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show):
+async def notice_stall(line):
+    """Finish if Deepgram stops confirming results. It normally does so at once.
+
+    A connection once stalled like this, and Deepgram took 13 seconds to report it.
+    """
+    since = {}
+    while True:
+        now = time.monotonic()
+        since = {id: since.get(id, now) for id in (line.call.results if line.call else ())}
+        if any(now - start > STALL for start in since.values()):
+            return "Deepgram stopped confirming results"
+        await asyncio.sleep(0.25)
+
+
+async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show, line):
     print("sts_receiver started")
-    streamsid = await streamsid_queue.get()
-    log = CallLog(streamsid)
-    call = Call(log.path.stem)
-    replies = ReplyHolder(dropped=lambda: log.write("reply_dropped"))
+    if line.call is None:
+        line.begin(await streamsid_queue.get())
+    log, call, replies = line.log, line.call, line.replies
 
     async for message in sts_ws:
         if type(message) is str:
@@ -135,7 +193,8 @@ async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show):
             decoded = json.loads(message)
             if decoded["type"] == "UserStartedSpeaking":
                 replies.caller_carried_on()
-            await handle_text_message(decoded, caller_ws, sts_ws, streamsid, call)
+            await handle_text_message(decoded, caller_ws, sts_ws, line.streamsid, call)
+            line.remember(decoded)
             if decoded["type"] == "ConversationText":
                 alert = call.hear(decoded["role"], decoded["content"])
                 if alert:
@@ -145,6 +204,8 @@ async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show):
             log.record(decoded, call.results)
             for note in call.take_notes():
                 log.write(**note)
+            if decoded["type"] == "Error":  # Deepgram ends the session after any error
+                return decoded.get("description")
             if show and decoded["type"] == "ConversationText" and decoded["role"] == "assistant":
                 await replies.send(show, caller_ws, decoded, call)  # her words appear as she says them
             elif show:
@@ -155,11 +216,12 @@ async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show):
 
         media_message = {
             "event": "media",
-            "streamSid": streamsid,
+            "streamSid": line.streamsid,
             "media": {"payload": base64.b64encode(raw_mulaw).decode("ascii")}
         }
 
         await replies.send(caller_ws.send, json.dumps(media_message))
+    return "The connection closed"
 
 
 async def caller_receiver(caller_ws, audio_queue, streamsid_queue):
@@ -198,27 +260,68 @@ async def caller_receiver(caller_ws, audio_queue, streamsid_queue):
             break
 
 
+async def hang_up(sts_ws):
+    try:
+        await asyncio.wait_for(sts_ws.close(), 1)
+    except asyncio.TimeoutError:  # a stalled connection can't say goodbye
+        sts_ws.transport.abort()
+
+
+async def talk(caller_ws, listening, audio_queue, streamsid_queue, show, line):
+    """Use one connection to Deepgram until it or the caller goes. Returns why it ended."""
+    sts_ws = await sts_connect()
+    tasks = []
+    try:
+        settings = load_config()
+        if line.history:
+            line.carry_on(settings)
+        await sts_ws.send(json.dumps(settings))
+        tasks = [
+            asyncio.ensure_future(sts_receiver(sts_ws, caller_ws, streamsid_queue, show, line)),
+            asyncio.ensure_future(sts_sender(sts_ws, audio_queue)),
+            asyncio.ensure_future(notice_stall(line)),
+        ]
+        # Stop when either side hangs up. Waiting for all of them
+        # never returns, because the sender loops forever.
+        await asyncio.wait([listening, *tasks], return_when=asyncio.FIRST_COMPLETED)
+        ended = next((task for task in tasks if task.done()), None)
+        return ended and (str(ended.exception() or "") or ended.result())
+    finally:
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        await hang_up(sts_ws)
+
+
 async def handle_call(caller_ws, show=None):
     """Run one call. show(caller_ws, event, call) lets a page follow along."""
     audio_queue = asyncio.Queue()
     streamsid_queue = asyncio.Queue()
-
-    async with sts_connect() as sts_ws:
-        config_message = load_config()
-        await sts_ws.send(json.dumps(config_message))
-
-        tasks = [
-            asyncio.ensure_future(sts_sender(sts_ws, audio_queue)),
-            asyncio.ensure_future(sts_receiver(sts_ws, caller_ws, streamsid_queue, show)),
-            asyncio.ensure_future(caller_receiver(caller_ws, audio_queue, streamsid_queue)),
-        ]
-        # Stop when either side hangs up. Waiting for all three
-        # never returns, because the sender loops forever.
-        done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        for task in pending:
-            task.cancel()
-        for task in done:
-            if task.exception():
-                print(f"Call ended with an error: {task.exception()}")
-
+    line = Line()
+    listening = asyncio.ensure_future(caller_receiver(caller_ws, audio_queue, streamsid_queue))
+    try:
+        for attempt in range(RECONNECTS + 1):
+            if attempt:
+                while not audio_queue.empty():  # old sound, from while the line was down
+                    audio_queue.get_nowait()
+            try:
+                why = await talk(caller_ws, listening, audio_queue, streamsid_queue, show, line)
+            except (OSError, asyncio.TimeoutError, websockets.WebSocketException) as error:
+                if not line.history:
+                    raise
+                why = str(error) or "Could not connect"
+            await asyncio.wait([listening], timeout=0.2)  # the caller may be the one who left
+            if listening.done():
+                return
+            print(f"Lost the connection to Deepgram: {why}")
+            if not line.history:  # it never worked, so trying again won't help
+                break
+            line.log.write("connection_lost", why=why)
+        if show:
+            await show(caller_ws, {"type": "Error", "description": "The line dropped. Please call again."},
+                       line.call)
+    finally:
+        listening.cancel()
+        if line.replies:
+            line.replies.close()
         await caller_ws.close()

@@ -15,12 +15,15 @@ URGENT_WORDS = re.compile(r"\b911\b|\balert(ed|ing)?\b|immediate emergency", re.
 NOTHING_NEW = re.compile(r"\W*((okay|ok|no|yes|yeah|great|alright|good|thanks|thank you|bye|that's all|that's it|please|sure|perfect|sounds good|"
                          r"(that|it|the (first|second) one|that one) (works|is (fine|good|great|perfect)))\b\W*)+", re.I)
 # Questions where "Yes" can't mean something is dangerous. "Is water coming in fast?" isn't one.
-EVERYDAY_QUESTION = re.compile(r"\b(works?|suits?|times?|days?|visit|book|anything else|still need|[ap]m)\b", re.I)
+EVERYDAY_QUESTION = re.compile(r"\b(works?|suits?|times?|days?|visit|book|anything else|still need|still there|[ap]m)\b", re.I)
 CANCEL = re.compile(r"\bcancel|\bcall (it|that|the visit) off\b|\b(don't|do not|no longer) need (it|the|that|my|this|you|anyone|someone)\b", re.I)
 KEEP = re.compile(r"\b(don't|do not|not) (want to )?cancel|"
                   # Not any "keep": "the tap keeps dripping" was once heard as "the tap keep stripping".
                   r"\bkeep (it|that|this|them|my|the|both|everything)\b|\b(to|rather|please|just|let's) keep\b|"
                   r"^\W*keep\b|\bnot sure\b", re.I)
+# The model once sent the handyman to a bathroom faucet.
+PLUMBING = re.compile(r"^(?!.*\b(cabinet|cupboard|door|tiles?|paint|mold|ants?|mouse|mice|roach\w*|holder)\b)"
+                      r".*\b(faucets?|taps?|toilets?|pipes?|drains?|draining|plumbing)\b", re.I)
 HOUR = re.compile(r"\b(one|three|eight|ten|1|3|8|10)(?::00)? ?(?:o'?clock|[ap]\.?m\b)", re.I)
 HOURS = {"one": 13, "1": 13, "three": 15, "3": 15, "eight": 8, "8": 8, "ten": 10, "10": 10}
 NO = re.compile(r"^\W*(actually,? |um,? |uh,? )*(no|nope|nah|wait)\b(?! problem)|\bnone of\b", re.I)
@@ -121,6 +124,8 @@ class Call:
         self.problem = ""
         self.pending = {}     # preferences heard before the caller was identified
         self.recalled = None  # the problem that memory has already been used for
+        self.brought_up = None  # an earlier problem Claire has already asked about in this call
+        self.offered_best_time = False
         self.same_visit = None  # a visit they already have that may be for this problem
         self.tenant_id = None
         self.name = None
@@ -219,6 +224,9 @@ class Call:
             if str(arguments.get("day") or "any").strip().lower() == "any":
                 arguments["day"] = day_wanted(self.last_heard) or "any"
             arguments["problem"] = arguments.get("problem") or self.last_heard
+            if arguments.get("trade") == "general" and PLUMBING.search(arguments["problem"]):
+                arguments["trade"] = "plumbing"
+                self.note("rule", text="Sent to a plumber: the model had picked general repairs")
         if name == "book_repair":
             arguments["urgency"] = self.urgency
         asked_to_move = any(MOVE.search(words) and VISIT.search(words) for words in self.heard)
@@ -440,6 +448,8 @@ class Call:
                 "cancelled": f"I remember you cancelled a visit for your {thing}. ",
                 "not booked": f"I remember you called about your {thing} {last['day']}, and we didn't book a visit. ",
             }.get(last["outcome"], f"I remember you called about your {thing} {last['day']}. ")
+        if self.brought_up and memory.same_thing(self.brought_up, self.problem):
+            remembered = ""  # she has just said this, when she asked about it
         if remembered:
             self.note("memory_recalled", what=[f"{p['problem']}: {p['outcome']}, {p['day']}" for p in same],
                       used_for="Recognising the problem")
@@ -455,7 +465,10 @@ class Call:
         if not times or not (remembered or preferred):
             return
         if preferred:
-            offer = f"You told me {best_time}s are best, so how about {times[0]['time']}?"
+            reason = "" if self.offered_best_time else f"You told me {best_time}s are best, so "
+            self.offered_best_time = True
+            offer = f"{reason}how about {times[0]['time']}?"
+            offer = offer[0].upper() + offer[1:]
             self.note("memory_recalled", what={"best_time": best_time}, used_for="Choosing which time to offer")
         else:
             offer = f"The earliest visit is {times[0]['time']}. Does that work for you?"
@@ -469,6 +482,7 @@ class Call:
             return
         open_problem = memory.unfinished(past, [v["problem"] for v in find_visits(self.tenant_id)["visits"]])
         if open_problem:
+            self.brought_up = open_problem["problem"]
             self.note("memory_recalled", what=open_problem["problem"], used_for="Asking about unfinished business")
             result["next"] = (f'If they haven\'t said what is wrong, ask exactly: "Are you calling about your '
                               f'{memory.short_name(open_problem["problem"])} from {open_problem["day"].removeprefix("on ")}?" '
@@ -480,6 +494,7 @@ class Call:
         left = memory.unfinished(past, [v["problem"] for v in find_visits(self.tenant_id)["visits"]])
         if left:
             memory.asked_about(left["id"])
+            self.brought_up = left["problem"]
             self.note("memory_recalled", what=left["problem"], used_for="Asking about unfinished business")
             result["next"] = (f'Say it is booked, then ask exactly: "You also told us about your '
                               f'{memory.short_name(left["problem"])} {left["day"]}, and nothing was booked. Does that '

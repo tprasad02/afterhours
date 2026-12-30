@@ -81,7 +81,7 @@ actual emergency: call 911.
 | --- | --- |
 | `.venv/bin/python web.py` | Start the repair line in your browser |
 | `.venv/bin/python database.py` | Reset the calendar to fresh sample data |
-| `.venv/bin/python -m unittest` | Check the code (114 checks, offline) |
+| `.venv/bin/python -m unittest` | Check the code (121 checks, offline) |
 | `.venv/bin/python evals/run.py` | Run the 150 automatic test calls, using some Deepgram credit |
 | `.venv/bin/python trace_page.py` | Open the developer's trace page at `localhost:8011` |
 
@@ -196,6 +196,11 @@ or an event, such as a request to run a tool.
 **Interruptions.** When the caller starts talking, Deepgram sends
 `UserStartedSpeaking`. The server passes on a `clear` message and the page drops any
 speech it hasn't played yet.
+
+**Lost connections.** Deepgram confirms each action's result. If it hasn't after 4 seconds, or
+reports an error, `main.py` opens a new connection and hands over the conversation and every
+finished action, so nothing is booked twice. Claire says "Sorry, the line cut out for a second.
+Are you still there?" and carries on. It reconnects up to three times in a call.
 
 **Talking over an action.** If the caller speaks just as an action finishes, Deepgram
 discards the result and tells the model it was cancelled, although it has already run.
@@ -511,7 +516,8 @@ For C, HUD's checklist backs the rating of 31 of the 36 problems. The other five
 ## About these results
 
 Each test shows its newest result. The 12 memory tests and 24 others ran after memory was added, and the
-other 114 ran just before. These same tests were used to find and fix mistakes, and the model doesn't answer
+other 114 ran just before. Reconnecting after a lost connection and sending faucets to the plumber came
+later, and were checked with offline tests and one live call. These same tests were used to find and fix mistakes, and the model doesn't answer
 the same way every time, so callers with new problems, wording or accents will find more. One known weak
 spot: she sometimes calls a window that is painted shut urgent.
 
@@ -557,6 +563,9 @@ have [word-for-word scripts](evals/test_cases.md#v-voice-your-12-calls).
 | Asked a caller for their name twice | Code reminds it who is calling |
 | Kept offering 8 AM to a caller who could only do one o'clock | Code finds other days with that hour free |
 | Said "they've been alerted" after a routine call, which sent a real alert about nothing | Code sends no alert for a routine problem when the caller has said nothing new, and she has other words for ending a routine call |
+| The connection stalled, Claire went silent and the call ended | A stall is noticed in about 4 seconds, and a new connection carries on with the whole conversation |
+| Explained the same earlier problem twice in one call | Each remembered fact is explained once per call |
+| Booked the general handyman for a bathroom faucet | Code sends faucets, taps, toilets, pipes and drains to the plumber |
 | Stopped offering times to a caller who asked what else there was | Told to check another day until the caller says none will work |
 | Said a time was taken when the tenant ID was wrong | Each failure has its own message |
 

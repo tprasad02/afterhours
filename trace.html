@@ -103,6 +103,7 @@ const STEPS = {
   staff_flagged: l => ["Told staff", "memory", `${l.problem}, reported ${l.times} times`],
   rule: l => ["Rule", "rule", l.text],
   safety_net_alert: l => ["Alert", "urgent", `Code sent the alert that Claire only talked about: ${l.problem}`],
+  connection_lost: l => ["Reconnected", "rule", `Lost the connection to Deepgram, so tried a new one with the conversation so far. ${l.why}`],
   reply_dropped: () => ["Waited", "rule", "The caller hadn't finished, so Claire's reply was dropped before they heard it"],
   result_dropped: l => ["Interrupted", "rule", `The caller spoke over ${l.names.join(", ")}. Its result was given back.`],
   error: l => ["Error", "urgent", l.text], warning: l => ["Warning", "rule", l.text],

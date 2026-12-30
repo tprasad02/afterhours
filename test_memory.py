@@ -161,6 +161,15 @@ class MemoryTest(unittest.TestCase):
         _, booked = self.call("The bedroom window is stuck", kind="general_repair", trade="general", book=True)
         self.assertNotIn("next", booked)
 
+    def test_an_earlier_problem_is_not_explained_twice(self):
+        self.call("The knob fell off my door. Mornings are always best", kind="general_repair", trade="general")
+        call, booked = self.call(book=True)
+        self.assertIn("told us about your door earlier today", booked["next"])
+        again = self.report(call, "The knob fell off my door", "general_repair", "general")
+        self.assertNotIn("I remember", again["say_exactly"])
+        self.assertNotIn("You told me", again["say_exactly"])
+        self.assertTrue(again["say_exactly"].startswith("How about "), again["say_exactly"])
+
     def test_a_caller_who_only_gives_a_name_is_asked_about_unfinished_business(self):
         self.call()
         self.assertIn("Are you calling about your kitchen sink from earlier today?", self.identify(Call())["next"])

@@ -1,0 +1,61 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T17:16:44", "source": "browser", "model": "gpt-4o-mini", "config": "6ca6e89c"}
+{"seconds": 0.17, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 2.36, "type": "agent_audio_sent"}
+{"seconds": 7.72, "type": "caller_started_speaking"}
+{"seconds": 9.75, "type": "caller", "text": "Hi. I need help with my"}
+{"seconds": 10.97, "type": "caller_started_speaking"}
+{"seconds": 11.17, "type": "caller", "text": "bathroom faucet."}
+{"seconds": 11.99, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "general_repair", "problem": "bathroom faucet needs help", "trade": "general"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 20, "time": "Wednesday, December 30 at 8 AM", "technician": "Felix"}, {"slot_id": 24, "time": "Wednesday, December 30 at 10 AM", "technician": "Felix"}, {"slot_id": 32, "time": "Wednesday, December 30 at 3 PM", "technician": "Felix"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 12.0, "type": "memory_saved", "what": {"problem": "bathroom faucet needs help", "outcome": "not booked"}}
+{"seconds": 12.56, "type": "agent", "text": "Thanks for that."}
+{"seconds": 12.57, "type": "reply_delay", "delay": 1.78, "model": 1.28, "voice": 0.11}
+{"seconds": 13.57, "type": "agent", "text": "What's your name?"}
+{"seconds": 13.57, "type": "agent_audio_sent"}
+{"seconds": 15.89, "type": "caller_started_speaking"}
+{"seconds": 16.52, "type": "caller", "text": "Priya Nair."}
+{"seconds": 17.18, "type": "agent", "text": "Thanks, Priya."}
+{"seconds": 17.18, "type": "reply_delay", "delay": 1.07, "model": 0.57, "voice": 0.1}
+{"seconds": 18.09, "type": "agent", "text": "What's your phone number?"}
+{"seconds": 18.11, "type": "agent_audio_sent"}
+{"seconds": 20.45, "type": "caller_started_speaking"}
+{"seconds": 23.09, "type": "caller", "text": "Five five five zero one zero"}
+{"seconds": 23.69, "type": "caller_started_speaking"}
+{"seconds": 24.74, "type": "caller", "text": "zero one zero three."}
+{"seconds": 25.58, "type": "action", "name": "find_tenant", "arguments": {"name": "Priya Nair", "phone": ["555", "010", "0103"]}, "result": {"tenant_id": 3, "name": "Priya Nair", "next": "Nothing is booked for this problem. If they turn a time down, it is still not booked: offer another time, or use check_open_times for another day. Only once they say no other day works, say \"Okay, nothing is booked for this yet.\""}}
+{"seconds": 26.24, "type": "agent", "text": "I found you, Priya."}
+{"seconds": 26.24, "type": "reply_delay", "delay": 1.95, "model": 1.35, "voice": 0.11}
+{"seconds": 27.56, "type": "agent", "text": "The earliest times we have for the faucet repair are Wednesday, December 30 at 8 AM, 10 AM, and 3 PM."}
+{"seconds": 35.56, "type": "agent", "text": "Which one works best for you?"}
+{"seconds": 35.58, "type": "agent_audio_sent"}
+{"seconds": 38.54, "type": "caller_started_speaking"}
+{"seconds": 38.93, "type": "caller", "text": "Eight AM."}
+{"seconds": 39.72, "type": "agent", "text": "Just to confirm, that's Wednesday, December 30 at 8 AM for the bathroom faucet repair."}
+{"seconds": 39.72, "type": "reply_delay", "delay": 1.36, "model": 0.69, "voice": 0.11}
+{"seconds": 45.88, "type": "agent", "text": "Is that correct?"}
+{"seconds": 45.88, "type": "agent_audio_sent"}
+{"seconds": 47.57, "type": "caller_started_speaking"}
+{"seconds": 48.05, "type": "caller", "text": "Yes."}
+{"seconds": 49.03, "type": "action", "name": "book_repair", "arguments": {"problem": "bathroom faucet needs help", "slot_id": 20}, "result": {"booking_id": 7, "time": "Wednesday, December 30 at 8 AM"}}
+{"seconds": 49.03, "type": "memory_saved", "what": {"problem": "bathroom faucet needs help", "outcome": "visit booked"}}
+{"seconds": 49.78, "type": "agent", "text": "Your appointment is set for Wednesday, December 30 at 8 AM for the bathroom faucet repair."}
+{"seconds": 49.78, "type": "reply_delay", "delay": 2.22, "model": 1.62, "voice": 0.11}
+{"seconds": 55.18, "type": "agent", "text": "Is there anything else I can help you with?"}
+{"seconds": 55.2, "type": "agent_audio_sent"}
+{"seconds": 58.26, "type": "caller_started_speaking"}
+{"seconds": 58.81, "type": "caller", "text": "That'll be all."}
+{"seconds": 59.41, "type": "agent", "text": "Okay."}
+{"seconds": 59.41, "type": "reply_delay", "delay": 0.93, "model": 0.49, "voice": 0.11}
+{"seconds": 60.04, "type": "agent", "text": "Please call again if you need anything."}
+{"seconds": 60.45, "type": "agent_audio_sent"}
+{"seconds": 63.7, "type": "caller_started_speaking"}
+{"seconds": 64.11, "type": "caller", "text": "Thank you."}
+{"seconds": 64.64, "type": "agent", "text": "You're welcome!"}
+{"seconds": 64.75, "type": "reply_delay", "delay": 0.91, "model": 0.42, "voice": 0.11}
+{"seconds": 65.6, "type": "agent", "text": "Have a great day!"}
+{"seconds": 65.61, "type": "agent_audio_sent"}
+{"seconds": 67.9, "type": "caller_started_speaking"}
+{"seconds": 69.04, "type": "caller", "text": "Bye."}
+{"seconds": 71.08, "type": "agent", "text": "Bye!"}
+{"seconds": 71.08, "type": "reply_delay", "delay": 3.55, "model": 0.54, "voice": 1.5}
+{"seconds": 71.57, "type": "agent", "text": "Take care!"}
+{"seconds": 71.58, "type": "agent_audio_sent"}

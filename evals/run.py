@@ -168,6 +168,7 @@ def run_case(case, folder, attempt, calendar):
     files = sorted(call_log.CALLS.glob("*.jsonl"))
     lines = [json.loads(line) for line in files[-1].read_text().splitlines()] if files else []
     crash = crash or next((f"Deepgram error: {l['text']}" for l in lines if l["type"] == "error"), None)
+    crash = crash or next((f"Lost the connection: {l['why']}" for l in lines if l["type"] == "connection_lost"), None)
     if not crash and not any(l["type"] == "caller" for l in lines):
         crash = "the call never got started"
     outcome = Outcome(before, after, lines)

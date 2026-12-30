@@ -1,0 +1,85 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T17:33:56", "source": "browser", "model": "gpt-4o-mini", "config": "6ca6e89c"}
+{"seconds": 0.95, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 1.99, "type": "agent_audio_sent"}
+{"seconds": 6.81, "type": "caller_started_speaking"}
+{"seconds": 7.09, "type": "caller", "text": "Hi."}
+{"seconds": 7.63, "type": "agent", "text": "Hello!"}
+{"seconds": 7.63, "type": "reply_delay", "delay": 1.03, "model": 0.5, "voice": 0.09}
+{"seconds": 7.87, "type": "caller_started_speaking"}
+{"seconds": 7.91, "type": "agent_audio_sent"}
+{"seconds": 9.01, "type": "caller", "text": "My kitchen sink is"}
+{"seconds": 10.8, "type": "caller_started_speaking"}
+{"seconds": 11.43, "type": "caller", "text": "leaking a little."}
+{"seconds": 11.96, "type": "caller_started_speaking"}
+{"seconds": 16.58, "type": "caller", "text": ""}
+{"seconds": 17.54, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "ordinary_leak_or_damp", "problem": "My kitchen sink is leaking a little.", "trade": "plumbing"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 21, "time": "Wednesday, December 30 at 10 AM", "technician": "Dana"}, {"slot_id": 25, "time": "Wednesday, December 30 at 1 PM", "technician": "Dana"}, {"slot_id": 29, "time": "Wednesday, December 30 at 3 PM", "technician": "Dana"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked yet. You can say whether the day they asked for is open, but ask for their name and phone number now, before they choose a time."}}
+{"seconds": 17.54, "type": "memory_saved", "what": {"problem": "My kitchen sink is leaking a little.", "outcome": "not booked"}}
+{"seconds": 18.28, "type": "agent", "text": "I can help with that."}
+{"seconds": 18.28, "type": "reply_delay", "delay": 2.39, "model": 1.58, "voice": 0.09}
+{"seconds": 19.3, "type": "agent", "text": "Could I have your name, please?"}
+{"seconds": 19.38, "type": "agent_audio_sent"}
+{"seconds": 22.25, "type": "caller_started_speaking"}
+{"seconds": 22.67, "type": "caller", "text": "Maya Torres."}
+{"seconds": 23.88, "type": "agent", "text": "Thanks, Maya."}
+{"seconds": 23.89, "type": "reply_delay", "delay": 1.53, "model": 1.12, "voice": 0.09}
+{"seconds": 24.72, "type": "agent", "text": "What's your phone number?"}
+{"seconds": 24.87, "type": "agent_audio_sent"}
+{"seconds": 27.25, "type": "caller_started_speaking"}
+{"seconds": 27.92, "type": "caller", "text": "My phone number is"}
+{"seconds": 30.44, "type": "caller_started_speaking"}
+{"seconds": 31.27, "type": "caller", "text": "five five five"}
+{"seconds": 32.32, "type": "action", "name": "find_tenant", "arguments": {"name": "Maya Torres", "phone": ["555"]}, "result": {"error": "Incomplete number: only 3 of 10 digits. Wait for the caller to say the rest, then look up all the groups together. Do not say the tenant was not found.", "say_exactly": "Go on."}}
+{"seconds": 33.79, "type": "caller_started_speaking"}
+{"seconds": 34.46, "type": "caller", "text": "zero one zero"}
+{"seconds": 35.12, "type": "action", "name": "find_tenant", "arguments": {"name": "Maya Torres", "phone": ["555", "010"]}, "result": {"error": "Incomplete number: only 6 of 10 digits. Wait for the caller to say the rest, then look up all the groups together. Do not say the tenant was not found.", "say_exactly": "Go on."}}
+{"seconds": 35.45, "type": "caller_started_speaking"}
+{"seconds": 36.41, "type": "caller", "text": "zero one zero one."}
+{"seconds": 37.01, "type": "action", "name": "find_tenant", "arguments": {"name": "Maya Torres", "phone": ["555", "010", "1"]}, "result": {"tenant_id": 1, "name": "Maya Torres", "next": "Nothing is booked for this problem. If they turn a time down, it is still not booked: offer another time, or use check_open_times for another day. Only once they say no other day works, say \"Okay, nothing is booked for this yet.\"", "if_they_ask_what_you_remember": {"preferences": {"best_time": "morning"}, "problems": ["the knob of one of my doors: not booked, earlier today"]}, "say_exactly": "Thanks, Maya. You told me mornings are best, so how about Wednesday, December 30 at 10 AM?", "open_times": [{"slot_id": 21, "time": "Wednesday, December 30 at 10 AM", "technician": "Dana"}, {"slot_id": 33, "time": "Thursday, December 31 at 8 AM", "technician": "Dana"}, {"slot_id": 37, "time": "Thursday, December 31 at 10 AM", "technician": "Dana"}]}}
+{"seconds": 37.01, "type": "rule", "text": "Used the digits the caller said, not the ones the model passed on"}
+{"seconds": 37.01, "type": "memory_recalled", "what": {"best_time": "morning"}, "used_for": "Choosing which time to offer"}
+{"seconds": 37.57, "type": "agent", "text": "Thanks, Maya."}
+{"seconds": 37.57, "type": "reply_delay", "delay": 1.56, "model": 1.16, "voice": 0.09}
+{"seconds": 38.41, "type": "agent", "text": "You told me mornings are best, so how about Wednesday, December 30 at 10 AM?"}
+{"seconds": 39.59, "type": "agent_audio_sent"}
+{"seconds": 46.89, "type": "caller_started_speaking"}
+{"seconds": 47.64, "type": "caller", "text": "Sounds perfect."}
+{"seconds": 48.36, "type": "action", "name": "book_repair", "arguments": {"problem": "My kitchen sink is leaking a little.", "slot_id": 21}, "result": {"booking_id": 8, "time": "Wednesday, December 30 at 10 AM", "next": "Say it is booked, then ask exactly: \"You also told us about your door earlier today, and nothing was booked. Does that still need fixing?\" If yes, use report_problem with: the knob of one of my doors"}}
+{"seconds": 48.36, "type": "memory_saved", "what": {"problem": "My kitchen sink is leaking a little.", "outcome": "visit booked"}}
+{"seconds": 48.36, "type": "memory_recalled", "what": "the knob of one of my doors", "used_for": "Asking about unfinished business"}
+{"seconds": 48.99, "type": "agent", "text": "Great!"}
+{"seconds": 49.0, "type": "reply_delay", "delay": 1.89, "model": 1.22, "voice": 0.09}
+{"seconds": 49.54, "type": "agent", "text": "Your repair for the kitchen sink is booked for Wednesday, December 30 at 10 AM."}
+{"seconds": 54.24, "type": "agent", "text": "You also told us about your door earlier today, and nothing was booked."}
+{"seconds": 58.44, "type": "agent", "text": "Does that still need fixing?"}
+{"seconds": 62.19, "type": "agent_audio_sent"}
+{"seconds": 64.82, "type": "caller_started_speaking"}
+{"seconds": 64.82, "type": "caller", "text": "Yes. It does."}
+{"seconds": 65.42, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "general_repair", "problem": "the knob of one of my doors", "trade": "general"}, "result": {"urgency": "non_emergency", "open_times": [{"slot_id": 24, "time": "Wednesday, December 30 at 10 AM", "technician": "Felix"}, {"slot_id": 36, "time": "Thursday, December 31 at 8 AM", "technician": "Felix"}, {"slot_id": 40, "time": "Thursday, December 31 at 10 AM", "technician": "Felix"}], "note": "These are only the earliest times. Other days may be open too: if the caller asks for a day, use check_open_times again with that day.", "next": "Nothing is booked for this problem. If they turn a time down, it is still not booked: offer another time, or use check_open_times for another day. Only once they say no other day works, say \"Okay, nothing is booked for this yet.\" You already know this is Maya Torres, so don't ask for their name or phone number again.", "say_exactly": "I remember you called about your door earlier today, and we didn't book a visit. You told me mornings are best, so how about Wednesday, December 30 at 10 AM?"}}
+{"seconds": 65.42, "type": "memory_saved", "what": {"problem": "the knob of one of my doors", "outcome": "not booked"}}
+{"seconds": 65.42, "type": "memory_recalled", "what": ["the knob of one of my doors: not booked, earlier today"], "used_for": "Recognising the problem"}
+{"seconds": 65.42, "type": "memory_recalled", "what": {"best_time": "morning"}, "used_for": "Choosing which time to offer"}
+{"seconds": 68.28, "type": "agent", "text": "I remember you called about your door earlier today, and we didn't book a visit."}
+{"seconds": 68.28, "type": "reply_delay", "delay": 2.34, "model": 2.16, "voice": 0.09}
+{"seconds": 71.02, "type": "agent", "text": "You told me mornings are best, so how about Wednesday, December 30 at 10 AM?"}
+{"seconds": 71.04, "type": "agent_audio_sent"}
+{"seconds": 82.26, "type": "caller_started_speaking"}
+{"seconds": 82.26, "type": "caller", "text": "No."}
+{"seconds": 82.92, "type": "action", "name": "check_open_times", "arguments": {"day": "Thursday", "trade": "general"}, "result": {"open_times": [{"slot_id": 36, "time": "Thursday, December 31 at 8 AM", "technician": "Felix"}, {"slot_id": 40, "time": "Thursday, December 31 at 10 AM", "technician": "Felix"}, {"slot_id": 44, "time": "Thursday, December 31 at 1 PM", "technician": "Felix"}, {"slot_id": 48, "time": "Thursday, December 31 at 3 PM", "technician": "Felix"}], "day": "Thursday, December 31", "next": "Nothing is booked for this problem. If they turn a time down, it is still not booked: offer another time, or use check_open_times for another day. Only once they say no other day works, say \"Okay, nothing is booked for this yet.\""}}
+{"seconds": 83.8, "type": "agent", "text": "Okay, how about Thursday, December 31 at 8 AM?"}
+{"seconds": 83.8, "type": "reply_delay", "delay": 1.53, "model": 1.41, "voice": 0.09}
+{"seconds": 85.17, "type": "agent_audio_sent"}
+{"seconds": 89.89, "type": "caller_started_speaking"}
+{"seconds": 90.64, "type": "caller", "text": "Yes. That works."}
+{"seconds": 91.47, "type": "action", "name": "book_repair", "arguments": {"problem": "the knob of one of my doors", "slot_id": 36}, "result": {"booking_id": 9, "time": "Thursday, December 31 at 8 AM"}}
+{"seconds": 91.47, "type": "memory_saved", "what": {"problem": "the knob of one of my doors", "outcome": "visit booked"}}
+{"seconds": 92.17, "type": "agent", "text": "Your repair for the door knob is booked for Thursday, December 31 at 8 AM."}
+{"seconds": 92.17, "type": "reply_delay", "delay": 1.91, "model": 1.44, "voice": 0.09}
+{"seconds": 96.77, "type": "agent", "text": "Is there anything else I can help you with?"}
+{"seconds": 96.86, "type": "agent_audio_sent"}
+{"seconds": 99.63, "type": "caller_started_speaking"}
+{"seconds": 100.52, "type": "caller", "text": "No. Thank you. Bye."}
+{"seconds": 103.36, "type": "agent", "text": "You're welcome!"}
+{"seconds": 103.36, "type": "reply_delay", "delay": 3.27, "model": 0.45, "voice": 2.43}
+{"seconds": 104.28, "type": "agent", "text": "Have a great day."}
+{"seconds": 105.32, "type": "agent", "text": "Bye!"}
+{"seconds": 105.33, "type": "agent_audio_sent"}

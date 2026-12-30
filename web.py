@@ -6,6 +6,7 @@ login yet, so this only listens on this computer.
 """
 import asyncio
 import json
+import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -18,6 +19,28 @@ import memory
 PORT = 8010
 URL = f"http://localhost:{PORT}"
 FOLDER = Path(__file__).parent
+FILLER = re.compile(r"\b(hi|hello|there's|there is|i have|i need help with|one|of|my|our|a little|a bit|the|an?|some|is|are|"
+                    r"was|has been|have been|just|really|very|slightly|all day|again|still)\b", re.I)
+
+
+def short_title(problem):
+    """"My kitchen sink is leaking a little." becomes "Kitchen sink leaking"."""
+    title = problem.replace("’", "'").strip()
+    title = re.sub(r"^the (\w+) (?:of|on|in) (?:one of )?my (\w+?)s?(?= (?:is|has|won't|doesn't|came|fell)\b|\W*$)",
+                   r"\2 \1", title, flags=re.I)  # "the knob of one of my doors" is a door knob
+    title = " ".join(FILLER.sub(" ", title).split()).strip(" .,!?")
+    title = " ".join(re.split(r"[.,;!?]", title)[0].split()[:7]) or problem
+    return title[0].upper() + title[1:]
+
+
+def shorten(visits):
+    """For the pages only. The caller's own words stay saved, because Claire's memory uses them."""
+    return [{**visit, "problem": short_title(visit["problem"])} for visit in visits]
+
+
+def staff_view():
+    calendar = database.calendar()
+    return {**calendar, "bookings": shorten(calendar["bookings"]), **memory.for_staff()}
 
 
 async def show(browser_ws, event, call):
@@ -25,7 +48,9 @@ async def show(browser_ws, event, call):
     if event["type"] in ("ConversationText", "Error"):
         await browser_ws.send(json.dumps({"event": "log", "data": event}))
     elif event["type"] == "FunctionCallRequest":
-        await browser_ws.send(json.dumps({"event": "view", "data": call.view()}))
+        view = call.view()
+        view["visits"] = shorten(view["visits"])
+        await browser_ws.send(json.dumps({"event": "view", "data": view}))
 
 
 async def answer(browser_ws):
@@ -45,7 +70,7 @@ def serve_page(connection, request):
     elif url.path == "/staff":
         body, content_type = (FOLDER / "staff.html").read_text(), html_type
     elif url.path == "/staff/data":
-        body, content_type = json.dumps({**database.calendar(), **memory.for_staff()}), json_type
+        body, content_type = json.dumps(staff_view()), json_type
     else:
         return connection.respond(404, "Not found\n")
     response = connection.respond(200, body)

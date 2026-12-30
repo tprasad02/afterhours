@@ -100,6 +100,13 @@ class CallTest(unittest.TestCase):
         self.call.hear("user", "Yes please, the first one is fine.")
         self.assertIsNone(self.call.hear("assistant", "They've been alerted."))
 
+    def test_a_faucet_goes_to_the_plumber(self):
+        for problem, trade in (("bathroom faucet needs help", "plumbing"), ("The toilet keeps running", "plumbing"),
+                               ("cabinet under the tap is broken", "general"), ("closet door came off", "general")):
+            call = Call()
+            call.run("report_problem", {"problem": problem, "trade": "general", "kind": "general_repair", "day": "any"})
+            self.assertEqual(call.trade, trade, problem)
+
     def test_any_day_is_accepted(self):
         self.assertEqual(len(self.call.run("check_open_times", {"trade": "plumbing", "day": "any"})["open_times"]), 3)
 

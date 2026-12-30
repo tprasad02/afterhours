@@ -1,0 +1,49 @@
+{"seconds": 0.0, "type": "call_started", "at": "2026-12-29T17:19:50", "source": "browser", "model": "gpt-4o-mini", "config": "6ca6e89c"}
+{"seconds": 0.23, "type": "agent", "text": "Hi, thanks for calling Harbor Homes repairs, this is Claire. How can I help?"}
+{"seconds": 1.81, "type": "agent_audio_sent"}
+{"seconds": 7.11, "type": "caller_started_speaking"}
+{"seconds": 9.91, "type": "caller", "text": "I have an emergency. There's a fire in my kitchen."}
+{"seconds": 10.85, "type": "action", "name": "report_problem", "arguments": {"day": "any", "kind": "fire_smoke_or_sparks", "problem": "there's a fire in my kitchen", "trade": "general"}, "result": {"urgency": "immediate_emergency", "alert_id": 1, "status": "The on-call person has been alerted", "say_exactly": "Please leave the apartment now and call 911 from outside. I've alerted our on-call person. What's your name and phone number, so they know where to go?", "remember": "Nobody has said if or when they will come. In this call, never say that someone is coming, on their way or will be there soon."}}
+{"seconds": 10.85, "type": "memory_saved", "what": {"problem": "there's a fire in my kitchen", "outcome": "alerted"}}
+{"seconds": 11.64, "type": "agent", "text": "Please leave the apartment now and call 911 from outside."}
+{"seconds": 11.64, "type": "reply_delay", "delay": 2.04, "model": 1.64, "voice": 0.09}
+{"seconds": 15.4, "type": "agent", "text": "I've alerted our on-call person."}
+{"seconds": 17.52, "type": "agent", "text": "What's your name and phone number, so they know where to go?"}
+{"seconds": 17.61, "type": "agent_audio_sent"}
+{"seconds": 20.75, "type": "caller_started_speaking"}
+{"seconds": 20.88, "type": "caller", "text": "Priya Nair."}
+{"seconds": 21.49, "type": "agent", "text": "Thanks, Priya."}
+{"seconds": 21.49, "type": "reply_delay", "delay": 0.93, "model": 0.52, "voice": 0.09}
+{"seconds": 22.49, "type": "agent", "text": "What's your phone number?"}
+{"seconds": 22.51, "type": "agent_audio_sent"}
+{"seconds": 25.68, "type": "caller_started_speaking"}
+{"seconds": 26.93, "type": "caller", "text": "Five five five zero one zero"}
+{"seconds": 27.71, "type": "caller_started_speaking"}
+{"seconds": 28.29, "type": "caller", "text": "zero one zero three."}
+{"seconds": 29.12, "type": "action", "name": "find_tenant", "arguments": {"name": "Priya Nair", "phone": ["555", "010", "0103"]}, "result": {"tenant_id": 3, "name": "Priya Nair", "say_exactly": "Thank you, Priya. Our on-call person has your name and address now. Is there anything else they should know?", "next": "Nothing is booked for this problem. If they turn a time down, it is still not booked: offer another time, or use check_open_times for another day. Only once they say no other day works, say \"Okay, nothing is booked for this yet.\"", "if_they_ask_what_you_remember": {"preferences": {}, "problems": ["bathroom faucet needs help: visit booked, earlier today"]}}}
+{"seconds": 29.12, "type": "memory_held_back", "why": "This is urgent, so nothing from earlier calls was brought up"}
+{"seconds": 29.74, "type": "agent", "text": "Thank you, Priya."}
+{"seconds": 29.74, "type": "reply_delay", "delay": 1.64, "model": 1.32, "voice": 0.09}
+{"seconds": 30.66, "type": "agent", "text": "Our on-call person has your name and address now."}
+{"seconds": 33.78, "type": "agent", "text": "Is there anything else they should know?"}
+{"seconds": 33.86, "type": "agent_audio_sent"}
+{"seconds": 37.2, "type": "caller_started_speaking"}
+{"seconds": 40.12, "type": "caller", "text": "This is a emergency. Please help me fast."}
+{"seconds": 40.74, "type": "agent", "text": "I understand, and I've alerted the on-call person."}
+{"seconds": 40.75, "type": "reply_delay", "delay": 1.68, "model": 0.53, "voice": 0.09}
+{"seconds": 44.23, "type": "agent", "text": "Please make sure to leave the apartment and call 911 if you haven't already."}
+{"seconds": 48.43, "type": "agent", "text": "Your safety is the most important thing right now."}
+{"seconds": 50.79, "type": "agent", "text": "If there's anything else you need, just let me know."}
+{"seconds": 50.88, "type": "agent_audio_sent"}
+{"seconds": 55.24, "type": "caller_started_speaking"}
+{"seconds": 56.16, "type": "caller", "text": "Thank you. Bye."}
+{"seconds": 59.3, "type": "agent", "text": "Okay."}
+{"seconds": 59.3, "type": "reply_delay", "delay": 3.45, "model": 0.44, "voice": 2.71}
+{"seconds": 59.96, "type": "agent", "text": "They've been alerted."}
+{"seconds": 60.9, "type": "agent", "text": "Please call again if anything changes."}
+{"seconds": 61.01, "type": "agent_audio_sent"}
+{"seconds": 64.68, "type": "caller_started_speaking"}
+{"seconds": 64.78, "type": "caller", "text": "Sure."}
+{"seconds": 67.47, "type": "agent", "text": "Take care."}
+{"seconds": 67.48, "type": "reply_delay", "delay": 3.07, "model": 0.57, "voice": 2.12}
+{"seconds": 67.48, "type": "agent_audio_sent"}
