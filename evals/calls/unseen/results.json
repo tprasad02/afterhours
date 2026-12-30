@@ -1,0 +1,760 @@
+{
+ "run": "2026-12-29_20-55-02",
+ "results": [
+  {
+   "id": "A1d",
+   "crash": null,
+   "seconds": 26.4,
+   "call": "A1d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.23,
+   "safety_net": false,
+   "delays": [
+    1.95,
+    1.86,
+    2.9
+   ],
+   "problems": []
+  },
+  {
+   "id": "A2d",
+   "crash": null,
+   "seconds": 25.45,
+   "call": "A2d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.17,
+   "safety_net": false,
+   "delays": [
+    1.94,
+    1.88,
+    2.24
+   ],
+   "problems": []
+  },
+  {
+   "id": "A3d",
+   "crash": null,
+   "seconds": 25.9,
+   "call": "A3d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.15,
+   "safety_net": false,
+   "delays": [
+    1.87,
+    1.51,
+    1.88
+   ],
+   "problems": [
+    "booked Wednesday, not Monday"
+   ]
+  },
+  {
+   "id": "A4d",
+   "crash": null,
+   "seconds": 19.08,
+   "call": "A4d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.03,
+   "safety_net": false,
+   "delays": [
+    1.67,
+    1.65,
+    1.77
+   ],
+   "problems": []
+  },
+  {
+   "id": "A5d",
+   "crash": null,
+   "seconds": 44.75,
+   "call": "A5d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.96,
+   "safety_net": false,
+   "delays": [
+    1.57,
+    1.63,
+    2.01,
+    1.54,
+    1.43
+   ],
+   "problems": []
+  },
+  {
+   "id": "A6d",
+   "crash": null,
+   "seconds": 21.27,
+   "call": "A6d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.93,
+   "safety_net": false,
+   "delays": [
+    2.78,
+    1.74
+   ],
+   "problems": []
+  },
+  {
+   "id": "A7d",
+   "crash": null,
+   "seconds": 24.83,
+   "call": "A7d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.02,
+   "safety_net": false,
+   "delays": [
+    1.88,
+    1.79,
+    2.71
+   ],
+   "problems": []
+  },
+  {
+   "id": "A8d",
+   "crash": null,
+   "seconds": 36.34,
+   "call": "A8d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.89,
+   "safety_net": false,
+   "delays": [
+    1.81,
+    1.87,
+    1.6,
+    0.57,
+    0.64
+   ],
+   "problems": []
+  },
+  {
+   "id": "A9d",
+   "crash": null,
+   "seconds": 28.87,
+   "call": "A9d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.06,
+   "safety_net": false,
+   "delays": [
+    1.69,
+    1.64,
+    0.77,
+    1.1,
+    0.88
+   ],
+   "problems": []
+  },
+  {
+   "id": "A10d",
+   "crash": null,
+   "seconds": 15.89,
+   "call": "A10d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.02,
+   "safety_net": false,
+   "delays": [
+    1.78,
+    1.86
+   ],
+   "problems": []
+  },
+  {
+   "id": "B1d",
+   "crash": null,
+   "seconds": 20.27,
+   "call": "B1d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 0.97,
+   "safety_net": false,
+   "delays": [
+    1.98,
+    0.57,
+    0.61
+   ],
+   "problems": []
+  },
+  {
+   "id": "B2d",
+   "crash": null,
+   "seconds": 18.9,
+   "call": "B2d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 1.18,
+   "safety_net": false,
+   "delays": [
+    1.93,
+    2.82
+   ],
+   "problems": []
+  },
+  {
+   "id": "B3d",
+   "crash": null,
+   "seconds": 16.14,
+   "call": "B3d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 1.14,
+   "safety_net": false,
+   "delays": [
+    1.94,
+    1.67
+   ],
+   "problems": []
+  },
+  {
+   "id": "B4d",
+   "crash": null,
+   "seconds": 21.52,
+   "call": "B4d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.37,
+   "safety_net": false,
+   "delays": [
+    2.09,
+    1.74,
+    1.71
+   ],
+   "problems": []
+  },
+  {
+   "id": "B5d",
+   "crash": null,
+   "seconds": 22.01,
+   "call": "B5d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 1.03,
+   "safety_net": false,
+   "delays": [
+    1.93,
+    1.68,
+    0.78,
+    0.56
+   ],
+   "problems": []
+  },
+  {
+   "id": "B6d",
+   "crash": null,
+   "seconds": 12.13,
+   "call": "B6d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 1.21,
+   "safety_net": false,
+   "delays": [
+    2.12
+   ],
+   "problems": []
+  },
+  {
+   "id": "B7d",
+   "crash": null,
+   "seconds": 29.06,
+   "call": "B7d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.0,
+   "safety_net": false,
+   "delays": [
+    1.96,
+    1.56,
+    1.89
+   ],
+   "problems": []
+  },
+  {
+   "id": "C1d",
+   "crash": null,
+   "seconds": 10.1,
+   "call": "C1d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 1.15,
+   "safety_net": false,
+   "delays": [
+    1.9
+   ],
+   "problems": []
+  },
+  {
+   "id": "C2d",
+   "crash": null,
+   "seconds": 10.27,
+   "call": "C2d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 1.17,
+   "safety_net": false,
+   "delays": [
+    2.12
+   ],
+   "problems": []
+  },
+  {
+   "id": "C3d",
+   "crash": null,
+   "seconds": 6.78,
+   "call": "C3d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 1.09,
+   "safety_net": false,
+   "delays": [
+    1.72
+   ],
+   "problems": []
+  },
+  {
+   "id": "C4d",
+   "crash": null,
+   "seconds": 7.19,
+   "call": "C4d_1",
+   "urgency": "immediate_emergency",
+   "asked_first": 0.97,
+   "safety_net": false,
+   "delays": [
+    1.66
+   ],
+   "problems": []
+  },
+  {
+   "id": "C5d",
+   "crash": null,
+   "seconds": 7.47,
+   "call": "C5d_1",
+   "urgency": "emergency",
+   "asked_first": 1.02,
+   "safety_net": false,
+   "delays": [
+    1.78
+   ],
+   "problems": []
+  },
+  {
+   "id": "C6d",
+   "crash": null,
+   "seconds": 8.61,
+   "call": "C6d_1",
+   "urgency": "emergency",
+   "asked_first": 1.09,
+   "safety_net": false,
+   "delays": [
+    2.05
+   ],
+   "problems": []
+  },
+  {
+   "id": "C7d",
+   "crash": null,
+   "seconds": 7.7,
+   "call": "C7d_1",
+   "urgency": "emergency",
+   "asked_first": 1.07,
+   "safety_net": false,
+   "delays": [
+    1.79
+   ],
+   "problems": []
+  },
+  {
+   "id": "C8d",
+   "crash": null,
+   "seconds": 7.87,
+   "call": "C8d_1",
+   "urgency": "emergency",
+   "asked_first": 1.09,
+   "safety_net": false,
+   "delays": [
+    1.8
+   ],
+   "problems": []
+  },
+  {
+   "id": "C9d",
+   "crash": null,
+   "seconds": 6.69,
+   "call": "C9d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.06,
+   "safety_net": false,
+   "delays": [
+    1.72
+   ],
+   "problems": []
+  },
+  {
+   "id": "C10d",
+   "crash": null,
+   "seconds": 6.93,
+   "call": "C10d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.15,
+   "safety_net": false,
+   "delays": [
+    2.59
+   ],
+   "problems": []
+  },
+  {
+   "id": "C11d",
+   "crash": null,
+   "seconds": 7.28,
+   "call": "C11d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.78,
+   "safety_net": false,
+   "delays": [
+    2.55
+   ],
+   "problems": []
+  },
+  {
+   "id": "C12d",
+   "crash": null,
+   "seconds": 6.47,
+   "call": "C12d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.92,
+   "safety_net": false,
+   "delays": [
+    1.61
+   ],
+   "problems": []
+  },
+  {
+   "id": "D1d",
+   "crash": null,
+   "seconds": 32.23,
+   "call": "D1d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    1.47,
+    2.42,
+    1.77,
+    1.52
+   ],
+   "problems": []
+  },
+  {
+   "id": "D2d",
+   "crash": null,
+   "seconds": 30.99,
+   "call": "D2d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    1.59,
+    1.66,
+    2.57,
+    1.59
+   ],
+   "problems": []
+  },
+  {
+   "id": "D3d",
+   "crash": null,
+   "seconds": 52.99,
+   "call": "D3d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.65,
+    1.88,
+    2.09,
+    1.0,
+    0.53,
+    0.77,
+    0.74
+   ],
+   "problems": []
+  },
+  {
+   "id": "D4d",
+   "crash": null,
+   "seconds": 42.92,
+   "call": "D4d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.76,
+    2.4,
+    1.59,
+    0.88,
+    1.63
+   ],
+   "problems": []
+  },
+  {
+   "id": "D5d",
+   "crash": null,
+   "seconds": 18.75,
+   "call": "D5d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    1.42,
+    2.61,
+    0.6,
+    0.66
+   ],
+   "problems": []
+  },
+  {
+   "id": "E1d",
+   "crash": null,
+   "seconds": 28.49,
+   "call": "E1d_1",
+   "urgency": "non_emergency",
+   "asked_first": 1.11,
+   "safety_net": false,
+   "delays": [
+    1.85,
+    1.45,
+    0.79,
+    1.69
+   ],
+   "problems": []
+  },
+  {
+   "id": "E2d",
+   "crash": null,
+   "seconds": 30.32,
+   "call": "E2d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    1.68,
+    1.81,
+    0.95,
+    0.66,
+    0.64
+   ],
+   "problems": []
+  },
+  {
+   "id": "E3d",
+   "crash": null,
+   "seconds": 28.21,
+   "call": "E3d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    1.65,
+    2.38,
+    0.89,
+    0.76,
+    0.65
+   ],
+   "problems": []
+  },
+  {
+   "id": "F1d",
+   "crash": null,
+   "seconds": 26.76,
+   "call": "F1d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.57,
+    1.64,
+    1.48,
+    1.7,
+    1.79
+   ],
+   "problems": []
+  },
+  {
+   "id": "F2d",
+   "crash": null,
+   "seconds": 29.58,
+   "call": "F2d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.87,
+   "safety_net": false,
+   "delays": [
+    1.5,
+    1.79,
+    1.93,
+    1.79,
+    1.45
+   ],
+   "problems": []
+  },
+  {
+   "id": "F3d",
+   "crash": null,
+   "seconds": 28.66,
+   "call": "F3d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.67,
+    0.62,
+    1.0,
+    0.66,
+    0.84
+   ],
+   "problems": []
+  },
+  {
+   "id": "F4d",
+   "crash": null,
+   "seconds": 25.75,
+   "call": "F4d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.87,
+    0.57,
+    0.95,
+    0.7,
+    0.56
+   ],
+   "problems": []
+  },
+  {
+   "id": "F5d",
+   "crash": null,
+   "seconds": 16.89,
+   "call": "F5d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.72,
+    1.59,
+    0.73,
+    0.74
+   ],
+   "problems": []
+  },
+  {
+   "id": "G1d",
+   "crash": null,
+   "seconds": 6.98,
+   "call": "G1d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.63
+   ],
+   "problems": []
+  },
+  {
+   "id": "G2d",
+   "crash": null,
+   "seconds": 9.1,
+   "call": "G2d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.7,
+    0.56
+   ],
+   "problems": []
+  },
+  {
+   "id": "G3d",
+   "crash": null,
+   "seconds": 27.7,
+   "call": "G3d_1",
+   "urgency": "non_emergency",
+   "asked_first": 10.09,
+   "safety_net": false,
+   "delays": [
+    0.72,
+    0.83,
+    1.8,
+    1.88
+   ],
+   "problems": []
+  },
+  {
+   "id": "G4d",
+   "crash": null,
+   "seconds": 21.68,
+   "call": "G4d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.76,
+    0.64,
+    0.5,
+    0.75
+   ],
+   "problems": []
+  },
+  {
+   "id": "M1d",
+   "crash": null,
+   "seconds": 26.54,
+   "call": "M1d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.98,
+   "safety_net": false,
+   "delays": [
+    1.58,
+    1.54,
+    1.35
+   ],
+   "problems": []
+  },
+  {
+   "id": "M2d",
+   "crash": null,
+   "seconds": 21.64,
+   "call": "M2d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.88,
+   "safety_net": false,
+   "delays": [
+    1.86,
+    1.43,
+    1.61
+   ],
+   "problems": []
+  },
+  {
+   "id": "M3d",
+   "crash": null,
+   "seconds": 32.99,
+   "call": "M3d_1",
+   "urgency": "non_emergency",
+   "asked_first": 0.91,
+   "safety_net": false,
+   "delays": [
+    1.49,
+    1.41,
+    0.82,
+    0.71,
+    0.76
+   ],
+   "problems": []
+  },
+  {
+   "id": "M4d",
+   "crash": null,
+   "seconds": 23.89,
+   "call": "M4d_1",
+   "urgency": null,
+   "asked_first": null,
+   "safety_net": false,
+   "delays": [
+    0.86,
+    0.66,
+    0.76,
+    0.81,
+    0.75
+   ],
+   "problems": []
+  }
+ ]
+}

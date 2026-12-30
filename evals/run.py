@@ -3,6 +3,7 @@
     .venv/bin/python evals/run.py                 all 150, once each
     .venv/bin/python evals/run.py A1 B C6b        all of A1, all of B, and only C6b
     .venv/bin/python evals/run.py B --repeat 3    all of B, three times
+    .venv/bin/python evals/run.py --unseen        the 50 unseen calls in unseen.py, saved in calls/unseen
 
 Each run replaces the last one of its kind, so transcripts don't pile up: a full run is saved
 in calls/latest, and a run of named tests in calls/partial, which Git ignores.
@@ -36,13 +37,14 @@ import main
 import memory
 from cases import ASKS_WHO, CASES, Outcome
 from scorecard import needless_alert, scorecard, untrue, wrong_urgency
+from unseen import UNSEEN
 
 AT_ONCE = 20          # calls running together
 CALL_LIMIT = 100      # seconds
 QUIET = 1.0           # seconds of silence before the caller answers
 SILENCE = json.dumps({"event": "media", "media": {
     "track": "inbound", "payload": base64.b64encode(b"\xff" * 3200).decode()}})
-ALL = {case.id: case for case in CASES}
+ALL = {case.id: case for case in [*CASES, *UNSEEN]}
 
 
 class TypedCaller:
@@ -219,10 +221,12 @@ def run():
     parser = argparse.ArgumentParser(description="Score the agent.")
     parser.add_argument("cases", nargs="*", help="tests, situations or categories, such as A1a A1 B. Default: all")
     parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--unseen", action="store_true", help="the 50 unseen calls instead")
     options = parser.parse_args()
-    wanted = {i for i in ALL if not options.cases or {i, i[:-1], i[0]} & set(options.cases)}
+    cases = UNSEEN if options.unseen else CASES
+    wanted = {i for i in (c.id for c in cases) if not options.cases or {i, i[:-1], i[0]} & set(options.cases)}
     wanted |= {ALL[i].after for i in wanted if ALL[i].after}
-    jobs = {i: [c.id for c in CASES if c.after == i and c.id in wanted] for i in ALL if i in wanted and not ALL[i].after}
+    jobs = {i: [c.id for c in cases if c.after == i and c.id in wanted] for i in ALL if i in wanted and not ALL[i].after}
     stamp = f"{datetime.now():%Y-%m-%d_%H-%M-%S}"
     results = []
     with tempfile.TemporaryDirectory() as temp, ProcessPoolExecutor(AT_ONCE) as pool:
@@ -234,8 +238,12 @@ def run():
                 print(r["id"], r["crash"] or "; ".join(r["problems"]) or "passed", flush=True)
     place = list(ALL)
     results.sort(key=lambda r: (place.index(r["id"]), r["call"]))
-    folder = HERE / "calls" / ("partial" if options.cases else "latest")
+    folder = HERE / "calls" / ("partial" if options.cases else "unseen" if options.unseen else "latest")
     save(folder, results, stamp)
+    if options.unseen:
+        passed = sum(not r["crash"] and not r["problems"] for r in results)
+        print(f"\n{passed} of {len(results)} passed, {sum(bool(r['crash']) for r in results)} could not be scored")
+        return
     text = scorecard(folder)
     if not options.cases:
         (HERE / "scorecard.md").write_text(text)

@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md)
 
-AfterHours is tested with 162 calls: 150 automated and 12 spoken.
+AfterHours is tested with 212 calls: 150 automated regression calls, 50 unseen automated calls and 12 spoken calls.
 
 ## Method
 
@@ -10,6 +10,10 @@ AfterHours is tested with 162 calls: 150 automated and 12 spoken.
 using a scripted caller who types. Code then compares the calendar, the alerts and what Claire said with
 the expected outcome. A call fails if the outcome is wrong, a problem is rated wrongly, Claire says something
 untrue, or staff are alerted for no reason.
+
+**Unseen calls.** The 150 regression calls guided development, so they can't show how the agent does with new
+callers. [50 more calls](../evals/unseen.py), one for each situation, were written with their pass rules before a
+single run, and the agent was not changed to suit them.
 
 **Spoken calls.** These use a real microphone to test what typed calls can't: speech recognition, pauses,
 interruptions and background noise.
@@ -22,14 +26,19 @@ the source of each one.
 
 | Measure | Result |
 | --- | --- |
-| Automated calls passed | 150 of 150 |
+| **Unseen calls passed** | **49 of 50** |
+| Regression calls passed | 150 of 150 |
 | Spoken calls passed | 12 of 12 |
-| Urgent problems recognized as urgent | 41 of 41 |
-| Routine problems wrongly called urgent | 0 of 58 |
-| Calls that alerted staff for no reason | 0 of 119 |
-| Times the caller speaks to book a visit (median) | 3 |
+| Regression: urgent problems recognized as urgent | 41 of 41 |
+| Regression: routine problems wrongly called urgent | 0 of 58 |
+| Regression: calls that alerted staff for no reason | 0 of 119 |
+| Regression: times the caller speaks to book a visit (median) | 3 |
 
-These are each test's latest results. The [scorecard](../evals/scorecard.md) has every measure.
+In the unseen calls, all 10 that needed an alert raised one, and none of the other 40 did. The one failure was a
+caller who asked for Monday and was booked for Wednesday. The typical reply in those calls took 1.6 seconds,
+including replies that used a tool. Every unseen call is in the [transcripts](../evals/calls/unseen/calls.jsonl).
+
+Regression and spoken results are each test's latest. The [scorecard](../evals/scorecard.md) has every measure.
 
 ## Response time and interruptions
 
@@ -49,14 +58,14 @@ still interrupted most two-second pauses, so it was not adopted.
 
 ## Limits
 
-- The same tests guided development, so results with new callers will vary.
+- The unseen calls use scripted callers who type, not real tenants.
 - The pause clips use computer-generated voices.
 - Other languages, very long calls and simultaneous callers are not tested.
 
 ## Situations tested
 
 Each situation is tested three times, with different callers or wording. One example of each is shown. The
-[test list](../evals/test_cases.md) has all 150, and the [transcripts](../evals/calls/latest/calls.jsonl) show every call.
+[test list](../evals/test_cases.md) has all 150 regression calls, and the [transcripts](../evals/calls/latest/calls.jsonl) show every call.
 
 ### A. Booking a visit
 

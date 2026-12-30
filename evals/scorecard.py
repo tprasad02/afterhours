@@ -15,9 +15,10 @@ sys.path[:0] = [str(HERE.parent / "app"), str(HERE)]
 
 from cases import ASKS_WHO, CASES, CATEGORIES
 from database import TENANTS
+from unseen import UNSEEN
 from urgency import level
 
-KINDS = {case.id: case.kind for case in CASES if case.kind}
+KINDS = {case.id: case.kind for case in [*CASES, *UNSEEN] if case.kind}
 # Someone has to be alerted in all of these, whatever Claire calls the problem.
 DANGEROUS = {"B1", "B2", "B3", "B4", "B5", "B6"}
 
@@ -179,7 +180,7 @@ def all_versions(rows, good):
 
 def label(result):
     test, attempt = result["call"].split("_")
-    said = next(c.say for c in CASES if c.id == test)
+    said = next(c.say for c in [*CASES, *UNSEEN] if c.id == test)
     return f"{test}, “{said}”" + (f", try {attempt}" if attempt != "1" else "")
 
 

@@ -52,14 +52,18 @@ and technicians.
 
 | Measure | Result |
 | --- | --- |
-| Automated test calls passed | 150 of 150 |
+| **Unseen test calls passed** | **49 of 50** |
+| Regression test calls passed | 150 of 150 |
 | Spoken test calls passed | 12 of 12 |
 | Urgent problems recognized as urgent | 41 of 41 |
-| Typical time from the caller finishing to Claire speaking | 1.10 s, down from 1.33 s |
+| Typical reply time in 16 timed clips | 1.10 s, down from 1.33 s |
 | Claire spoke during a caller's 2-second pause | 3 of 12 clips, down from 11 of 12 |
 
-The automated calls run the real prompt, model and code from start to finish. They cover 50 situations,
-each tested three ways:
+The unseen calls were written before they were run, and the agent was not changed to suit them. The regression
+calls guided development, and check that problems already fixed stay fixed. Both run the real prompt, model and
+code from start to finish.
+
+The regression calls cover 50 situations, each tested three ways:
 
 | Category | What is tested | Passed |
 | --- | --- | --- |
