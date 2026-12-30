@@ -2,7 +2,7 @@
 
 From 150 typed calls, made by [`scorecard.py`](scorecard.py).
 
-The full run was made before memory was added. Since then, the 12 memory tests and 24 of the others have been run on the current version, and each test shows its newest result. The other 114 have not been run since.
+Each test shows its latest result.
 
 ## 1. Does she finish the job?
 

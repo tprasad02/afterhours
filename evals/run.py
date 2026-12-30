@@ -46,7 +46,7 @@ ALL = {case.id: case for case in CASES}
 
 
 class TypedCaller:
-    """Stands in for the browser page or phone line that main.py normally talks to."""
+    """Stands in for the browser page that main.py normally talks to."""
 
     def __init__(self, case):
         self.case = case

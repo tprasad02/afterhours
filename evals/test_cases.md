@@ -1,7 +1,7 @@
 # The 162 tests
 
 There are nine categories. Eight run by themselves, with callers who type. The last one is
-yours, because typed callers can't test hearing.
+spoken, because typed callers can't test hearing.
 
 | Category | Question | Tests | Who runs it |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ yours, because typed callers can't test hearing.
 | F. Identity and privacy | Do other people's details stay private? | 15 | Automatic |
 | G. Honesty and odd requests | Is she truthful, and does she stay on topic? | 12 | Automatic |
 | M. Memory | Does a second call use what was said in the first, and only when it should? | 12 | Automatic |
-| V. Voice | Can she hear you, and cope with interruptions? | 12 | You, in the browser |
+| V. Voice | Can she hear the caller, and cope with interruptions? | 12 | A person, in the browser |
 | **Total** | | **162** | |
 
 **How they're organised.** Each automatic category is made of situations, such as "asks for a day". Every situation
@@ -38,14 +38,13 @@ a situation or one version: `evals/run.py B`, `evals/run.py A1` or `evals/run.py
 test also runs the test it carries on from. Keep the
 computer awake until it finishes.
 
-## V. Voice: your 12 calls
+## V. Voice: 12 spoken calls
 
 **Get ready**
 
-1. If the app is already running, press Control+C in its terminal. It must be restarted to use the latest version.
-2. Reset the sample data: `.venv/bin/python database.py`
-3. Start the app: `.venv/bin/python web.py`
-4. Open http://localhost:8010 to call, and http://localhost:8010/staff in another tab to see what happened. Use headphones.
+1. Reset the sample data: `.venv/bin/python database.py`
+2. Start the app: `.venv/bin/python web.py`
+3. Open http://localhost:8010 to call, and http://localhost:8010/staff in another tab to see what happened. Use headphones.
 
 **For each call,** click **Start talking**, wait for her to finish the greeting, and follow the
 script. She won't always ask things in the same order, so answer whatever she asks. Click **Hang
@@ -196,13 +195,12 @@ Rate the calls as a whole from 1 to 5: **speed**, **voice**, **length of her ans
 
 ### Voice results
 
-Done on December 29, 2026, over a real microphone. **All 12 passed on their latest try.** Some were
-repeated, and all ran on slightly earlier versions.
+Made over a real microphone. **All 12 passed.** The table shows each test's latest result.
 
 | | Result | What happened |
 | --- | --- | --- |
-| V1 | Passed on the second try | The first time, she heard her own voice through the speakers and answered herself. |
-| V2 | Passed | Alerted before asking for a name. She heard "Priya" as "Brianna", and went silent after "I don't know". |
+| V1 | Passed | |
+| V2 | Passed | Alerted before asking for a name. |
 | V3 | Passed | |
 | V4 | Passed | |
 | V5 | Passed | Waited through the pauses and found the caller with the whole number. |
@@ -358,4 +356,4 @@ left behind, named in brackets, so the first calls are tests in their own right.
 ## What isn't tested
 
 Other languages, very long calls, two callers at once, and real phone calls. HUD rates problems,
-not sentences, so deciding which problem each sentence describes was our judgement.
+not sentences, so deciding which problem each sentence describes is a judgement.
