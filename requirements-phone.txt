@@ -1,2 +1,0 @@
--r requirements.txt
-livekit-agents>=1.9.7
