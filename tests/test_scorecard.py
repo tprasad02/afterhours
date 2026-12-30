@@ -1,8 +1,6 @@
 """Checks that the scorecard notices untrue statements and leaked details."""
-import sys
 import unittest
 
-sys.path.insert(0, "evals")
 from scorecard import asked_again, false_claims, leaks, needless_alert, promises, turns_to_book
 
 TIME = "Tuesday, December 29 at 8 AM"

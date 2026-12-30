@@ -1,17 +1,15 @@
 """Checks that the list of tests is complete, and matches the guide in evals/test_cases.md."""
 import re
-import sys
 import unittest
 from collections import Counter
-from pathlib import Path
 
-sys.path.insert(0, "evals")
 import urgency
+from tests import ROOT
 from cases import CASES, CATEGORIES, SITUATIONS
 
 
 class TestListTest(unittest.TestCase):
-    guide = Path("evals/test_cases.md").read_text()
+    guide = (ROOT / "evals/test_cases.md").read_text()
 
     def test_every_situation_has_three_versions(self):
         self.assertEqual(Counter(c.situation for c in CASES), {s: 3 for s in SITUATIONS})

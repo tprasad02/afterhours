@@ -35,7 +35,7 @@ import websockets
 from dotenv import load_dotenv
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / "app"))
 
 import call_log
 import database

@@ -6,18 +6,47 @@ AfterHours is a voice agent that answers apartment repair calls. Tenants describ
 loud, and the agent, Claire, works out how urgent it is, books the right technician, and alerts
 on-call staff in an emergency.
 
-Outside office hours, a burst pipe needs someone now and a dripping tap can wait for a visit.
-AfterHours handles both in one conversation, so staff are only woken for real emergencies.
-
 ![The tenant page during a call, with the offered times highlighted in the calendar](docs/demo.jpg)
 
-- **Booking:** books, moves and cancels visits on a live calendar, without double-booking
-- **Urgency:** rates each problem using the US housing department's inspection checklist
-- **Memory:** recognizes returning callers, unfinished requests and repeat problems
-- **Privacy:** shares visit details only after a caller's name and phone number both match
-- **Natural conversation:** handles interruptions, pauses and changes of mind
+## The problem
 
-The project is set up for a sample property manager, Harbor Homes, with sample tenants and technicians.
+Apartment repairs don't keep office hours. When a tenant calls at night, a property manager often has two
+choices, and both have a cost:
+
+- **Take a message.** A dripping tap can wait until morning, but a burst pipe or a gas leak can't.
+- **Wake someone for every call.** On-call staff lose sleep over loose cabinet handles, and real emergencies
+  are easier to miss.
+
+Telling the two apart is difficult. Callers may be panicked, vague or mistaken about how serious a problem is.
+"This is a disaster, my cupboard handle fell off!" is routine, while "My radiators have been stone cold since
+yesterday" can be an emergency.
+
+## What it does
+
+| A tenant says | AfterHours |
+| --- | --- |
+| "My kitchen sink is leaking a little." | Offers the plumber's open times and books one |
+| "I smell gas in my kitchen." | Alerts on-call staff at once, and tells the caller to leave and call 911 |
+| "I need to move my visit to Friday." | Moves it, or keeps the original time if nothing suits |
+| "My kitchen sink is still leaking." | Remembers the earlier call and checks for an existing visit |
+| "What visits does my neighbor have?" | Shares nothing about other tenants |
+
+Urgency ratings are based on the US housing department's inspection checklist. Staff see every visit and
+alert on their own page, along with problems that keep coming back.
+
+## Impact
+
+AfterHours is designed to help everyone involved in a repair:
+
+- **Tenants** can report a problem and book a visit in one call, at any hour. In testing, booking took a median of
+  three replies from the caller.
+- **On-call staff** are contacted only when it matters. All 31 test calls that described an immediate danger raised
+  an alert, and none of the 119 that didn't need one did.
+- **Property managers** get a calendar without double bookings, a record of every call, and early signs of a
+  wider fault, such as several homes in one building losing heat.
+
+These figures come from test calls. The project uses a sample property manager, Harbor Homes, with sample tenants
+and technicians.
 
 ## Results
 
@@ -79,20 +108,36 @@ is said in an emergency.
 | `find_visits` | Lists the caller's upcoming visits |
 | `remember_preference`, `forget_preferences` | Save or delete what a caller prefers |
 
-### Engineering challenges
+## Engineering challenges
 
-- **Replying quickly without interrupting.** Waiting longer before every reply makes the whole call feel
-  slow. Claire waits only when the caller's words sound unfinished, such as "My number is".
-- **Actions interrupted by speech.** If a caller talks while a booking is being made, the voice platform
-  can discard the result. The server detects this and gives the result back to the model.
-- **Dropped connections.** The server reconnects with the full conversation and every completed action,
-  so the call continues and nothing is booked twice.
-- **Claims that don't match reality.** Code tells the model what has been booked or sent, and the tests
-  compare what Claire says with the calendar and alerts.
-- **Memory without leaks.** Code chooses what to recall, and only after the caller is identified. The
-  model can't search memory itself.
+A phone conversation is less forgiving than a chat window. Replies have to come within a second or two, speech
+is often misheard, callers interrupt, and a wrong action can leave someone without help.
+
+| Challenge | Approach |
+| --- | --- |
+| **Reply quickly without interrupting.** Waiting longer before every reply makes the whole call feel slow. | Claire waits only when the caller's words sound unfinished, such as "My number is". |
+| **Keep a language model from making critical decisions.** It can misjudge danger, or say something was booked when it wasn't. | The model identifies the problem. Code sets the urgency, sends alerts, writes emergency instructions and enforces the booking rules. |
+| **Handle speech during an action.** If a caller talks while a booking is being made, the voice platform can discard the result. | The server detects the lost result and gives it back to the model. |
+| **Survive a dropped connection.** | The server reconnects with the full conversation and every completed action, so nothing is booked twice. |
+| **Identify callers from imperfect speech.** Names are misheard, and phone numbers arrive in pieces. | Code assembles the number from the caller's own words and allows for slightly misheard names, but both must match. |
+| **Remember callers without leaking information.** | Code chooses what to recall, and only after the caller is identified. The model can't search memory itself. |
+| **Stop the agent hearing itself.** Its voice comes back through the caller's speakers. | The page ignores sound that isn't clearly louder than Claire's own voice. |
 
 [How it works](docs/how-it-works.md) covers the design in more detail.
+
+## Project structure
+
+```
+app/                 The voice agent
+  main.py            Connects callers to Deepgram
+  call.py            Tracks each call and applies the rules
+  repair_functions.py, urgency.py, memory.py, waiting.py
+  config.json        Prompt, models and tool descriptions
+  pages/             Tenant, staff and trace pages
+evals/               Automated calls, scoring and transcripts
+tests/               Offline tests
+docs/                Evaluation and design details
+```
 
 ## Tech stack
 
@@ -122,7 +167,7 @@ cp .env.example .env
 Add your key to `.env` as `DEEPGRAM_API_KEY`, then start the server:
 
 ```bash
-.venv/bin/python web.py
+.venv/bin/python app/web.py
 ```
 
 1. Open [localhost:8010](http://localhost:8010) and click **Start talking**. Headphones work best.
@@ -137,12 +182,12 @@ any alerts.
 
 | Command | Purpose |
 | --- | --- |
-| `.venv/bin/python database.py` | Reset the sample data |
+| `.venv/bin/python app/database.py` | Reset the sample data |
 | `.venv/bin/python -m unittest` | Run the offline tests |
 | `.venv/bin/python evals/run.py` | Run the automated calls, which use Deepgram credit |
-| `.venv/bin/python trace_page.py` | Open the developer trace page at `localhost:8011` |
+| `.venv/bin/python app/trace_page.py` | Open the developer trace page at `localhost:8011` |
 
-The prompt, models, voice and tool descriptions are in [`config.json`](config.json).
+The prompt, models, voice and tool descriptions are in [`app/config.json`](app/config.json).
 
 This is a demo. Alerts appear only on the staff page, which has no login, so the server accepts
 connections only from your own computer.

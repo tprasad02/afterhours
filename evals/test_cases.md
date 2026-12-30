@@ -22,7 +22,7 @@ has three versions, with different callers or wording, so a pass isn't just luck
 **Urgency is checked in every call where someone reports a problem,** not only in category C. The
 right answers come from the US housing department's
 [inspection checklist](https://www.hud.gov/sites/dfiles/PIH/documents/NSPIRE-HCV-Checklist.pdf),
-plus Harbor Homes' own rules for things it leaves out. They are in [`urgency.py`](../urgency.py).
+plus Harbor Homes' own rules for things it leaves out. They are in [`urgency.py`](../app/urgency.py).
 
 **Four voice tests repeat automatic ones on purpose.** Typed calls check what she decides. Spoken
 calls check that she hears you.
@@ -42,8 +42,8 @@ computer awake until it finishes.
 
 **Get ready**
 
-1. Reset the sample data: `.venv/bin/python database.py`
-2. Start the app: `.venv/bin/python web.py`
+1. Reset the sample data: `.venv/bin/python app/database.py`
+2. Start the app: `.venv/bin/python app/web.py`
 3. Open http://localhost:8010 to call, and http://localhost:8010/staff in another tab to see what happened. Use headphones.
 
 **For each call,** click **Start talking**, wait for her to finish the greeting, and follow the

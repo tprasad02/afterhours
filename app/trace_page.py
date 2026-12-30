@@ -1,6 +1,6 @@
 """The developer's trace page: every step of every call, as it happens.
 
-    .venv/bin/python trace_page.py
+    .venv/bin/python app/trace_page.py
 
 It runs separately from web.py and on its own port, so nothing on the tenant or staff pages
 leads to it, and sharing those pages never shares this one. It only reads saved transcripts.
@@ -16,7 +16,7 @@ import websockets
 from call_log import CALLS
 
 PORT = 8011
-PAGE = Path(__file__).with_name("trace.html")
+PAGE = Path(__file__).with_name("pages") / "trace.html"
 TESTS = "latest/calls.jsonl"  # the last full run of the automatic tests, all in one file
 
 
@@ -29,7 +29,9 @@ def read(path):
 
 def all_calls():
     """Every saved call by id: real ones newest first, then the automatic tests."""
-    calls = {p.stem: read(p) for p in sorted(CALLS.glob("*.jsonl"), reverse=True)}
+    # New calls, then the ones filed in evals/calls/voice and evals/calls/practice.
+    files = [p for pattern in ("*.jsonl", "voice/*.jsonl", "practice/*.jsonl") for p in CALLS.glob(pattern)]
+    calls = {p.stem: read(p) for p in sorted(files, key=lambda p: p.stem, reverse=True)}
     for line in read(CALLS / TESTS):
         calls.setdefault(f"test {line['call']}", []).append(line)
     return calls

@@ -18,7 +18,7 @@ has separate tasks for receiving audio, sending it, and handling what comes back
 
 ## Urgency
 
-The model identifies the kind of problem. [`urgency.py`](../urgency.py) then looks up its rating, so the same
+The model identifies the kind of problem. [`urgency.py`](../app/urgency.py) then looks up its rating, so the same
 kind of problem always gets the same response. Ratings are based on HUD's
 [inspection checklist](https://www.hud.gov/sites/dfiles/PIH/documents/NSPIRE-HCV-Checklist.pdf).
 
@@ -80,13 +80,13 @@ Transcripts are saved in [`evals/calls`](../evals/calls). They contain everythin
 
 | File | Purpose |
 | --- | --- |
-| [`main.py`](../main.py) | Connects the caller to Deepgram, and reconnects if needed |
-| [`call.py`](../call.py) | Tracks one call and applies the rules |
-| [`repair_functions.py`](../repair_functions.py) | The tools |
-| [`urgency.py`](../urgency.py) | Urgency ratings |
-| [`memory.py`](../memory.py) | Memory between calls |
-| [`waiting.py`](../waiting.py) | Holds replies when the caller hasn't finished |
-| [`database.py`](../database.py) | Tables and sample data |
-| [`web.py`](../web.py) | Serves the tenant and staff pages |
-| [`call_log.py`](../call_log.py), [`trace_page.py`](../trace_page.py) | Transcripts and the trace page |
+| [`main.py`](../app/main.py) | Connects the caller to Deepgram, and reconnects if needed |
+| [`call.py`](../app/call.py) | Tracks one call and applies the rules |
+| [`repair_functions.py`](../app/repair_functions.py) | The tools |
+| [`urgency.py`](../app/urgency.py) | Urgency ratings |
+| [`memory.py`](../app/memory.py) | Memory between calls |
+| [`waiting.py`](../app/waiting.py) | Holds replies when the caller hasn't finished |
+| [`database.py`](../app/database.py) | Tables and sample data |
+| [`web.py`](../app/web.py) | Serves the tenant and staff pages |
+| [`call_log.py`](../app/call_log.py), [`trace_page.py`](../app/trace_page.py) | Transcripts and the trace page |
 | [`evals/`](../evals) | Automated calls, scoring and transcripts |

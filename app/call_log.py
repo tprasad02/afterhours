@@ -10,7 +10,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-CALLS = Path(__file__).with_name("evals") / "calls"
+CALLS = Path(__file__).resolve().parent.parent / "evals" / "calls"
 CONFIG = Path(__file__).with_name("config.json")
 
 

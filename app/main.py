@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 import database
 from call import Call
-from call_log import CallLog
+from call_log import CONFIG, CallLog
 from waiting import ReplyHolder
 
 load_dotenv()
@@ -36,7 +36,7 @@ def sts_connect():
 
 
 def load_config():
-    with open("config.json", "r") as f:
+    with CONFIG.open() as f:
         config = json.load(f)
     # The model doesn't know today's date, so "tomorrow" would be a guess.
     think = config["agent"]["think"]

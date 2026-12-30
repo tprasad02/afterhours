@@ -46,7 +46,7 @@ class TracePageTest(unittest.TestCase):
             self.assertEqual(self.get("/calls", host)[0], 403)
 
     def test_the_tenant_and_staff_server_knows_nothing_about_it(self):
-        source = Path(web.__file__).read_text() + web.FOLDER.joinpath("index.html").read_text()
+        source = Path(web.__file__).read_text() + web.PAGES.joinpath("index.html").read_text()
         self.assertNotIn("trace", source.lower())
         self.assertNotEqual(web.PORT, trace_page.PORT)
 

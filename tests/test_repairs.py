@@ -1,4 +1,4 @@
-"""Checks for the finished actions. Run: .venv/bin/python -m unittest test_repairs"""
+"""Checks for the finished actions."""
 import json
 import tempfile
 import unittest
@@ -9,6 +9,7 @@ from unittest.mock import patch
 import database
 import repair_functions as repairs
 import urgency
+from call_log import CONFIG
 
 
 class RepairsTest(unittest.TestCase):
@@ -28,7 +29,7 @@ class RepairsTest(unittest.TestCase):
 
     def test_instructions_do_not_contain_a_tenants_number(self):
         # The model once used the example number in config.json as the caller's own.
-        config = "".join(c for c in Path("config.json").read_text() if c.isdigit() or c.isalpha())
+        config = "".join(c for c in CONFIG.read_text() if c.isdigit() or c.isalpha())
         for tenant in database.TENANTS:
             self.assertNotIn(tenant[2], config)
 
@@ -103,7 +104,7 @@ class RepairsTest(unittest.TestCase):
 
     def test_kinds_in_the_instructions_match_the_code(self):
         tools = {f["name"]: f["parameters"]["properties"] for f in
-                 json.loads(Path("config.json").read_text())["agent"]["think"]["functions"]}
+                 json.loads(CONFIG.read_text())["agent"]["think"]["functions"]}
         self.assertEqual(tools["report_problem"]["kind"]["enum"], urgency.KINDS)
 
     def test_dangers_are_heard_in_the_callers_own_words(self):

@@ -1,14 +1,14 @@
 """The company's records: tenants, technicians, their calendar and urgent alerts.
 
 Everyone in here is invented. It all lives in repairs.db, a file on this computer.
-Start over with fresh data:  .venv/bin/python database.py
+Start over with fresh data:  .venv/bin/python app/database.py
 """
 import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
-DB_PATH = Path(__file__).with_name("repairs.db")
+DB_PATH = Path(__file__).resolve().parent.parent / "repairs.db"
 DAYS_AHEAD = 14
 VISIT_HOURS = (8, 10, 13, 15)  # each visit is a two-hour window
 

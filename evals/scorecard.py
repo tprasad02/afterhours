@@ -11,7 +11,7 @@ from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent), str(HERE)]
+sys.path[:0] = [str(HERE.parent / "app"), str(HERE)]
 
 from cases import ASKS_WHO, CASES, CATEGORIES
 from database import TENANTS

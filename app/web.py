@@ -18,7 +18,7 @@ import memory
 
 PORT = 8010
 URL = f"http://localhost:{PORT}"
-FOLDER = Path(__file__).parent
+PAGES = Path(__file__).with_name("pages")
 FILLER = re.compile(r"\b(hi|hello|there's|there is|i have|i need help with|one|of|my|our|a little|a bit|the|an?|some|is|are|"
                     r"was|has been|have been|just|really|very|slightly|all day|again|still)\b", re.I)
 
@@ -63,12 +63,12 @@ def serve_page(connection, request):
         return None  # carry on with the WebSocket handshake
     json_type, html_type = "application/json", "text/html; charset=utf-8"
     if url.path == "/":
-        body, content_type = (FOLDER / "index.html").read_text(), html_type
+        body, content_type = (PAGES / "index.html").read_text(), html_type
     elif url.path == "/open":
         trade = parse_qs(url.query).get("trade", [""])[0]
         body, content_type = json.dumps(database.open_times(trade)), json_type
     elif url.path == "/staff":
-        body, content_type = (FOLDER / "staff.html").read_text(), html_type
+        body, content_type = (PAGES / "staff.html").read_text(), html_type
     elif url.path == "/staff/data":
         body, content_type = json.dumps(staff_view()), json_type
     else:
