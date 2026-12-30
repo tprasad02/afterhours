@@ -46,6 +46,7 @@ HUD = {
     "one_burner_not_working": ("Moderate", "A burner does not produce heat, but at least 1 other burner does."),
     "light_not_working": ("Moderate", "A permanently installed light fixture is inoperable."),
     "toilet_keeps_running": ("Moderate", "Toilet component is damaged, inoperable, or missing."),
+    # Our own catch-all. HUD rates the usual ones Moderate or Low, but doesn't list everything.
     "general_repair": ("Moderate", "Everything else, such as a blocked drain, a damaged floor or a broken refrigerator."),
 }
 

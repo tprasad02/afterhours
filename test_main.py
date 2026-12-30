@@ -1,9 +1,12 @@
 """Checks that an action's result survives the caller talking over it."""
 import asyncio
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
+import database
 import main
 from call import Call, FUNCTION_MAP
 
@@ -17,6 +20,12 @@ class FakeSocket:
 
 
 class CancelledResultTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(setattr, database, "DB_PATH", database.DB_PATH)
+        database.DB_PATH = Path(folder.name) / "test.db"
+
     def run_events(self, *later):
         deepgram = FakeSocket()
         self.call = Call()

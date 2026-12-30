@@ -42,6 +42,22 @@ CREATE TABLE IF NOT EXISTS alerts (
     problem TEXT NOT NULL,
     created_at TEXT NOT NULL
 );
+-- What memory.py keeps between calls. An outcome of 'booked' is only the start: what became
+-- of the visit is always read from bookings and slots.
+CREATE TABLE IF NOT EXISTS reports (
+    id INTEGER PRIMARY KEY, call_id TEXT, tenant_id INTEGER REFERENCES tenants(id),
+    problem TEXT NOT NULL, kind TEXT, trade TEXT, outcome TEXT NOT NULL,
+    booking_id INTEGER REFERENCES bookings(id), created_at TEXT NOT NULL,
+    asked_again INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS preferences (
+    tenant_id INTEGER NOT NULL REFERENCES tenants(id), about TEXT NOT NULL,
+    value TEXT NOT NULL, saved_at TEXT NOT NULL, PRIMARY KEY (tenant_id, about)
+);
+CREATE TABLE IF NOT EXISTS flags (
+    id INTEGER PRIMARY KEY, tenant_id INTEGER NOT NULL REFERENCES tenants(id),
+    problem TEXT NOT NULL, times INTEGER NOT NULL, created_at TEXT NOT NULL
+);
 """
 
 TENANTS = [
@@ -64,6 +80,9 @@ EXISTING_JOBS = [
     (3, 0, 4, "Broken hallway light switch"),
     (4, 2, 5, "Cupboard door off its hinge"),
 ]
+
+# (days ago, technician, tenant, problem): finished visits, so one tenant has a repeat problem
+PAST_JOBS = [(35, 1, 5, "Bathroom sink is leaking"), (14, 1, 5, "Bathroom sink is leaking again")]
 
 
 @contextmanager
@@ -118,6 +137,15 @@ def setup():
                 "VALUES (?, ?, ?, 'non_emergency')",
                 (slot["id"], tenant_id, problem),
             )
+        for days_ago, technician_id, tenant_id, problem in PAST_JOBS:
+            when = datetime.combine(datetime.now().date() - timedelta(days=days_ago), time(10))
+            slot = db.execute("INSERT INTO slots (technician_id, starts_at) VALUES (?, ?)",
+                              (technician_id, when.isoformat())).lastrowid
+            booking = db.execute("INSERT INTO bookings (slot_id, tenant_id, problem, urgency) VALUES "
+                                 "(?, ?, ?, 'non_emergency')", (slot, tenant_id, problem)).lastrowid
+            db.execute("INSERT INTO reports (call_id, tenant_id, problem, kind, trade, outcome, booking_id, created_at) "
+                       "VALUES ('sample', ?, ?, 'ordinary_leak_or_damp', 'plumbing', 'booked', ?, ?)",
+                       (tenant_id, problem, booking, (when - timedelta(days=1)).isoformat()))
 
 
 def open_times(trade):

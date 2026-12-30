@@ -26,6 +26,8 @@
   button:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
   main { display: grid; gap: 1rem; }
   .alert { border-left: 4px solid var(--urgent); background: var(--urgent-soft); border-radius: 8px; padding: .5rem .75rem; margin-top: .5rem; }
+  .pattern { border-left: 4px solid var(--main); background: var(--soft); border-radius: 8px; padding: .5rem .75rem; margin-top: .5rem; }
+  .pattern small { display: block; }
   .alert small { display: block; }
   .scroll { overflow-x: auto; }
   table { width: 100%; min-width: 760px; border-collapse: collapse; }
@@ -45,6 +47,7 @@
 </header>
 <main>
   <section class="card"><h2>Urgent alerts</h2><div id="alerts"></div></section>
+  <section class="card" id="watch" hidden><h2>Worth a closer look</h2><div id="patterns"></div></section>
   <section class="card">
     <h2>Upcoming visits</h2>
     <div class="scroll"><table>
@@ -74,7 +77,7 @@ const time = { hour: "numeric", minute: "2-digit" };
 const day = { weekday: "short", month: "short", day: "numeric" };
 
 async function refresh() {
-  const { bookings, alerts } = await (await fetch("/staff/data")).json();
+  const { bookings, alerts, flags, patterns, notes } = await (await fetch("/staff/data")).json();
   const keys = new Set();
   const mark = (element, key) => {
     keys.add(key);
@@ -89,6 +92,16 @@ async function refresh() {
     return mark(div, `a${a.id}`);
   }));
   if (!alerts.length) $("alerts").textContent = "None.";
+  const watch = [
+    ...patterns.map(p => [`${p.kind.replaceAll("_", " ")} in ${p.homes.length} homes at ${p.building}`,
+      `${p.homes.join(", ")}, in the last week`, `p${p.building}${p.kind}${p.homes.length}`]),
+    ...flags.map(f => [f.problem, `Reported ${f.times} times by ${f.tenant}, ${phone(f.phone)}, ${f.address}`, `f${f.id} ${f.times}`])];
+  $("watch").hidden = !watch.length;
+  $("patterns").replaceChildren(...watch.map(([text, detail, key]) => {
+    const div = make("div", text[0].toUpperCase() + text.slice(1), detail);
+    div.className = "pattern";
+    return mark(div, key);
+  }));
   $("bookings").replaceChildren(...bookings.map(b => {
     const when = new Date(b.starts_at), row = document.createElement("tr");
     const problem = make("td", b.problem, b.urgency.replaceAll("_", " "));
@@ -96,6 +109,7 @@ async function refresh() {
     row.append(make("td", when.toLocaleDateString([], day), when.toLocaleTimeString([], time)),
       problem, make("td", b.technician, b.trade),
       make("td", b.tenant, `${phone(b.phone)}, ${b.address}`));
+    if (notes[b.tenant]) row.lastChild.append(make("small", `Note: ${notes[b.tenant].join(", ")}`));
     return mark(row, `b${b.id} ${b.starts_at}`);
   }));
   seen ??= keys;

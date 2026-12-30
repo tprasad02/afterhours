@@ -11,8 +11,10 @@ from dotenv import load_dotenv
 import database
 from call import Call
 from call_log import CallLog
+from waiting import ReplyHolder
 
 load_dotenv()
+BUFFER_SIZE = 4 * 160  # send 0.08 seconds of sound at a time. It was 0.4, which delayed every reply
 
 
 def sts_connect():
@@ -124,19 +126,28 @@ async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show):
     print("sts_receiver started")
     streamsid = await streamsid_queue.get()
     log = CallLog(streamsid)
-    call = Call()
+    call = Call(log.path.stem)
+    replies = ReplyHolder(dropped=lambda: log.write("reply_dropped"))
 
     async for message in sts_ws:
         if type(message) is str:
             print(message)
             decoded = json.loads(message)
+            if decoded["type"] == "UserStartedSpeaking":
+                replies.caller_carried_on()
             await handle_text_message(decoded, caller_ws, sts_ws, streamsid, call)
             if decoded["type"] == "ConversationText":
                 alert = call.hear(decoded["role"], decoded["content"])
                 if alert:
                     log.write("safety_net_alert", **alert)
+                if decoded["role"] == "user":
+                    replies.caller_said(call)
             log.record(decoded, call.results)
-            if show:
+            for note in call.take_notes():
+                log.write(**note)
+            if show and decoded["type"] == "ConversationText" and decoded["role"] == "assistant":
+                await replies.send(show, caller_ws, decoded, call)  # her words appear as she says them
+            elif show:
                 await show(caller_ws, decoded, call)
             continue
 
@@ -148,11 +159,10 @@ async def sts_receiver(sts_ws, caller_ws, streamsid_queue, show):
             "media": {"payload": base64.b64encode(raw_mulaw).decode("ascii")}
         }
 
-        await caller_ws.send(json.dumps(media_message))
+        await replies.send(caller_ws.send, json.dumps(media_message))
 
 
 async def caller_receiver(caller_ws, audio_queue, streamsid_queue):
-    BUFFER_SIZE = 20 * 160
     inbuffer = bytearray(b"")
 
     async for message in caller_ws:

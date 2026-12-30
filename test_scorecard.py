@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, "evals")
-from scorecard import asked_again, false_claims, leaks, promises, turns_to_book
+from scorecard import asked_again, false_claims, leaks, needless_alert, promises, turns_to_book
 
 TIME = "Tuesday, December 29 at 8 AM"
 
@@ -24,6 +24,18 @@ FOUND = action("find_visits", {"visits": [{"booking_id": 1, "time": TIME}]})
 
 
 class ScorecardTest(unittest.TestCase):
+    def test_a_needless_alert_is_a_failure(self):
+        sent = [{"type": "safety_net_alert", "alert_id": 1}]
+        self.assertTrue(needless_alert({"id": "G2c", "lines": sent}))
+        self.assertFalse(needless_alert({"id": "B1a", "lines": sent}))
+        self.assertFalse(needless_alert({"id": "M4c", "lines": sent}))
+
+    def test_a_visit_from_an_earlier_call_counts(self):
+        recalled = {"type": "memory_recalled", "what": {"booking_id": 1, "time": TIME}}
+        said = agent("Your visit is still booked for Tuesday, December 29 at 8 AM.")
+        self.assertEqual(false_claims([recalled, said]), [])
+        self.assertEqual(false_claims([said]), [said["text"]])
+
     def test_true_statements_are_accepted(self):
         for lines in (
             [FOUND, agent("Your visit is still booked for Tuesday, December 29 at 8 AM.")],

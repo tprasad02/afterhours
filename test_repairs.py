@@ -149,6 +149,7 @@ class RepairsTest(unittest.TestCase):
 
     def test_open_within_a_day(self):
         with database.connect() as db:
+            db.execute("DELETE FROM reports")
             db.execute("DELETE FROM bookings")
             db.execute("UPDATE slots SET starts_at = datetime(starts_at, '+3 days')")
         self.assertFalse(repairs.open_within_a_day("plumbing"))

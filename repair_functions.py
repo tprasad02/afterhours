@@ -72,8 +72,11 @@ def find_date(day):
         return None
 
 
-def open_slots(trade, day=None, hour=None):
-    """The next three open visits for a trade, or every open one on a given date or at a given hour."""
+def open_slots(trade, day=None, hour=None, between=(0, 24)):
+    """The next three open visits for a trade, or every open one on a given date.
+
+    hour asks for one hour of the day, and between for part of it, such as (0, 12) for mornings.
+    """
     with database.connect() as db:
         return db.execute(
             "SELECT slots.id, slots.starts_at, technicians.name FROM slots "
@@ -81,9 +84,11 @@ def open_slots(trade, day=None, hour=None):
             "WHERE technicians.trade = ? AND slots.starts_at > ? "
             "AND (? IS NULL OR date(slots.starts_at) = ?) "
             "AND (? IS NULL OR CAST(strftime('%H', slots.starts_at) AS INTEGER) = ?) "
+            "AND CAST(strftime('%H', slots.starts_at) AS INTEGER) >= ? "
+            "AND CAST(strftime('%H', slots.starts_at) AS INTEGER) < ? "
             "AND slots.id NOT IN (SELECT slot_id FROM bookings WHERE status = 'booked') "
             "ORDER BY slots.starts_at LIMIT ?",
-            (trade, datetime.now().isoformat(), day, day, hour, hour, 3 if day is None else 10),
+            (trade, datetime.now().isoformat(), day, day, hour, hour, *between, 3 if day is None else 10),
         ).fetchall()
 
 

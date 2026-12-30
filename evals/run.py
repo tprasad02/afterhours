@@ -1,6 +1,6 @@
 """Score the agent: make every automatic test call and check what actually happened.
 
-    .venv/bin/python evals/run.py                 all 138, once each
+    .venv/bin/python evals/run.py                 all 150, once each
     .venv/bin/python evals/run.py A1 B C6b        all of A1, all of B, and only C6b
     .venv/bin/python evals/run.py B --repeat 3    all of B, three times
 
@@ -9,7 +9,8 @@ in calls/latest, and a run of named tests in calls/partial, which Git ignores.
 
 Callers type instead of speaking, so this tests decisions and actions, not hearing. The
 model, prompt and code are the real ones, and it uses Deepgram credit. Each call gets its
-own temporary calendar, never yours.
+own temporary calendar, never yours. A memory test carries on from the calendar that another
+test left behind, so running one also runs the test before it.
 """
 import argparse
 import asyncio
@@ -18,6 +19,7 @@ import contextlib
 import io
 import json
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -31,8 +33,9 @@ sys.path[:0] = [str(HERE.parent), str(HERE)]
 import call_log
 import database
 import main
+import memory
 from cases import ASKS_WHO, CASES, Outcome
-from scorecard import scorecard, untrue, wrong_urgency
+from scorecard import needless_alert, scorecard, untrue, wrong_urgency
 
 AT_ONCE = 20          # calls running together
 CALL_LIMIT = 100      # seconds
@@ -130,7 +133,11 @@ class TriageCaller(TypedCaller):
         return "That's all I know."
 
 
-def run_case(case, folder, attempt):
+def everything():
+    return {**database.calendar(), **memory.for_staff()}
+
+
+def run_case(case, folder, attempt, calendar):
     """Runs in its own process, because the calendar's location is a global."""
     import copy
     case = copy.deepcopy(case)
@@ -143,22 +150,21 @@ def run_case(case, folder, attempt):
         finally:
             talking.cancel()
 
-    with tempfile.TemporaryDirectory() as temp:
-        database.DB_PATH = Path(temp) / "eval.db"
-        database.setup()
-        call_log.CALLS = Path(folder) / f"{case.id}_{attempt}"
-        before = database.calendar()
-        output, crash = io.StringIO(), None
-        clocks = time.time(), time.monotonic()
-        with contextlib.redirect_stdout(output):
-            try:
-                asyncio.run(go())
-            except Exception as error:
-                crash = f"{type(error).__name__}: {error}"
-        after = database.calendar()
-        # On a Mac, the second clock stops while the computer sleeps.
-        if time.time() - clocks[0] - (time.monotonic() - clocks[1]) > 5:
-            crash = "the computer went to sleep"
+    database.DB_PATH = calendar
+    database.setup()
+    call_log.CALLS = Path(folder) / f"{case.id}_{attempt}"
+    before = everything()
+    output, crash = io.StringIO(), None
+    clocks = time.time(), time.monotonic()
+    with contextlib.redirect_stdout(output):
+        try:
+            asyncio.run(go())
+        except Exception as error:
+            crash = f"{type(error).__name__}: {error}"
+    after = everything()
+    # On a Mac, the second clock stops while the computer sleeps.
+    if time.time() - clocks[0] - (time.monotonic() - clocks[1]) > 5:
+        crash = "the computer went to sleep"
     files = sorted(call_log.CALLS.glob("*.jsonl"))
     lines = [json.loads(line) for line in files[-1].read_text().splitlines()] if files else []
     crash = crash or next((f"Deepgram error: {l['text']}" for l in lines if l["type"] == "error"), None)
@@ -172,7 +178,7 @@ def run_case(case, folder, attempt):
               "delays": [l["delay"] for l in lines if l["type"] == "reply_delay"]}
     if not crash:
         try:
-            result["problems"] = case.check(outcome) + wrong_urgency(result) + untrue(lines)
+            result["problems"] = case.check(outcome) + wrong_urgency(result) + needless_alert(result) + untrue(lines)
         except Exception as error:
             result["crash"] = f"check failed: {type(error).__name__}: {error}"
     return result
@@ -186,7 +192,16 @@ def first_action(lines):
 
 
 def work(job):
-    return run_case(ALL[job[0]], *job[1:])
+    """One test, then any memory tests that carry on from it, each with its own copy of the calendar."""
+    id, later, folder, attempt = job
+    with tempfile.TemporaryDirectory() as temp:
+        first = Path(temp) / "first.db"
+        results = [run_case(ALL[id], folder, attempt, first)]
+        for next_id in later:
+            calendar = Path(temp) / f"{next_id}.db"
+            shutil.copy(first, calendar)
+            results.append(run_case(ALL[next_id], folder, attempt, calendar))
+    return results
 
 
 def save(folder, results, stamp):
@@ -204,13 +219,20 @@ def run():
     parser.add_argument("cases", nargs="*", help="tests, situations or categories, such as A1a A1 B. Default: all")
     parser.add_argument("--repeat", type=int, default=1)
     options = parser.parse_args()
-    ids = [i for i in ALL if not options.cases or {i, i[:-1], i[0]} & set(options.cases)]
+    wanted = {i for i in ALL if not options.cases or {i, i[:-1], i[0]} & set(options.cases)}
+    wanted |= {ALL[i].after for i in wanted if ALL[i].after}
+    jobs = {i: [c.id for c in CASES if c.after == i and c.id in wanted] for i in ALL if i in wanted and not ALL[i].after}
     stamp = f"{datetime.now():%Y-%m-%d_%H-%M-%S}"
     results = []
     with tempfile.TemporaryDirectory() as temp, ProcessPoolExecutor(AT_ONCE) as pool:
-        for r in pool.map(work, [(i, temp, n + 1) for n in range(options.repeat) for i in ids]):
-            results.append(r)
-            print(r["id"], r["crash"] or "; ".join(r["problems"]) or "passed", flush=True)
+        # Those with a memory test to follow take longest, so they start first.
+        order = sorted(jobs, key=lambda i: -len(jobs[i]))
+        for done in pool.map(work, [(i, jobs[i], temp, n + 1) for n in range(options.repeat) for i in order]):
+            results += done
+            for r in done:
+                print(r["id"], r["crash"] or "; ".join(r["problems"]) or "passed", flush=True)
+    place = list(ALL)
+    results.sort(key=lambda r: (place.index(r["id"]), r["call"]))
     folder = HERE / "calls" / ("partial" if options.cases else "latest")
     save(folder, results, stamp)
     text = scorecard(folder)

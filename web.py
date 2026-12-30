@@ -13,6 +13,7 @@ import websockets
 
 import database
 import main
+import memory
 
 PORT = 8010
 URL = f"http://localhost:{PORT}"
@@ -44,7 +45,7 @@ def serve_page(connection, request):
     elif url.path == "/staff":
         body, content_type = (FOLDER / "staff.html").read_text(), html_type
     elif url.path == "/staff/data":
-        body, content_type = json.dumps(database.calendar()), json_type
+        body, content_type = json.dumps({**database.calendar(), **memory.for_staff()}), json_type
     else:
         return connection.respond(404, "Not found\n")
     response = connection.respond(200, body)

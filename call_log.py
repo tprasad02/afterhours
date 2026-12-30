@@ -19,6 +19,7 @@ class CallLog:
         source = re.sub(r"\W", "", str(source))[:20] or "unknown"
         now = datetime.now()
         self.started = time.monotonic()
+        self.stages = {}  # where the time went in the reply being prepared
         CALLS.mkdir(parents=True, exist_ok=True)
         self.path = CALLS / f"{now:%Y-%m-%d_%H-%M-%S-%f}_{source}.jsonl"
         config = CONFIG.read_bytes()
@@ -47,7 +48,12 @@ class CallLog:
             self.write("caller_started_speaking")
         elif kind == "AgentAudioDone":
             self.write("agent_audio_sent")
-        elif kind == "LatencyReport" and "total_latency" in event:
-            self.write("reply_delay", delay=round(event["total_latency"], 2))
+        elif kind == "LatencyReport":
+            for field, stage in (("ttt_text_latency", "model"), ("tts_latency", "voice")):
+                if field in event:
+                    self.stages[stage] = round(event[field], 2)
+            if "total_latency" in event:
+                self.write("reply_delay", delay=round(event["total_latency"], 2), **self.stages)
+                self.stages = {}
         elif kind in ("Error", "Warning"):
             self.write(kind.lower(), text=event.get("description"), code=event.get("code"))

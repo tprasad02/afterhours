@@ -80,6 +80,26 @@ class CallTest(unittest.TestCase):
         self.assertTrue(times and all("1 PM" in t["time"] for t in times))
         self.assertIn("booking_id", self.call.run("book_repair", {"slot_id": times[0]["slot_id"], "problem": "Tap"}))
 
+    def test_a_routine_call_ending_in_okay_alerts_nobody(self):
+        self.report()
+        self.call.hear("user", "Okay. Thanks, bye.")
+        self.assertIsNone(self.call.hear("assistant", "Okay. They've been alerted."))
+        self.assertEqual(database.calendar()["alerts"], [])
+        self.call.hear("user", "Wait, there is smoke coming out of the wall")
+        self.assertIsNotNone(self.call.hear("assistant", "I've alerted our on-call person."))
+
+    def test_yes_to_a_worrying_question_still_alerts(self):
+        self.report()
+        self.call.hear("assistant", "Is water coming in fast?")
+        self.call.hear("user", "Yes.")
+        self.assertIsNotNone(self.call.hear("assistant", "I've alerted our on-call person."))
+
+    def test_accepting_a_time_alerts_nobody(self):
+        self.report()
+        self.call.hear("assistant", "The earliest time is 3 PM. Does that work for you?")
+        self.call.hear("user", "Yes please, the first one is fine.")
+        self.assertIsNone(self.call.hear("assistant", "They've been alerted."))
+
     def test_any_day_is_accepted(self):
         self.assertEqual(len(self.call.run("check_open_times", {"trade": "plumbing", "day": "any"})["open_times"]), 3)
 
